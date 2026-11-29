@@ -779,14 +779,20 @@ def _settle(group: list[dict], fixes: list[str] | None = None, *, store: CardSto
     return {**row, "state": "ceka", "why": q["issues"]}
 
 
-def _join_copies(posted: list[list[dict]], have: set[str], store: CardStore) -> None:
+def _join_copies(posted: list[list[dict]], have: set[str], store: CardStore) -> list[dict]:
     """A copy posted after its card was written (the magistrát's or the obvod's, a day apart) joins
-    that card instead of getting a second one."""
+    that card instead of getting a second one. Returns a report row per joined card: the card has
+    changed, so the daily run has to sync and commit it like a newly published one."""
+    joined = []
     for g in posted:
         ids = {n["id"] for n in g}
         if ids & have and ids - have:
-            store.add_members(ids & have, sorted(ids - have))
+            new = sorted(ids - have)
+            card = store.add_members(ids & have, new)
+            if card:
+                joined.append({"id": card, "members": new, "state": "pripojeno"})
             have |= ids
+    return joined
 
 
 def auto(ids: list[str] | None = None, store: CardStore | None = None, writer=None, reviewer=None) -> list[dict]:
@@ -796,15 +802,14 @@ def auto(ids: list[str] | None = None, store: CardStore | None = None, writer=No
     have = set() if ids else store.ids()
     waiting = {} if ids else _waiting(store)
     posted = groups(notices(mo5=not ids))
-    if not ids:
-        _join_copies(posted, have, store)
+    joined = [] if ids else _join_copies(posted, have, store)
     todo = [g for g in posted if (g[0]["id"] in ids if ids else not ({n["id"] for n in g} & have))]
     for nid, d in waiting.items():
         try:
             todo.append(_group_of(d))
         except Exception as e:
             log.warning("%s: notice not found: %s", nid, e)
-    report = []
+    report = joined
     for g in todo:
         try:
             report.append(_settle(g, store=store, writer=writer, reviewer=reviewer))

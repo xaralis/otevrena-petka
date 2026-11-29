@@ -194,6 +194,19 @@ def test_a_copy_posted_later_joins_the_card(tmp_path):
     store.write({"notice_id": "mo5-15838", "members": [], "status": "published", "cluster": "doprava"})
     have = store.ids()
     posted = [[n("mo5-15838", "VV - OOP návrh - Čs. armády"), n("mmp-15833", "Návrh - Čs. armády", board="mmp")]]
-    digest._join_copies(posted, have, store)
+    joined = digest._join_copies(posted, have, store)
     assert store.read("mo5-15838", published=True)["members"] == ["mmp-15833"]
     assert "mmp-15833" in store.ids()
+    assert joined == [{"id": "mo5-15838", "members": ["mmp-15833"], "state": "pripojeno"}]
+
+
+def test_auto_reports_a_joined_copy(tmp_path, monkeypatch):
+    """The daily run syncs and commits only when the report says so – a copy that joined a published
+    card must show up there, or the website never learns about it."""
+    store = cards.CardStore(tmp_path)
+    store.write({"notice_id": "mmp-15873", "members": [], "status": "published", "cluster": "doprava"})
+    posted = [[n("mmp-15873", "Stanovení - Češkova", board="mmp"), n("mo5-15879", "VV - OOP - Češkova")]]
+    monkeypatch.setattr(digest, "notices", lambda mo5: posted)
+    monkeypatch.setattr(digest, "groups", lambda x: x)
+    report = digest.auto(store=store, writer=object(), reviewer=object())
+    assert report == [{"id": "mmp-15873", "members": ["mo5-15879"], "state": "pripojeno"}]

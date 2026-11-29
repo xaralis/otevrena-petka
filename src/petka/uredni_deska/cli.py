@@ -59,7 +59,7 @@ def _ids(p):
 
 COMMANDS = [
     Command("deska-update", "download the úřední deska boards and update the notices (idempotent)", update),
-    Command("deska-auto", "write, score and publish cards for new MO V notices; poor ones wait for a person",
+    Command("deska-auto", "write, score and publish cards for new MO V notices; poor ones wait for a person; late copies join their card (pripojeno)",
             _cards("auto"), _ids),
     Command("deska-score", "score published cards (all or the given ids), nothing else changes",
             _cards("rescore"), _ids),

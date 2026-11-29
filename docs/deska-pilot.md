@@ -17,6 +17,11 @@ git add data/uredni_deska/digests && git commit -m "deska: <titulky>" && git pus
 Session pak napíše jen to, co potřebuje člověka: karty ve stavu `ceka` a chyby. Když se všechno
 vydalo, stačí jedna věta.
 
+Stav `pripojeno` znamená, že druhá úřadovna (magistrát nebo obvod) vyvěsila kopii oznámení, které
+už má vydanou kartu. Kopie se připojí ke kartě do `members` a nová karta nevznikne. Karta se tím
+změnila, takže i v tomto případě je potřeba sync, commit a push. Jinak web u kopie dál ukazuje
+úřední znění (tak se to stalo 27. 11. 2026 u mo5-15879 k mmp-15873).
+
 ## Semafor
 
 Kartu píše Sonnet a kontroluje silnější Opus (`LLM_REVIEW_MODEL`), protože kontrola rozhoduje, co vyjde bez člověka. Kartu po napsání přečte druhý, nezávislý běh modelu a porovná ji s originály i s obrázky z karty.
