@@ -1,0 +1,419 @@
+# Runs daily at 6:15 (Europe/Prague); can also be run by hand once new minutes are published:
+#   kubectl -n otevrena-petka create job --from=cronjob/update update-$(date +%Y%m%d)
+# Checks pardubice.eu for new or changed minutes, extracts them through the Claude API, reloads
+# the database, embeds new resolutions, rewrites the open-data files. Exits non-zero (and reports
+# to GlitchTip) when a meeting fails validation. Alternative without the API: process on the
+# Claude VM with subagents (docs/agent-backfill.md), push, bump the image tag.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: update
+spec:
+  suspend: false
+  schedule: "15 6 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 7200
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: update
+              image: app-image
+              command: [usneseni, update]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: app, key: ANTHROPIC_API_KEY}}}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: KUMA_PUSH_URL, valueFrom: {secretKeyRef: {name: app, key: KUMA_PUSH_URL, optional: true}}}
+              resources:
+                requests: {cpu: 50m, memory: 192Mi}
+                limits: {memory: 768Mi}
+              volumeMounts: [{name: data, mountPath: /data}]
+          volumes: [{name: data, persistentVolumeClaim: {claimName: data}}]
+---
+# Úřední deska: hourly download of the official board JSON of MO V and the Magistrát
+# (pardubice.eu/export/official-board-json), upsert into Postgres; notices that disappear are
+# marked removed, never deleted. Cheap (two small HTTP requests), so it really runs on schedule.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: deska
+spec:
+  schedule: "7 * * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: deska
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni deska-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 20m, memory: 96Mi}
+                limits: {memory: 256Mi}
+---
+# Rozpočet: daily download of the city's rozklikávací rozpočet (GORDIC) for MO V – the current
+# year, last year until its books are closed, any year still missing. A few Excel exports, about
+# a minute; the first run fills 2018 onwards. Failures go to GlitchTip.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: rozpocet
+spec:
+  schedule: "41 5 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: rozpocet
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni rozpocet-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 20m, memory: 128Mi}
+                limits: {memory: 384Mi}
+---
+# Blokové čištění: daily download of the Služby města Pardubic harmonogram (Excel, found by its
+# file-name pattern on smp-pce.cz). Only a changed file is loaded again; places are matched to RÚIAN
+# streets (answers cached), data/cisteni/overrides.geojson in the image draws the rest by hand.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cisteni
+spec:
+  schedule: "23 4 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: cisteni
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni cisteni-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 20m, memory: 128Mi}
+                limits: {memory: 512Mi}
+---
+# Závady: Dej Tip reports of the obvod (CS_MUNICODE 557072) six times a day, the last 120 days each
+# time (the first run takes two years). Only id, category, place without house number, dates and
+# status are kept, never the citizen's comment or the officials' notes (docs/dejtip.md).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: podnety
+spec:
+  schedule: "17 2,6,10,14,18,22 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: podnety
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni podnety-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 20m, memory: 96Mi}
+                limits: {memory: 384Mi}
+---
+# Doprava: the NDIC snapshot "DATEX II – Běžné dopravní informace" (ŘSD; closures, road works,
+# accidents) by HTTP PULL every 10 minutes, the whole town kept (each record with its obvody).
+# Subscription 39F2ABED at mobilitydata.rsd.cz; its URL and Basic auth are the secret `ndic`
+# (ndic.sops.yaml, keys url/user/password). Until it exists the job does nothing.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: doprava
+spec:
+  schedule: "*/10 * * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 480
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: doprava
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni doprava-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NDIC_URL, valueFrom: {secretKeyRef: {name: ndic, key: url, optional: true}}}
+                - {name: NDIC_USER, valueFrom: {secretKeyRef: {name: ndic, key: user, optional: true}}}
+                - {name: NDIC_PASSWORD, valueFrom: {secretKeyRef: {name: ndic, key: password, optional: true}}}
+              resources:
+                requests: {cpu: 20m, memory: 128Mi}
+                limits: {memory: 512Mi}
+---
+# Ulice: the town's street lines from RÚIAN (ČÚZK) for the street pages, the search and the
+# Aktuálně map. Streets change rarely, so once a month; the answers are cached in ruian_cache.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: ulice
+spec:
+  schedule: "47 3 2 * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: ulice
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni ulice-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 20m, memory: 128Mi}
+                limits: {memory: 512Mi}
+---
+# Místa: the town's places around, bike racks, containers and dvory from OpenStreetMap (Overpass) once a
+# day, served at /api/v1/mista for the app „Pardubice do kapsy“. A build short of 70 % of the last one is
+# refused and fails the job (the old export stays); no retry, so a broken Overpass isn't hammered.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mista
+spec:
+  schedule: "40 4 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: mista
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni mista-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 50m, memory: 192Mi}
+                limits: {memory: 512Mi}
+---
+# Doplňky míst: once a week, opening hours, phones and webs OSM lacks – All The Places (chains),
+# the places' own webs (schema.org openingHours, public addresses only) and the hand-kept list
+# data/mista/hodiny.json – kept beside the export; /api/v1/mista says where each came from (hours_from).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mista-doplnky
+spec:
+  schedule: "30 5 * * 0"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 2700   # ~700 webs at a pause of 0.5 s
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: mista-doplnky
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni mista-doplnky"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 50m, memory: 192Mi}
+                limits: {memory: 512Mi}
+---
+# Můj přehled: browser notifications (Web Push) of what is new in the streets people chose.
+# Hourly in the day only, so nobody is woken up; what came at night waits for the morning.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: muj-prehled-push
+spec:
+  schedule: "7 7-21 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 1200
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: push
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni muj-prehled-push"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: VAPID_PUBLIC_KEY, valueFrom: {secretKeyRef: {name: vapid, key: public-key}}}
+                - {name: VAPID_PRIVATE_KEY, valueFrom: {secretKeyRef: {name: vapid, key: private-key}}}
+              resources:
+                requests: {cpu: 20m, memory: 128Mi}
+                limits: {memory: 512Mi}
+---
+# Odpady: the separační dvory and their hours from Služby města Pardubic (a Word file whose link
+# changes with each version), into /data/odpady/dvory.json for the page and the API. Daily.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: odpady
+spec:
+  schedule: "23 5 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: odpady
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni odpady-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 20m, memory: 96Mi}
+                limits: {memory: 256Mi}
+              volumeMounts: [{name: data, mountPath: /data}]
+          volumes: [{name: data, persistentVolumeClaim: {claimName: data}}]
+---
+# Parkování (docs/parkovani.md): lots and occupancy from ChytřejšíParking (DPMP's
+# operator, undocumented API, generic User-Agent without personal data).
+#   - CronJob `parkovani`: the lots once a day; a build with < 70 % of the last one's lots is refused
+#     and the job fails (GlitchTip), the last accepted build is served on.
+#   - Deployment `parkovani-obsazenost` (parkovani-obsazenost.yaml): free places every 60 s.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: parkovani
+spec:
+  schedule: "4 4 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 900
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: parkovani
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni parkovani-update"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+              resources:
+                requests: {cpu: 20m, memory: 128Mi}
+                limits: {memory: 384Mi}

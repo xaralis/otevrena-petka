@@ -9,7 +9,7 @@ Ta si u sebe vede jen to, jak data používá a jestli stačí pro ostrou verzi
 o samotných zdrojích odkazuje sem.
 
 Stav k 30. 11. 2026. Údaje přenesené z dokumentu aplikace mají u sebe datum, kdy byly ověřené.
-Joby běží jako CronJoby v homelabu (`k8s/apps/otevrena-petka/cronjob.yaml`), příkaz je vždy
+Joby jsou popsané v [`deploy/`](../deploy/) a jejich rozvrhy v sekci [Joby](#joby). Příkaz je vždy
 `petka <příkaz>` (totéž co `usneseni <příkaz>`).
 
 ## Souhrn
@@ -34,6 +34,35 @@ Joby běží jako CronJoby v homelabu (`k8s/apps/otevrena-petka/cronjob.yaml`), 
 | [Ulice a obvody](#ulice-a-obvody) | ČÚZK, RÚIAN | prohlížecí služba ArcGIS | `ulice-update` | – | – |
 | [Mapové podklady](#mapové-podklady) | OSM, Protomaps, ČÚZK | výřez pmtiles | ručně | – | datum výřezu nikde |
 | [Ankety](#ankety) | Otevřená Pětka | vlastní | – | – | – |
+
+## Joby
+
+CronJoby jsou v [`deploy/cronjobs.yaml`](../deploy/cronjobs.yaml), stálé stahování obsazenosti
+parkovišť v [`deploy/parkovani-obsazenost.yaml`](../deploy/parkovani-obsazenost.yaml). Cluster
+(homelab) je bere ze stejného commitu, ze kterého je image, takže rozvrh se mění tady, v jednom PR
+s kódem. Časy jsou v Europe/Prague. Test `tests/test_deploy.py` hlídá, že tabulka a `deploy/`
+sedí: každý CronJob má řádek se stejným rozvrhem a naopak.
+
+| CronJob | Rozvrh | Kdy | Příkaz | Zdroj |
+|---|---|---|---|---|
+| `update` | `15 6 * * *` | denně 6:15 | `update` | [Usnesení a hlasování](#usnesení-a-hlasování) |
+| `deska` | `7 * * * *` | každou hodinu v :07 | `deska-update` | [Úřední deska](#úřední-deska) |
+| `doprava` | `*/10 * * * *` | každých 10 minut | `doprava-update` | [Uzavírky](#uzavírky) |
+| `cisteni` | `23 4 * * *` | denně 4:23 | `cisteni-update` | [Blokové čištění](#blokové-čištění) |
+| `parkovani` | `4 4 * * *` | denně 4:04 | `parkovani-update` | [Parkoviště a obsazenost](#parkoviště-a-obsazenost) |
+| `mista` | `40 4 * * *` | denně 4:40 | `mista-update` | [Místa](#místa) |
+| `odpady` | `23 5 * * *` | denně 5:23 | `odpady-update` | [Separační dvory](#separační-dvory) |
+| `mista-doplnky` | `30 5 * * 0` | v neděli 5:30 | `mista-doplnky` | [Místa](#místa) |
+| `rozpocet` | `41 5 * * *` | denně 5:41 | `rozpocet-update` | [Rozpočet](#rozpočet) |
+| `podnety` | `17 2,6,10,14,18,22 * * *` | šestkrát denně, po 4 hodinách od 2:17 | `podnety-update` | [Podněty](#podněty) |
+| `ulice` | `47 3 2 * *` | 2. den v měsíci 3:47 | `ulice-update` | [Ulice a obvody](#ulice-a-obvody) |
+| `muj-prehled-push` | `7 7-21 * * *` | každou hodinu v :07 od 7 do 21 | `muj-prehled-push` | upozornění Můj přehled, žádný zdroj |
+
+Obsazenost parkovišť (`parkovani-obsazenost --smycka`) neběží podle rozvrhu, ale jako Deployment
+s jednou replikou: volná místa každých 60 s, vzorek historie každých 5 minut. Zálohu databáze
+(`db-backup`, denně 2:30) vede homelab spolu s Postgresem, s daty Pětky nesouvisí.
+
+Ručně se job pustí z CronJobu, např. `kubectl -n otevrena-petka create job --from=cronjob/update update-rucne`.
 
 ## Usnesení a hlasování
 

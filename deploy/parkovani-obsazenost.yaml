@@ -1,0 +1,29 @@
+# Parkování: free places every 60 s, a history sample every 5 min (~32 000 rows a day); one
+# GlitchTip alert after 10 min of failures. One replica only (docs/parkovani.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parkovani-obsazenost
+  labels: {app: parkovani-obsazenost}
+spec:
+  replicas: 1                     # history collected locally loaded 17. 11. 2026 (docs/parkovani.md)
+  strategy: {type: Recreate}      # never two fetchers writing the same history slot
+  selector:
+    matchLabels: {app: parkovani-obsazenost}
+  template:
+    metadata:
+      labels: {app: parkovani-obsazenost}
+    spec:
+      terminationGracePeriodSeconds: 30    # SIGTERM ends the loop between two fetches
+      containers:
+        - name: obsazenost
+          image: app-image
+          command: [sh, -c, "sleep 5; exec usneseni parkovani-obsazenost --smycka"]
+          envFrom: [{configMapRef: {name: app-env}}]
+          env:
+            - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+            - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+            - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+          resources:
+            requests: {cpu: 10m, memory: 96Mi}
+            limits: {memory: 256Mi}
