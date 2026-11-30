@@ -105,6 +105,9 @@ def _columns(sheet) -> dict | None:
     # "Aktuální rozpočet 2025", or in older files "Aktuální rozpočet na r. 2020 v tis. Kč"
     m = re.search(r"(\d{4})\s*$", head[budget[-1]]) or re.search(r"na\s*r\.\s*(\d{4})", head[budget[-1]])
     period = re.sub(r"\s+", " ", head[spent[-1]]).split("období")[-1].strip()
+    period = re.sub(r"\s*[-–]\s*", "-", period)          # "leden - prosinec" -> "leden-prosinec"
+    if m and not re.search(r"\d{4}", period):            # older files: no year in the period
+        period = f"{period} {m.group(1)}"
     return {**col, "r": budget[-1], "a": spent[-1], "year": int(m.group(1)) if m else None, "period": period}
 
 
