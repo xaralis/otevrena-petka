@@ -298,7 +298,8 @@ def fixture(monkeypatch):
             self.row = row
     monkeypatch.setattr(st, "streets", lambda obvod: {s.slug: s for s in STREETS})
     monkeypatch.setattr(cq, "items", lambda obvod, since, slugs=None: its)
-    monkeypatch.setattr(cq, "geometries", lambda obvod: {i["key"]: geom for i in its})
+    elsewhere = line((15.756, 50.03), (15.76, 50.03))
+    monkeypatch.setattr(cq, "geometries", lambda obvod: {i["key"]: geom if i["street"] == "Wolkerova" else elsewhere for i in its})
     monkeypatch.setattr(pq, "period_rows", lambda obvod, a, b: reps)
     monkeypatch.setattr(q, "street_reports", lambda obvod, name: [r for r in reps if r["street"] == name])
     monkeypatch.setattr(q, "resolutions", lambda name: (res, 19) if name == "Wolkerova" else ([], 0))
@@ -349,6 +350,24 @@ def test_search_redirects_or_lists(fixture):
     assert "Co se děje v mé ulici?" in h and "Všechny ulice obvodu" in h and 'href="/verejny-prostor/ulice/wolkerova"' in h
     h = get("/", params={"ulice": "Nádražní"}).text
     assert "Tahle ulice v městském obvodě Pardubice V není." in h and 'value="Nádražní"' in h
+
+
+def test_of_street_takes_stretches_lying_on_the_street():
+    # 30. 11. 2026: the harmonogram's „Rokycanova od ul. K Višňovce k ul. K Blahobytu“ is the west
+    # side of Benešovo náměstí in RÚIAN; it belongs on the square's page too, by its own name
+    own = item(D(2026, 11, 4), "Wolkerova", text="Wolkerova - parkoviště u č. p. 2122-2123", method="segment")
+    on = item(D(2026, 11, 30), "Lexova")                       # filed under Lexova, lies on Wolkerova
+    off = item(D(2026, 12, 1), "Josefa Ressla")                # a street of its own nearby
+    cross = item(D(2026, 12, 2), "Lexova", text="Lexova od ul. A k ul. B")    # crosses Wolkerova only
+    wolk = STREETS[2].geometry
+    assert STREETS[2].name == "Wolkerova"
+    geoms = {on["key"]: line((15.756, 50.0261), (15.762, 50.0261)), off["key"]: line((15.753, 50.024), (15.758, 50.024)),
+             cross["key"]: line((15.759, 50.022), (15.759, 50.03))}
+    got = cq.of_street([own, on, off, cross], "wolkerova", wolk, geoms)
+    assert [i["key"] for i in got] == [own["key"], on["key"]]
+    assert got[0] is own and got[1]["short"] == "Lexova v celé délce, obě strany" and got[1]["method"] == "segment"
+    assert cq.of_street([own, on], "wolkerova", None, geoms) == [own]       # without a line: by name only
+    assert q.cleaning(got, TODAY).next == D(2026, 11, 30)
 
 
 def test_street_page(fixture):

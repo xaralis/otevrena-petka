@@ -63,9 +63,28 @@ def sources(obvod: str) -> Sources:
     cls = uq.closures(uq.seen_since(obvody.ObvodFilter.only(obvod), now - dt.timedelta(days=WINDOW)), now)
     return Sources(reports=lambda name: street_rows(obvod, st.fold(name)), notices=q.street_notices,
                    resolutions=lambda name: q.resolutions(name)[0],
-                   cleanings=lambda name: [i for i in its if i["street"] == name],
+                   cleanings=_cleanings(obvod, its),
                    closures=lambda name: [c for c in cls if uq.names(c, name)],
                    containers=_near_containers(obvod), svoz=_svoz)
+
+
+def _cleanings(obvod: str, its: list[dict]) -> Callable[[str], list]:
+    """name -> the street's cleanings, with stretches filed under another street that lie on
+    its line (petka.cisteni.queries.of_street)."""
+    from ..cisteni import queries as cq
+    from ..usneseni.text import slug
+    from . import streets as st
+    every = st.streets(obvod)
+    geoms: dict = {}
+
+    def get(name: str) -> list:
+        s = every.get(slug(name))
+        if not s:
+            return [i for i in its if i["street"] == name]
+        if not geoms:
+            geoms.update(cq.geometries(obvod))
+        return cq.of_street(its, s.slug, s.geometry, geoms)
+    return get
 
 
 def _svoz(name: str) -> list:

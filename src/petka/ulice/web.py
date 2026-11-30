@@ -194,7 +194,8 @@ def street(request: Request, slug: str, radky: str = "", detail: str = "cisteni"
     obvod = request.state.obvod.id
     every = st.streets(obvod)
     s = every.get(slug)
-    its = [i for i in cq.items(obvod, cq.year_start(today)) if i["slug"] == slug]
+    geoms = cq.geometries(obvod)
+    its = cq.of_street(cq.items(obvod, cq.year_start(today)), slug, s.geometry if s else None, geoms)
     if not s and not its:
         raise HTTPException(404)
     cl = q.cleaning(its, today)
@@ -202,7 +203,7 @@ def street(request: Request, slug: str, radky: str = "", detail: str = "cisteni"
     cleaning_ctx = {
         "cl_rows": [i for i in its if i["date"] >= today] + sorted((i for i in its if i["date"] < today),
                                                                   key=lambda i: i["date"], reverse=True),
-        "gen": cw.genitive(its[0]["street"] if its else s.name), **subscribe([slug]),
+        "gen": cw.genitive(s.name if s else its[0]["street"]), **subscribe([slug]),
         "ics": f"/verejny-prostor/blokove-cisteni/ulice/{slug}.ics",
         "cl_source": csource.PAGE, "cl_checked": checked.date() if checked else None,
     }
@@ -216,7 +217,6 @@ def street(request: Request, slug: str, radky: str = "", detail: str = "cisteni"
     names = {x.slug: x.name for x in every.values()}
     reps = q.street_reports(obvod, s.name)
     res, n_res = q.resolutions(s.name)
-    geoms = cq.geometries(obvod)
     cl_href = "#cisteni" if its else "/verejny-prostor/blokove-cisteni"
 
     # the map: the street, its cleaned places (a line on the street's own line, an area filed

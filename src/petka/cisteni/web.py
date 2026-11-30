@@ -120,10 +120,14 @@ def feed(request: Request, ulice: str = ""):
 
 @pages.get("/ulice/{slug}.ics")
 def street_feed(request: Request, slug: str):
-    its = q.items(request.state.obvod.id, q.year_start(_today()), [slug])
+    from ..ulice import streets as st
+    obvod = request.state.obvod.id
+    s = st.streets(obvod).get(slug)
+    its = q.items(obvod, q.year_start(_today()), None if s else [slug])
+    its = q.of_street(its, slug, s.geometry, q.geometries(obvod)) if s else its
     if not its:
         raise HTTPException(404)
-    return _feed(request, its, f"Blokové čištění – {its[0]['street']}")
+    return _feed(request, its, f"Blokové čištění – {s.name if s else its[0]['street']}")
 
 
 @pages.get("/ulice/{slug}")
