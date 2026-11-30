@@ -300,7 +300,8 @@ def test_kapitoly_estimate_from_the_rozpis_of_another_year():
 
 def test_kapitoly_lines_without_subtotals():
     from petka.rozpocet import kapitoly
-    ln = lambda name, r, a, d: {"name": name, "par": "3419", "pol": 6121, "org": None, "r": r, "a": a, "_d": d}
+    rows = []
+    ln = lambda name, r, a, d: rows.append(0) or {"name": name, "par": "3419", "pol": 6121, "org": None, "r": r, "a": a, "_d": d, "_r": len(rows)}
     lines = [ln("veřejné hřiště (pumptrack)", 450.0, 90.0, -1),       # the ukazatel's own row has a § too
              ln("PHM", 80.0, 40.0, 1), ln("PHM auto", 30.0, 10.0, 2), ln("PHM technika", 50.0, 30.0, 2),
              ln("část z dotace", 100.0, 0.0, 1), ln("materiál", 5.0, 0.0, 1), ln("služby", 5.0, 0.0, 1)]

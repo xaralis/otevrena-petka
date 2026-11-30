@@ -81,7 +81,8 @@ def _chapters(year: int | None, by_paragraf: bool = False) -> dict | None:
     "by_par": {par: {orj: r}}, ...}. From the ekonomický odbor's file for the year, else estimated
     from the nearest year that has one (ukazatele named as there); None without any file."""
     data = kapitoly.load(year) if year else None
-    out = {"year": year, "estimate": False, "basis": None, "period": data and data.get("period")}
+    out = {"year": year, "estimate": False, "basis": None, "period": data and data.get("period"),
+           "source": data and data.get("source")}
     if data:   # the sociální fond has its own sheet; shown as a kapitola, as in estimated years
         ks = data["kapitoly"] + ([data["fond"]] if data.get("fond") else [])
     else:
@@ -269,7 +270,7 @@ def indicator(request: Request, token: str, orj: str, ukazatel: str = "", rok: s
     unit, fmt = ("mil. Kč", q.mil) if max(max(v["r"], v["a"]) for v in found.values()) >= 2000 else ("tis. Kč", q.tis)
     series, ticks = q.columns([{"year": y, "r": v["r"], "a": v["a"]} for y, v in found.items()], sorted(found), 220, fmt)
     pairs = sorted({(x["par"], x["pol"]) for x in f["lines"] if x["par"]}, key=lambda x: (x[0], x[1] or 0))
-    inv, n, s = q.invoices(year, pairs=pairs, limit=12)
+    inv, n, s = q.invoices(year, pairs=pairs, limit=12) if pairs else ([], 0, 0.0)
     lines = sorted(f["lines"], key=lambda x: -abs(x["r"]))
     for x in lines:
         x["pol_label"] = (names.POLOZKA.get(str(x["pol"])) or source.official("polozka", x["pol"]) or "") if x["pol"] else ""
@@ -278,7 +279,7 @@ def indicator(request: Request, token: str, orj: str, ukazatel: str = "", rok: s
         request, base, "oblasti", year=year, orj=orj, name=name, ukazatel=ukazatel, kapitola=f["k"]["name"],
         u_years=sorted(found), r=f["r"], a=f["a"], k_share=q.pct(f["r"], f["k"]["r"]), series=series, ticks=ticks,
         unit=unit, fmt=fmt, lines=lines, invoices=inv, inv_n=n, inv_sum=s, describe=q.describe, kinds=names.ITEM_KIND,
-        period=kapitoly.load(year).get("period"), label=names.PARAGRAF))
+        period=kapitoly.load(year).get("period"), source=kapitoly.load(year).get("source"), label=names.PARAGRAF))
 
 
 @pages.get("/oblasti/{par}", response_class=HTMLResponse)

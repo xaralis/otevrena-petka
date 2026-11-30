@@ -98,7 +98,7 @@ def _sheets(path: Path) -> list[_Sheet]:
 def _columns(sheet) -> dict | None:
     head = [re.sub(r"\s+", " ", str(v)).strip() for v in sheet.values(0)]
     col = {h: i for i, h in enumerate(head) if h in ("Výdaje", "§", "Pol", "Org")}
-    budget = [i for i, h in enumerate(head) if h.startswith("Aktuální rozpočet")]
+    budget = [i for i, h in enumerate(head) if h.startswith(("Aktuální rozpočet", "Upravený rozpočet"))]
     spent = [i for i, h in enumerate(head) if h.startswith("Čerpání rozpočtu")]
     if len(col) < 4 or not budget or not spent:
         return None
@@ -115,6 +115,7 @@ def _leaves(lines: list[dict]) -> list[dict]:
     rozpočet and čerpání both; repeated, so that
     subtotals of subtotals go too."""
     lines = list(lines)
+    rows = {x["_r"] for x in lines}
     while True:
         drop = None
         for i, x in enumerate(lines):
@@ -122,7 +123,8 @@ def _leaves(lines: list[dict]) -> list[dict]:
                 continue
             r = a = 0.0
             j = i + 1
-            while j < len(lines) and r < x["r"] - 0.0005 and lines[j]["_d"] > x["_d"]:
+            while (j < len(lines) and r < x["r"] - 0.0005 and lines[j]["_d"] > x["_d"]
+                   and set(range(lines[j - 1]["_r"] + 1, lines[j]["_r"])) <= rows):   # no row between without a §
                 r += lines[j]["r"]
                 a += lines[j]["a"]
                 j += 1
@@ -130,7 +132,7 @@ def _leaves(lines: list[dict]) -> list[dict]:
                 drop = i
                 break
         if drop is None:
-            return [{k: v for k, v in x.items() if k != "_d"} for x in lines]
+            return [{k: v for k, v in x.items() if k not in ("_d", "_r")} for x in lines]
         del lines[drop]
 
 
@@ -148,10 +150,12 @@ def parse(path: str | Path) -> dict:
         year, period = year or c["year"], period or c["period"]
         kap = uk = None
         for r in range(1, sheet.nrows):
-            name = _clean(sheet.cell_value(r, c["Výdaje"]))
+            raw = str(sheet.cell_value(r, c["Výdaje"])).strip()
+            name = _clean(raw)
             if not name or SKIP.match(name):
                 continue
             bold, italic, indent = sheet.fmt(r, c["Výdaje"])
+            dash = raw[:1] in "-–"       # older files mark a deeper row only by a leading dash
             par = _par(sheet.cell_value(r, c["§"]))
             amt = {"r": round(_num(sheet.cell_value(r, c["r"])), 3),
                    "a": round(_num(sheet.cell_value(r, c["a"])) / 1000, 3)}
@@ -170,7 +174,7 @@ def parse(path: str | Path) -> dict:
                 continue
             line = ({"name": name, "par": par, "pol": _int(sheet.cell_value(r, c["Pol"])),
                      "org": _int(sheet.cell_value(r, c["Org"])), **amt,
-                     "_d": -1 if not italic and not indent else indent * 2 + italic} if par else None)
+                     "_r": r, "_d": -1 if not italic and not indent and not dash else indent * 4 + italic * 2 + dash} if par else None)
             if not italic and not indent:
                 uk = {"name": name, **amt, "lines": [line] if line else []}
                 kap["ukazatele"].append(uk)
@@ -227,11 +231,20 @@ def _nest(ukazatele: list[dict]) -> list[dict]:
     while i < len(ukazatele):
         u = ukazatele[i]
         j, s = i + 1, 0.0
-        if not u["lines"] and u["r"]:
+        own = len(u["lines"]) == 1 and u["lines"][0]["name"] == u["name"]   # older files: the row has a § too
+        if (not u["lines"] or own) and u["r"]:
             while j < len(ukazatele) and s < u["r"] - 0.001:
                 s += ukazatele[j]["r"]
                 j += 1
-        if j > i + 1 and abs(s - u["r"]) < 0.001:
+        parts = ukazatele[i + 1:j]
+        if own:   # a ukazatel of its own may just happen to equal the next ones (dotace 15 = 10 + 5):
+            # its parts must have its paragraf and add up in čerpání too
+            par = u["lines"][0]["par"]
+            own = (len(parts) > 1 and all(x["par"] == par for p in parts for x in p["lines"]) and all(p["lines"] for p in parts)
+                   and abs(sum(p["a"] for p in parts) - u["a"]) < 0.005)
+        if j > i + 1 and abs(s - u["r"]) < 0.001 and (own or not u["lines"]):
+            if own:
+                u["lines"] = []
             for part in ukazatele[i + 1:j]:
                 u["lines"] += [{**x, "name": f"{part['name']}: {x['name']}" if x["name"] != part["name"] else x["name"]}
                                for x in part["lines"]]
