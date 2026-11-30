@@ -23,8 +23,10 @@ _YEAR_LINK = re.compile(
     r'<span class="LinkCell-title">(\d{4})[^<]*</span>')
 _CARD = re.compile(r'<a([^>]*class="document-Card[^"]*"[^>]*)>(.*?)</a>', re.S)
 _TITLE = re.compile(r'document-Card-title">(.*?)</span>', re.S)
+# The number is optional: the constituent meeting is sometimes published without it
+# ("Usnesení a zápis z ustavujícího jednání … ze dne 18.11.2026"); it is always no. 1 of the term.
 _MEETING = re.compile(
-    r"(?P<num>\d+)\.\s*(?:(?P<kind>řádné|mimořádné|ustavující)\w*\s+)?(?:jednání|zasedání)"
+    r"(?:(?P<num>\d+)\.\s*|\b)(?:(?P<kind>řádné|mimořádné|ustavující)\w*\s+)?(?:jednání|zasedání)"
     r".*?ze dne\s+(?P<d>\d{1,2})\.\s*(?P<m>\d{1,2})\.\s*(?P<y>\d{4})", re.I | re.S)
 
 
@@ -49,9 +51,9 @@ class Document:
 def parse_title(title: str) -> dict:
     out: dict = {"is_attachment": bool(re.match(r"\s*Příloh", title, re.I))}
     m = _MEETING.search(title)
-    if m:
+    if m and (m["num"] or (m["kind"] or "").lower() == "ustavující"):
         kind = (m["kind"] or "").lower()
-        out.update(number=int(m["num"]),
+        out.update(number=int(m["num"] or 1),
                    kind={"řádné": "radne", "mimořádné": "mimoradne",
                          "ustavující": "ustavujici"}.get(kind),
                    date=dt.date(int(m["y"]), int(m["m"]), int(m["d"])))
