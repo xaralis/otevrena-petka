@@ -18,6 +18,13 @@ def test_title_parsing():
     t = scrape.parse_title("Usnesení z 3. jednání ZMO Pardubice V ze dne 22.2.2023")
     assert (t["number"], t["kind"]) == (3, None)
     assert scrape.parse_title("Příloha k usnesení ZMO Pardubice V ze dne 8.11.2023")["is_attachment"]
+    t = scrape.parse_title("Usnesení a zápis z ustavujícího jednání Zastupitelstva městského obvodu "
+                           "Pardubice V ze dne 18.11.2026")
+    assert (t["number"], t["kind"], t["date"]) == (1, "ustavujici", dt.date(2026, 11, 18))
+    t = scrape.parse_title("Usnesení a zápis z 1. ustavujícího jednání Zastupitelstva městského obvodu "
+                           "Pardubice V ze dne 31.10.2018")
+    assert (t["number"], t["kind"]) == (1, "ustavujici")
+    assert "number" not in scrape.parse_title("Usnesení z jednání ZMO Pardubice V ze dne 8.11.2023")
 
 
 def test_counts_in_raw():
