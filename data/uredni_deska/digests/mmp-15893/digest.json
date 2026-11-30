@@ -1,0 +1,363 @@
+{
+ "notice_id": "mmp-15893",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T13:24:24+00:00",
+ "source": {
+  "title": "Návrh stanovení místní úpravy provozu v ulici Železničního pluku v Pardubicích",
+  "url": "https://pardubice.eu/uredni-deska?id=15893",
+  "board": "mmp",
+  "mo5": true
+ },
+ "cluster": "doprava",
+ "headline": "Návrh: v ulici Železničního pluku zmizí značka zákaz stání, připomínky do 14. 1. 2027",
+ "summary": "Magistrát navrhuje odstranit značku zákaz stání v ulici Železničního pluku poblíž křižovatky s ulicí Svobody. Považuje ji za nadbytečnou, protože dostatečnou šířku pro průjezd zajišťuje značka zákaz zastavení na druhé straně silnice. Zatím jde jen o návrh, ke kterému se můžete vyjádřit.",
+ "where": "Ulice Železničního pluku poblíž křižovatky s ulicí Svobody",
+ "period": {
+  "from": null,
+  "to": null,
+  "text": "Zatím jde o návrh. Termín odstranění značky v oznámení uvedený není."
+ },
+ "action": {
+  "what": "Podat připomínky nebo námitky k návrhu",
+  "deadline": "2027-01-14",
+  "how": "Obraťte se na Magistrát města Pardubic, odbor dopravy, nám. Republiky 12, 530 21 Pardubice, a uveďte číslo jednací MmP 234166/2026. Vlastníci dotčených nemovitostí podávají písemné námitky s odůvodněním. K pozdějším podáním se nepřihlíží."
+ },
+ "affects": "Řidiče, kteří v ulici Železničního pluku zastavují a parkují, obyvatele okolních domů a vlastníky dotčených nemovitostí.",
+ "facts": [
+  {
+   "label": "Co se má změnit",
+   "value": "Odstraní se značka zákaz stání (B29)."
+  },
+  {
+   "label": "Proč",
+   "value": "Zákaz stání je podle magistrátu nadbytečný."
+  },
+  {
+   "label": "Druhá strana ulice",
+   "value": "Průjezdnou šířku tam zajišťuje značka zákaz zastavení (B28)."
+  },
+  {
+   "label": "Stanovisko policie",
+   "value": "Magistrát ho obdržel, je ze dne 23. 11. 2026."
+  },
+  {
+   "label": "Lhůta pro připomínky",
+   "value": "do 14. 1. 2027"
+  },
+  {
+   "label": "Číslo jednací",
+   "value": "MmP 234166/2026"
+  }
+ ],
+ "signs": [
+  {
+   "code": "B29",
+   "text": null,
+   "change": "odstranit"
+  },
+  {
+   "code": "B28",
+   "text": null,
+   "change": "zustava"
+  }
+ ],
+ "places": [
+  "Železničního pluku"
+ ],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": {
+  "file": "mmp-15893-2.pdf",
+  "page": 1,
+  "box": [
+   0.085,
+   0.162,
+   0.923,
+   0.9
+  ],
+  "caption": "Značka zákaz stání, která se má odstranit, je na výkresu v červeném kroužku."
+ },
+ "parking": null,
+ "visual_plan": "Ukázat výřez situačního výkresu, kde je rušená značka v červeném kroužku, případně doplnit mapu s bodem u křižovatky Železničního pluku a Svobody.",
+ "reviewer_notes": "Výpočet lhůty: vyvěšeno na desce magistrátu 30. 11. 2026, 15. den vyvěšení (den zveřejnění) je 15. 12. 2026, plus 30 dnů = 14. 1. 2027.\n\nDokument neříká, na které světové straně ulice značka stojí. Na výkresu je u domu s číslem 2184.\n\nVýkres šedě zobrazuje i další značky (P4, B29, E9) u křižovatky. Nejsou označené k odstranění, proto nejsou v seznamu značek. B28 na druhé straně ulice zmiňuje jen text odůvodnění, na výřezu výkresu vidět není.\n\nOznámení neuvádí, jakým způsobem (e-mail, datová schránka apod.) lze připomínky podat. Uvedená adresa je z hlavičky dokumentu.",
+ "visual": {
+  "map": [
+   {
+    "kind": "street",
+    "label": "Železničního pluku",
+    "source_text": "Železničního pluku",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        15.773001,
+        50.027218
+       ],
+       [
+        15.773029,
+        50.028055
+       ]
+      ],
+      [
+       [
+        15.773029,
+        50.028055
+       ],
+       [
+        15.773037,
+        50.028495
+       ]
+      ],
+      [
+       [
+        15.773001,
+        50.027218
+       ],
+       [
+        15.773032,
+        50.027103
+       ]
+      ],
+      [
+       [
+        15.773286,
+        50.024258
+       ],
+       [
+        15.77318,
+        50.025396
+       ]
+      ],
+      [
+       [
+        15.773309,
+        50.023845
+       ],
+       [
+        15.773286,
+        50.024258
+       ]
+      ],
+      [
+       [
+        15.773166,
+        50.025537
+       ],
+       [
+        15.773089,
+        50.026426
+       ]
+      ],
+      [
+       [
+        15.773032,
+        50.027103
+       ],
+       [
+        15.773089,
+        50.026426
+       ]
+      ],
+      [
+       [
+        15.773166,
+        50.025537
+       ],
+       [
+        15.77318,
+        50.025396
+       ]
+      ],
+      [
+       [
+        15.773365,
+        50.023254
+       ],
+       [
+        15.773309,
+        50.023845
+       ]
+      ],
+      [
+       [
+        15.773037,
+        50.028495
+       ],
+       [
+        15.773077,
+        50.029186
+       ]
+      ]
+     ]
+    }
+   }
+  ],
+  "ortho": {
+   "file": "ortofoto.jpg",
+   "width": 1200,
+   "height": 750,
+   "bbox": [
+    15.761374353032656,
+    50.0214744,
+    15.784991646967343,
+    50.0309656
+   ],
+   "shapes": [
+    {
+     "kind": "line",
+     "d": "M590.8,296.1 L592.2,230.0"
+    },
+    {
+     "kind": "line",
+     "d": "M592.2,230.0 L592.6,195.2"
+    },
+    {
+     "kind": "line",
+     "d": "M590.8,296.1 L592.3,305.2"
+    },
+    {
+     "kind": "line",
+     "d": "M605.2,530.0 L599.8,440.1"
+    },
+    {
+     "kind": "line",
+     "d": "M606.4,562.7 L605.2,530.0"
+    },
+    {
+     "kind": "line",
+     "d": "M599.1,429.0 L595.2,358.7"
+    },
+    {
+     "kind": "line",
+     "d": "M592.3,305.2 L595.2,358.7"
+    },
+    {
+     "kind": "line",
+     "d": "M599.1,429.0 L599.8,440.1"
+    },
+    {
+     "kind": "line",
+     "d": "M609.2,609.4 L606.4,562.7"
+    },
+    {
+     "kind": "line",
+     "d": "M592.6,195.2 L594.6,140.6"
+    }
+   ],
+   "credit": "Ortofoto © ČÚZK, CC BY 4.0, upraveno (vyznačeno místo)"
+  },
+  "drawing": {
+   "file": "vykres.png",
+   "caption": "Značka zákaz stání, která se má odstranit, je na výkresu v červeném kroužku.",
+   "annotated": "vykres-popis.png",
+   "marks": [
+    {
+     "x": 0.793,
+     "y": 0.64,
+     "text": "značka zákaz stání, kterou magistrát navrhuje odstranit",
+     "kind": "zrusene"
+    },
+    {
+     "x": 0.636,
+     "y": 0.688,
+     "text": "značka dej přednost v jízdě, jen pro orientaci",
+     "kind": "stavajici"
+    },
+    {
+     "x": 0.474,
+     "y": 0.817,
+     "text": "jiná značka zákaz stání s dodatkovou tabulkou, jen pro orientaci",
+     "kind": "stavajici"
+    },
+    {
+     "x": 0.711,
+     "y": 0.16,
+     "text": "ulice Železničního pluku",
+     "kind": "misto"
+    }
+   ],
+   "legend": [
+    {
+     "color": "tmavě červený kroužek",
+     "meaning": "zvýrazňuje značku, které se návrh týká"
+    }
+   ]
+  },
+  "signs": [
+   {
+    "code": "B29",
+    "name": "Zákaz stání",
+    "image": "B29.png",
+    "text": null,
+    "change": "odstranit"
+   },
+   {
+    "code": "B28",
+    "name": "Zákaz zastavení",
+    "image": "B28.png",
+    "text": null,
+    "change": "zustava"
+   }
+  ],
+  "parking": null,
+  "photo": null,
+  "thumb": "nahled.jpg"
+ },
+ "problems": [
+  "datum lhůta 2027-01-14 v dokumentu není doslova"
+ ],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Co se mění, místo, důvod, stanovisko policie, číslo jednací i lhůta odpovídají originálu."
+   },
+   "uplnost": {
+    "score": 5,
+    "reason": "Karta uvádí, co se mění, kde, koho se to týká, jak podat připomínky a do kdy."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je srozumitelný, jen kódy značek a číslo jednací jsou mírně úřední, ale vždy s vysvětlením."
+   },
+   "obrazky": {
+    "score": 4,
+    "reason": "Výkres s očíslovanými popisky správně ukazuje odstraňovanou značku i okolní značky; letecký snímek je jen přehledový a místo na něm vyznačené není."
+   }
+  },
+  "summary": "Karta věrně a srozumitelně popisuje návrh na odstranění značky zákaz stání v ulici Železničního pluku. Správně uvádí i dopočítanou lhůtu pro připomínky a výkres jasně ukazuje, o kterou značku jde.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "lhuta",
+    "value": "2027-01-14",
+    "verdict": "spocitano_spravne",
+    "evidence": "Vyvěšeno 30. 11. 2026, 15. den vyvěšení (den zveřejnění) je 15. 12. 2026, k tomu 30 dnů je 14. 1. 2027; originál stanoví lhůtu 30 dnů ode dne zveřejnění, tedy od posledního dne vývěsní lhůty."
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T13:24:41+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 3,
+   "input": 12,
+   "cache_read": 15319,
+   "cache_write": 35343,
+   "output": 5517,
+   "usd": 0.2865
+  }
+ },
+ "published_at": "2026-11-30T13:24:41+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}
