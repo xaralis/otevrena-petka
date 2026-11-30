@@ -27,7 +27,7 @@
     <p class="rz-lead" style="margin-bottom:1.2rem">Fakturou obvod platí {{ 'necelou polovinu' if share < 50 else 'víc než polovinu' }} svých výdajů ({{ share }} %). Zbytek jsou mzdy, odvody, příspěvky a převody městu.</p>
     {% endif %}
     {% if rows %}
-    <ol class="rz-inv">{% for f in rows %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a> · {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
+    <ol class="rz-inv">{% for f in rows %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a> · {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
     {% set qs = 'rok=' ~ year ~ ('&oblast=' ~ oblast if oblast else '') ~ ('&razeni=oblast' if razeni == 'oblast' else '') ~ ('&hledat=' ~ hledat|urlencode if hledat else '') %}
     <div class="pager"><span class="muted">{{ (page - 1) * 20 + 1 }}–{{ [page * 20, n]|min }} z {{ n }}</span><span style="display:flex;gap:1rem">{% if page > 1 %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page - 1 }}">← Předchozí</a>{% endif %}{% if page < pages %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page + 1 }}">Další →</a>{% endif %}</span></div>
     {% else %}<div class="empty">Nic jsme nenašli. Zkuste jiné slovo nebo všechny oblasti.</div>{% endif %}
@@ -35,7 +35,7 @@
   </div>
   <aside>
     <h3 class="side-h">{{ 'Letos nejnákladnější' if year == years[-1] else 'Nejnákladnější v roce ' ~ year }}</h3>
-    <ul class="rz-top">{% for t in top %}<li><a href="{{ base }}/oblasti/{{ t.paragraph }}?rok={{ year }}">{{ label.get(t.paragraph|string, t.name) }}</a><span style="white-space:nowrap"><b>{{ mil(t.s) }}</b> <span class="rz-unit">mil. Kč</span></span></li>{% endfor %}</ul>
+    <ul class="rz-top">{% for t in top %}<li><a href="{{ base }}/oblasti/{{ t.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(t.paragraph|string, t.name) }}</a><span style="white-space:nowrap"><b>{{ mil(t.s) }}</b> <span class="rz-unit">mil. Kč</span></span></li>{% endfor %}</ul>
     <h3 class="side-h" style="margin-top:1.6rem">Zkratky v popisech</h3>
     <dl class="rz-abbr"><dt>DH</dt><dd>dětské hřiště</dd><dt>VDZ</dt><dd>vodorovné dopravní značení</dd><dt>PD</dt><dd>projektová dokumentace</dd><dt>TDI</dt><dd>technický dozor investora</dd><dt>MO V</dt><dd>městský obvod Pardubice V</dd></dl>
     <h3 class="side-h" style="margin-top:1.6rem">Smlouvy</h3>

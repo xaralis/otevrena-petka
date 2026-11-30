@@ -1,15 +1,19 @@
 {% extends "rozpocet/_layout.html" %}
-{% from "rozpocet/_macros.html" import year_switch, status with context %}
-{% block title %}Oblasti rozpočtu {{ year }}{% endblock %}
+{% from "rozpocet/_macros.html" import year_switch, clen_switch, status with context %}
+{% block title %}{{ 'Kapitoly' if clen else 'Oblasti' }} rozpočtu {{ year }}{% endblock %}
 {% block main %}
 <div id="vyber" style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-bottom:.8rem;scroll-margin-top:1rem">
   {{ year_switch(base ~ '/oblasti', year, '&pohled=zmena' if view == 'zmena' else '') }}
-  {% if (year - 1) in years %}
+  {{ clen_switch(base ~ '/oblasti', year, '#vyber') }}
+  {% if (year - 1) in years and not clen %}
   <nav class="switch" aria-label="Pohled" style="margin:0;--sw:13rem">
     <a href="{{ base }}/oblasti?rok={{ year }}#vyber"{% if view == 'plan' %} aria-current="page"{% endif %}>Rozpočet a skutečnost</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=zmena#vyber"{% if view == 'zmena' %} aria-current="page"{% endif %}>Co se změnilo proti {{ year - 1 }}</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=vyvoj#vyber"{% if view == 'vyvoj' %} aria-current="page"{% endif %}>Vývoj v letech</a>
   </nav>
   {% endif %}
 </div>
+{% if clen %}
+{% include "rozpocet/_kapitoly.html" %}
+{% else %}
 <p class="note" style="margin:0 0 2.2rem">{% if view == 'vyvoj' %}Každá oblast od roku {{ years[0] }}: obrys je upravený rozpočet, výplň skutečnost. Každý graf má vlastní měřítko, maximum je napsané vlevo nahoře.{% elif view == 'zmena' %}Upravený rozpočet na rok {{ year }} proti rozpočtu na rok {{ year - 1 }}, osa v mil. Kč. Seřazeno od největšího nárůstu po největší pokles. Částky uvidíte po najetí na čáru. Účely pod 50 tis. Kč v obou letech vynecháváme.{% else %}Upravený rozpočet na rok {{ year }}: {{ mil(total) }} mil. Kč. {{ status(year) }}{% endif %}</p>
 
 {% if view == 'zmena' %}
@@ -83,6 +87,7 @@
 {% endfor %}
 
 {% endif %}
-<p class="note">Oblasti jsou oddíly a účely paragrafy státní rozpočtové skladby (vyhláška č. 412/2021 Sb.), stejné pro každou obec v Česku. Oblasti pod 1 % rozpočtu jsou sloučené v Ostatních. Srozumitelné názvy jsme doplnili my, úřední jsou šedě. V materiálech pro zastupitelstvo je rozpočet tříděný jinak, podle <a href="{{ base }}/kapitoly">kapitol obvodu</a> (dokumenty na <a href="https://pardubice.eu/rozpocet-mo5">webu obvodu</a>).</p>
-<p class="note">Odvod a převody městu: obvod posílá městu podíl z vybraného místního poplatku za komunální odpad (konsolidační převod mezi obvodem a městem). Rozklikávací rozpočet města ho chybně vede mezi výdaji veřejné správy jako „Úroky z vklad. účtu“. Ve skutečnosti nejde o výdaj na chod obvodu, ale o odvod části vybraných příjmů.</p>
+{% endif %}
+{% if not clen %}<p class="note">Oblasti jsou oddíly a účely paragrafy státní rozpočtové skladby (vyhláška č. 412/2021 Sb.), stejné pro každou obec v Česku. Oblasti pod 1 % rozpočtu jsou sloučené v Ostatních. Srozumitelné názvy jsme doplnili my, úřední jsou šedě. V materiálech pro zastupitelstvo je rozpočet tříděný jinak, podle <a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly">kapitol obvodu</a> (dokumenty na <a href="https://pardubice.eu/rozpocet-mo5">webu obvodu</a>).</p>
+<p class="note">Odvod a převody městu: obvod posílá městu podíl z vybraného místního poplatku za komunální odpad (konsolidační převod mezi obvodem a městem). Rozklikávací rozpočet města ho chybně vede mezi výdaji veřejné správy jako „Úroky z vklad. účtu“. Ve skutečnosti nejde o výdaj na chod obvodu, ale o odvod části vybraných příjmů.</p>{% endif %}
 {% endblock %}

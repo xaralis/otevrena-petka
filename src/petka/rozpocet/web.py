@@ -10,7 +10,7 @@ import hmac
 import os
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 from ..web.render import tpl
 from . import kapitoly, names, queries as q, source
@@ -68,14 +68,37 @@ def _year(rok: str, ys: list[int]) -> int:
     return int(rok) if rok.isdigit() and int(rok) in ys else ys[-1]
 
 
+def _clen(request: Request) -> str:
+    """The breakdown of expenditure the visitor chose: "" = oblasti (state classification),
+    "kapitoly" = the district's own kapitoly. Every link in the section keeps it (cq)."""
+    return "kapitoly" if request.query_params.get("clen") == "kapitoly" else ""
+
+
+def _chapters(year: int | None) -> dict | None:
+    """Kapitoly of the year with ukazatele, shares and percentages for the pages; None without
+    a file for the year."""
+    data = kapitoly.load(year) if year else None
+    if not data:
+        return None
+    total = sum(k["r"] for k in data["kapitoly"])
+    for k in data["kapitoly"]:
+        k.update(pct=q.pct(k["a"], k["r"]), share=q.share(k["r"], total),
+                 plan_label=q.mil(k["r"]), actual_label=q.mil(k["a"]))
+        k["ukazatele"] = [dict(u, pct=q.pct(u["a"], u["r"])) for u in k["ukazatele"] if u["r"] or u["a"]]
+    return {**data, "total": total}
+
+
 def _ctx(request: Request, base: str, tab: str, **kw) -> dict:
     ys = [y["year"] for y in q.years()]
+    clen = _clen(request)
     as_of = {y["year"]: y["as_of"] for y in q.years()}
     year = kw.get("year")
     running = bool(year and year == ys[-1] and as_of[year] and as_of[year].year == year)
     return {"base": base, "tab": tab, "years": ys, "as_of": as_of, "today": dt.date.today(),
             "mil": q.mil, "tis": q.tis, "marks": _marks([s["year"] for s in kw.get("series") or []]), "running": running,
-            "zatim": " zatím" if running else "", **kw}
+            "zatim": " zatím" if running else "", "clen": clen, "cq": "&clen=kapitoly" if clen else "",
+            "kap_years": kapitoly.years(), "label": names.PARAGRAF,
+            "polozka": lambda c: names.POLOZKA.get(str(c)) or source.official("polozka", c) or str(c), **kw}
 
 
 def _render(request: Request, name: str, ctx: dict):
@@ -104,6 +127,7 @@ def overview(request: Request, token: str, rok: str = ""):
                   if last_closed in tot else None)
     return _render(request, "prehled.html", _ctx(
         request, base, "prehled", year=year, t=t, series=series, ticks=ticks, groups=groups,
+        chapters=_chapters(year) if _clen(request) else None,
         from_city=FROM_CITY.get(year), last_closed=last_closed, closed_pct=closed_pct,
         first=series[0] if series else None, peak=max(series, key=lambda s: s["a"]) if series else None))
 
@@ -113,6 +137,9 @@ def areas(request: Request, token: str, rok: str = "", pohled: str = ""):
     base = _check(token)
     ys = [y["year"] for y in q.years()]
     year = _year(rok, ys)
+    if _clen(request):
+        return _render(request, "oblasti.html", _ctx(request, base, "oblasti", year=year, view="plan",
+                                                      chapters=_chapters(year)))
     view = pohled if pohled in ("zmena", "vyvoj") else "plan"
     if view == "zmena" and (year - 1) not in ys:
         view = "plan"
@@ -134,22 +161,11 @@ def _item(par: str, item: int, ys: list[int]) -> dict | None:
     return {"item": item, "series": series, "ticks": ticks, "unit": unit, "fmt": fmt}
 
 
-@pages.get("/kapitoly", response_class=HTMLResponse)
-def chapters(request: Request, token: str, rok: str = ""):
-    """The district's own breakdown (kapitoly → závazné ukazatele), from the ekonomický odbor's
-    Čerpání rozpočtu; only for the years we have a file of (kapitoly.DIR)."""
-    base = _check(token)
-    have = kapitoly.years()
-    year = int(rok) if rok.isdigit() and int(rok) in have else (have[-1] if have else None)
-    data = kapitoly.load(year) if year else None
-    total = sum(k["r"] for k in data["kapitoly"]) if data else 0
-    if data:
-        for k in data["kapitoly"]:
-            k["pct"], k["share"] = q.pct(k["a"], k["r"]), q.share(k["r"], total)
-            k["ukazatele"] = [dict(u, pct=q.pct(u["a"], u["r"])) for u in k["ukazatele"] if u["r"] or u["a"]]
-    return _render(request, "kapitoly.html", _ctx(request, base, "kapitoly", year=year, have=have, data=data,
-                                                   total=total, label=names.PARAGRAF,
-                                                   polozka=lambda c: names.POLOZKA.get(str(c)) or source.official("polozka", c) or str(c)))
+@pages.get("/kapitoly")
+def chapters(token: str, rok: str = ""):
+    """Old address of the kapitoly view; it is now a choice on Přehled and Oblasti."""
+    _check(token)
+    return RedirectResponse(f"/finance/rozpocet/nahled/{token}/oblasti?clen=kapitoly" + (f"&rok={rok}" if rok.isdigit() else ""))
 
 
 @pages.get("/oblasti/{par}", response_class=HTMLResponse)

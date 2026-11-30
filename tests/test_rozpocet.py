@@ -238,7 +238,7 @@ def test_kapitoly_without_a_total_stay_apart():
     assert len(kapitoly._nest(uks)) == 2
 
 
-def test_kapitoly_page(monkeypatch, tmp_path):
+def test_kapitoly_are_a_choice_kept_in_links(monkeypatch, tmp_path):
     from fastapi.testclient import TestClient
     from petka.rozpocet import kapitoly, queries
     from petka.web.app import app
@@ -250,7 +250,15 @@ def test_kapitoly_page(monkeypatch, tmp_path):
     monkeypatch.setattr(kapitoly, "DIR", tmp_path)
     monkeypatch.setattr(queries, "years", lambda unit=None: [{"year": y, "as_of": dt.date(y, 12, 31)} for y in (2024, 2025, 2026)])
     monkeypatch.setenv("ROZPOCET_NAHLED_TOKEN", "a" * 24)
-    html = TestClient(app).get("/finance/rozpocet/nahled/" + "a" * 24 + "/kapitoly").text
-    assert "Životní prostředí" in html and "Osvětlení a výzdoba (test)" in html and "rozpis (2)" in html
+    base = "/finance/rozpocet/nahled/" + "a" * 24
+    c = TestClient(app)
+    html = c.get(base + "/oblasti?rok=2025&clen=kapitoly").text
+    assert "Osvětlení a výzdoba (test)" in html and "rozpis (2)" in html
+    assert "/oblasti/3631?rok=2025&amp;clen=kapitoly" in html            # proklik keeps the choice
+    assert "?rok=2024&amp;clen=kapitoly" in html                          # so does the year switch
+    assert base + "/faktury?clen=kapitoly" in html                    # and the tabs
     assert "Podle kapitol máme zatím jen rok 2025" in html
-    assert "/oblasti/3631?rok=2025" in html
+    missing = c.get(base + "/oblasti?rok=2026&clen=kapitoly").text
+    assert "Pro rok 2026 zatím rozpis podle kapitol obvodu nemáme" in missing
+    r = c.get(base + "/kapitoly?rok=2025", follow_redirects=False)
+    assert r.status_code == 307 and r.headers["location"].endswith("/oblasti?clen=kapitoly&rok=2025")
