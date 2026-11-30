@@ -286,7 +286,7 @@ def invoice_list(request: Request, token: str, rok: str = "", oblast: str = "", 
         heading = _kap_heading(ch["names"]) if ch else None
         choices = [(k, heading(k)[0]) for k in ch["names"] if ch["pairs"].get(k)] if ch else []
         oblast = kapitola if kapitola in dict(choices) else ""
-        pairs = sorted(ch["pairs"][oblast]) if oblast else None
+        pairs = sorted(ch["pairs"][oblast], key=lambda x: (x[0], x[1] or 0)) if oblast else None
     else:
         oblast = oblast if oblast.isdigit() and len(oblast) == 2 else ""
         present = sorted({str(p)[:2] for p in q.by_paragraph(year) if p.isdigit()})
