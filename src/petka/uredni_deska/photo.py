@@ -232,7 +232,7 @@ PLACEMENT_SCHEMA = {
     "type": "object", "additionalProperties": False,
     "required": ["view", "marks", "confidence", "reason"],
     "properties": {
-        "view": {"type": ["integer", "null"], "enum": [0, 1, 2, None]},
+        "view": {"anyOf": [{"type": "integer", "enum": [0, 1, 2]}, {"type": "null"}]},
         "marks": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
             "required": ["action", "code", "text", "x", "y"],
