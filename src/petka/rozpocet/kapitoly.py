@@ -107,7 +107,42 @@ def parse(path: str | Path) -> dict:
     for k in kapitoly:
         k["ukazatele"] = _nest(k["ukazatele"])
     kapitoly = [k for k in kapitoly if k["r"] or k["a"] or k["ukazatele"]]
-    return {"year": year, "period": period, "kapitoly": kapitoly}
+    fond = next((_fund(book, sh) for sh in book.sheets() if sh.name.lower().startswith("sociální fond")), None)
+    return {"year": year, "period": period, "kapitoly": kapitoly, **({"fond": fond} if fond else {})}
+
+
+def _fund(book, sheet) -> dict | None:
+    """The sociální fond (ORJ 16) expenditure: a separate fund the rozpis keeps apart (the
+    kapitoly only hold the transfer into it, § 6330), while the city's data has its spending
+    on § 6171/6112 and not the transfer. Kept so that estimate() can place those lines."""
+    head = None
+    for r in range(sheet.nrows):
+        row = [re.sub(r"\s+", " ", str(c.value)).strip() for c in sheet.row(r)]
+        if "Výdaje" in row and "Pol" in row:
+            head = r
+            col = {h: i for i, h in enumerate(row) if h in ("Výdaje", "§", "Pol", "Org")}
+            budget = [i for i, h in enumerate(row) if h.startswith("Aktuální")][-1]
+            spent = [i for i, h in enumerate(row) if h.startswith("Čerpání")][-1]
+            break
+    if head is None or len(col) < 4:
+        return None
+    fund = {"orj": "16", "name": "Sociální fond", "r": 0.0, "a": 0.0, "ukazatele": []}
+    for r in range(head + 1, sheet.nrows):
+        raw = str(sheet.cell_value(r, col["Výdaje"]))
+        name = _clean(raw)
+        if name.upper().startswith("VÝDAJE CELKEM"):
+            fund["r"], fund["a"] = round(_num(sheet.cell_value(r, budget)), 3), round(_num(sheet.cell_value(r, spent)) / 1000, 3)
+            break
+        par = _par(sheet.cell_value(r, col["§"]))
+        if not name or not par:
+            continue
+        fund["ukazatele"].append({"name": name, "r": round(_num(sheet.cell_value(r, budget)), 3),
+                                  "a": round(_num(sheet.cell_value(r, spent)) / 1000, 3),
+                                  "lines": [{"name": name, "par": par, "pol": _int(str(sheet.cell_value(r, col["Pol"])).split(",")[0]),
+                                             "org": _int(sheet.cell_value(r, col["Org"])),
+                                             "r": round(_num(sheet.cell_value(r, budget)), 3),
+                                             "a": round(_num(sheet.cell_value(r, spent)) / 1000, 3)}]})
+    return fund
 
 
 def _nest(ukazatele: list[dict]) -> list[dict]:
@@ -172,13 +207,15 @@ def estimate(lines: list[dict], basis: dict) -> list[dict]:
 
     Each pair goes to the kapitoly the basis year's rozpis puts it in, split by their budgets
     there; a pair the rozpis doesn't know goes by its paragraf alone, the waste-fee transfer
-    and § 6330 to konsolidační převody, the rest to "Nezařazeno". In 2025 only 7 of 200 pairs
+    and § 6330 to konsolidační převody, the rest to "Nezařazeno". The city's data holds the
+    sociální fond's spending (not the transfer into it), so the fund is its own kapitola here. In 2025 only 7 of 200 pairs
     sat in more than one kapitola (about 2 % of the budget), so the split is a close guess for
     nearby years, not the zastupitelstvo's figures. lines: [{par, pol, r, a}] in tis. Kč."""
-    names = {k["orj"]: k["name"] for k in basis["kapitoly"]}
+    groups = basis["kapitoly"] + ([basis["fond"]] if basis.get("fond") else [])
+    names = {k["orj"]: k["name"] for k in groups}
     by_pair: dict = {}
     by_par: dict = {}
-    for k in basis["kapitoly"]:
+    for k in groups:
         for u in k["ukazatele"]:
             for x in u["lines"]:
                 w = abs(x["r"]) or abs(x["a"]) or 0.001
@@ -198,5 +235,5 @@ def estimate(lines: list[dict], basis: dict) -> list[dict]:
             k = out.setdefault(orj, {"orj": orj, "name": names.get(orj, "Nezařazeno"), "r": 0.0, "a": 0.0, "ukazatele": []})
             k["r"] += x["r"] * w / total
             k["a"] += x["a"] * w / total
-    order = [k["orj"] for k in basis["kapitoly"]] + ["?"]
+    order = [k["orj"] for k in groups] + ["?"]
     return [out[o] for o in order if o in out and (abs(out[o]["r"]) >= 0.5 or abs(out[o]["a"]) >= 0.5)]

@@ -4456,5 +4456,148 @@
     }
    ]
   }
- ]
+ ],
+ "fond": {
+  "orj": "16",
+  "name": "Sociální fond",
+  "r": 2125.6,
+  "a": 947.386,
+  "ukazatele": [
+   {
+    "name": "příspěvek na stravování",
+    "r": 356.0,
+    "a": 267.63,
+    "lines": [
+     {
+      "name": "příspěvek na stravování",
+      "par": "6171",
+      "pol": 5499,
+      "org": 161,
+      "r": 356.0,
+      "a": 267.63
+     }
+    ]
+   },
+   {
+    "name": "příspěvek na reprezentaci starosta",
+    "r": 18.0,
+    "a": 18.0,
+    "lines": [
+     {
+      "name": "příspěvek na reprezentaci starosta",
+      "par": "6112",
+      "pol": 5499,
+      "org": 162,
+      "r": 18.0,
+      "a": 18.0
+     }
+    ]
+   },
+   {
+    "name": "příspěvek na repre. zaměstnanci",
+    "r": 111.5,
+    "a": 106.0,
+    "lines": [
+     {
+      "name": "příspěvek na repre. zaměstnanci",
+      "par": "6171",
+      "pol": 5499,
+      "org": 162,
+      "r": 111.5,
+      "a": 106.0
+     }
+    ]
+   },
+   {
+    "name": "starosta",
+    "r": 10.0,
+    "a": 10.0,
+    "lines": [
+     {
+      "name": "starosta",
+      "par": "6112",
+      "pol": 5499,
+      "org": 163,
+      "r": 10.0,
+      "a": 10.0
+     }
+    ]
+   },
+   {
+    "name": "zaměstnanci",
+    "r": 190.0,
+    "a": 190.0,
+    "lines": [
+     {
+      "name": "zaměstnanci",
+      "par": "6171",
+      "pol": 5499,
+      "org": 163,
+      "r": 190.0,
+      "a": 190.0
+     }
+    ]
+   },
+   {
+    "name": "stabilizační program - starosta",
+    "r": 24.0,
+    "a": 23.5,
+    "lines": [
+     {
+      "name": "stabilizační program - starosta",
+      "par": "6112",
+      "pol": 5499,
+      "org": 165,
+      "r": 24.0,
+      "a": 23.5
+     }
+    ]
+   },
+   {
+    "name": "stabilizační program - zam.",
+    "r": 432.0,
+    "a": 329.0,
+    "lines": [
+     {
+      "name": "stabilizační program - zam.",
+      "par": "6171",
+      "pol": 5499,
+      "org": 165,
+      "r": 432.0,
+      "a": 329.0
+     }
+    ]
+   },
+   {
+    "name": "bankovní a jiné poplatky",
+    "r": 4.0,
+    "a": 3.256,
+    "lines": [
+     {
+      "name": "bankovní a jiné poplatky",
+      "par": "6171",
+      "pol": 5163,
+      "org": 166,
+      "r": 4.0,
+      "a": 3.256
+     }
+    ]
+   },
+   {
+    "name": "rezerva",
+    "r": 980.1,
+    "a": 0.0,
+    "lines": [
+     {
+      "name": "rezerva",
+      "par": "6171",
+      "pol": 5901,
+      "org": 9805,
+      "r": 980.1,
+      "a": 0.0
+     }
+    ]
+   }
+  ]
+ }
 }
