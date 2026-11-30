@@ -49,25 +49,97 @@ def _int(v) -> int | None:
         return None
 
 
+class _Sheet:
+    """One sheet of an .xls (xlrd) or .xlsx (openpyxl) with what parse() reads: values and the
+    formatting of a cell (bold, italic, indent). Rows and columns from 0."""
+
+    def __init__(self, name, nrows, value, fmt):
+        self.name, self.nrows, self._value, self._fmt = name, nrows, value, fmt
+
+    def cell_value(self, r, c):
+        v = self._value(r, c)
+        return "" if v is None else v
+
+    def values(self, r, n=40):
+        return [self.cell_value(r, c) for c in range(n)]
+
+    def fmt(self, r, c) -> tuple[bool, bool, int]:
+        return self._fmt(r, c)
+
+
+def _sheets(path: Path) -> list[_Sheet]:
+    if Path(path).suffix.lower() == ".xlsx":
+        import openpyxl
+        book = openpyxl.load_workbook(str(path), data_only=True)
+        out = []
+        for ws in book.worksheets:
+            rows = list(ws.iter_rows())
+            def value(r, c, rows=rows):
+                return rows[r][c].value if r < len(rows) and c < len(rows[r]) else None
+            def fmt(r, c, rows=rows):
+                cell = rows[r][c]
+                return bool(cell.font.b), bool(cell.font.i), int(cell.alignment.indent or 0)
+            out.append(_Sheet(ws.title, len(rows), value, fmt))
+        return out
+    import xlrd
+    book = xlrd.open_workbook(str(path), formatting_info=True)
+    out = []
+    for sh in book.sheets():
+        def value(r, c, sh=sh):
+            return sh.cell_value(r, c) if r < sh.nrows and c < sh.ncols else None
+        def fmt(r, c, sh=sh):
+            xf = book.xf_list[sh.cell_xf_index(r, c)]
+            font = book.font_list[xf.font_index]
+            return font.weight >= 700, bool(font.italic), int(xf.alignment.indent_level)
+        out.append(_Sheet(sh.name, sh.nrows, value, fmt))
+    return out
+
+
 def _columns(sheet) -> dict | None:
-    head = [str(c.value).strip() for c in sheet.row(0)]
+    head = [re.sub(r"\s+", " ", str(v)).strip() for v in sheet.values(0)]
     col = {h: i for i, h in enumerate(head) if h in ("Výdaje", "§", "Pol", "Org")}
     budget = [i for i, h in enumerate(head) if h.startswith("Aktuální rozpočet")]
     spent = [i for i, h in enumerate(head) if h.startswith("Čerpání rozpočtu")]
     if len(col) < 4 or not budget or not spent:
         return None
-    m = re.search(r"(\d{4})\s*$", head[budget[-1]])
+    # "Aktuální rozpočet 2025", or in older files "Aktuální rozpočet na r. 2020 v tis. Kč"
+    m = re.search(r"(\d{4})\s*$", head[budget[-1]]) or re.search(r"na\s*r\.\s*(\d{4})", head[budget[-1]])
     period = re.sub(r"\s+", " ", head[spent[-1]]).split("období")[-1].strip()
     return {**col, "r": budget[-1], "a": spent[-1], "year": int(m.group(1)) if m else None, "period": period}
 
 
+def _leaves(lines: list[dict]) -> list[dict]:
+    """Lines of a ukazatel without the subtotals: older files give § also to the ukazatel's own row
+    and to subtotals ("PHM" 80 over "PHM auto" 30 and "PHM technika" 50). A line is a subtotal when
+    the lines right after it, all deeper in the layout (indent, italic), add up to it exactly, in
+    rozpočet and čerpání both; repeated, so that
+    subtotals of subtotals go too."""
+    lines = list(lines)
+    while True:
+        drop = None
+        for i, x in enumerate(lines):
+            if not x["r"]:
+                continue
+            r = a = 0.0
+            j = i + 1
+            while j < len(lines) and r < x["r"] - 0.0005 and lines[j]["_d"] > x["_d"]:
+                r += lines[j]["r"]
+                a += lines[j]["a"]
+                j += 1
+            if j > i + 1 and abs(r - x["r"]) < 0.0005 and abs(a - x["a"]) < 0.005:
+                drop = i
+                break
+        if drop is None:
+            return [{k: v for k, v in x.items() if k != "_d"} for x in lines]
+        del lines[drop]
+
+
 def parse(path: str | Path) -> dict:
-    """The expenditure sheets of one "Čerpání rozpočtu" file as kapitoly → ukazatele → lines.
-    Amounts in tis. Kč (čerpání converted from Kč)."""
-    import xlrd
-    book = xlrd.open_workbook(str(path), formatting_info=True)
+    """The expenditure sheets of one "Čerpání rozpočtu" file (.xls or .xlsx) as kapitoly →
+    ukazatele → lines. Amounts in tis. Kč (čerpání converted from Kč)."""
+    sheets = _sheets(Path(path))
     kapitoly, year, period = [], None, ""
-    for sheet in book.sheets():
+    for sheet in sheets:
         if not sheet.name.lower().startswith("výdaje"):
             continue
         c = _columns(sheet)
@@ -79,12 +151,11 @@ def parse(path: str | Path) -> dict:
             name = _clean(sheet.cell_value(r, c["Výdaje"]))
             if not name or SKIP.match(name):
                 continue
-            xf = book.xf_list[sheet.cell_xf_index(r, c["Výdaje"])]
-            font = book.font_list[xf.font_index]
+            bold, italic, indent = sheet.fmt(r, c["Výdaje"])
             par = _par(sheet.cell_value(r, c["§"]))
             amt = {"r": round(_num(sheet.cell_value(r, c["r"])), 3),
                    "a": round(_num(sheet.cell_value(r, c["a"])) / 1000, 3)}
-            if font.weight >= 700:
+            if bold:
                 m = KAPITOLA.match(name)
                 if m:
                     kap = {"orj": m.group(1), "name": m.group(2)[:1].upper() + m.group(2)[1:], **amt, "ukazatele": []}
@@ -98,26 +169,29 @@ def parse(path: str | Path) -> dict:
             if kap is None:
                 continue
             line = ({"name": name, "par": par, "pol": _int(sheet.cell_value(r, c["Pol"])),
-                     "org": _int(sheet.cell_value(r, c["Org"])), **amt} if par else None)
-            if not font.italic and not xf.alignment.indent_level:
+                     "org": _int(sheet.cell_value(r, c["Org"])), **amt,
+                     "_d": -1 if not italic and not indent else indent * 2 + italic} if par else None)
+            if not italic and not indent:
                 uk = {"name": name, **amt, "lines": [line] if line else []}
                 kap["ukazatele"].append(uk)
             elif uk is not None and line:
                 uk["lines"].append(line)
     for k in kapitoly:
+        for u in k["ukazatele"]:
+            u["lines"] = _leaves(u["lines"])
         k["ukazatele"] = _nest(k["ukazatele"])
     kapitoly = [k for k in kapitoly if k["r"] or k["a"] or k["ukazatele"]]
-    fond = next((_fund(book, sh) for sh in book.sheets() if sh.name.lower().startswith("sociální fond")), None)
+    fond = next((_fund(sh) for sh in sheets if sh.name.lower().startswith("sociální fond")), None)
     return {"year": year, "period": period, "kapitoly": kapitoly, **({"fond": fond} if fond else {})}
 
 
-def _fund(book, sheet) -> dict | None:
+def _fund(sheet) -> dict | None:
     """The sociální fond (ORJ 16) expenditure: a separate fund the rozpis keeps apart (the
     kapitoly only hold the transfer into it, § 6330), while the city's data has its spending
     on § 6171/6112 and not the transfer. Kept so that estimate() can place those lines."""
     head = None
     for r in range(sheet.nrows):
-        row = [re.sub(r"\s+", " ", str(c.value)).strip() for c in sheet.row(r)]
+        row = [re.sub(r"\s+", " ", str(v)).strip() for v in sheet.values(r)]
         if "Výdaje" in row and "Pol" in row:
             head = r
             col = {h: i for i, h in enumerate(row) if h in ("Výdaje", "§", "Pol", "Org")}

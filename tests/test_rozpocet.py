@@ -296,3 +296,15 @@ def test_kapitoly_estimate_from_the_rozpis_of_another_year():
         {"par": "3111", "pol": 5331, "r": 30.0, "a": 30.0}], basis)}
     assert round(out["15"]["r"]) == 900 and round(out["27"]["r"]) == 140 and out["kp"]["r"] == 8000.0
     assert out["?"]["name"] == "Nezařazeno" and out["?"]["r"] == 30.0
+
+
+def test_kapitoly_lines_without_subtotals():
+    from petka.rozpocet import kapitoly
+    ln = lambda name, r, a, d: {"name": name, "par": "3419", "pol": 6121, "org": None, "r": r, "a": a, "_d": d}
+    lines = [ln("veřejné hřiště (pumptrack)", 450.0, 90.0, -1),       # the ukazatel's own row has a § too
+             ln("PHM", 80.0, 40.0, 1), ln("PHM auto", 30.0, 10.0, 2), ln("PHM technika", 50.0, 30.0, 2),
+             ln("část z dotace", 100.0, 0.0, 1), ln("materiál", 5.0, 0.0, 1), ln("služby", 5.0, 0.0, 1)]
+    lines[0]["r"], lines[0]["a"] = 190.0, 70.0
+    out = kapitoly._leaves(lines)
+    assert [x["name"] for x in out] == ["PHM auto", "PHM technika", "část z dotace", "materiál", "služby"]
+    assert all("_d" not in x for x in out)                    # same depth never folds ("materiál" 5 = "služby" 5)
