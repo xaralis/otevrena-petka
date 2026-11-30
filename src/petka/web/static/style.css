@@ -824,7 +824,8 @@ body > footer { flex-shrink: 0; }
 .rz-r:nth-child(odd) { background: var(--grey); }
 .rz-r > :first-child { padding-left: .8rem; margin: 0; }
 .rz-r > :last-child { padding-right: .8rem; }
-.rz-r a { color: var(--ink); font-weight: 600; }
+.rz-r a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.rz-r a:hover { text-decoration: underline; }
 .rz-gh.ch, .rz-r.ch, .rz-scale { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) 6rem; }
 .rz-gh.ch { align-items: center; padding-bottom: .5rem; }
 .rz-scale { display: grid; gap: 0 1.2rem; align-items: end; margin-bottom: 1.6rem; }
