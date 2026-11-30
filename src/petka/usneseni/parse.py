@@ -102,7 +102,7 @@ SCHEMA = _obj({
         "zdrzel": {"type": "integer"}, "nehlasoval": _nullable_int,
         "names": _obj({"pro": _names, "proti": _names, "zdrzel": _names,
                        "nehlasoval": _names}),
-        "stated_outcome": {"type": ["string", "null"], "enum": ["prijato", "neprijato", None]},
+        "stated_outcome": {"anyOf": [{"type": "string", "enum": ["prijato", "neprijato"]}, {"type": "null"}]},
     })},
     "notes": _names,
 })
