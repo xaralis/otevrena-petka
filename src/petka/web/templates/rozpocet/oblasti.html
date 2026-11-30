@@ -3,18 +3,19 @@
 {% block title %}{{ 'Kapitoly' if clen else 'Oblasti' }} rozpočtu {{ year }}{% endblock %}
 {% block main %}
 <div id="vyber" style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-bottom:.8rem;scroll-margin-top:1rem">
-  {{ year_switch(base ~ '/oblasti', year, '&pohled=zmena' if view == 'zmena' else '') }}
-  {{ clen_switch(base ~ '/oblasti', year, '#vyber') }}
-  {% if (year - 1) in years and not clen %}
+  {{ year_switch(base ~ '/oblasti', year, '&pohled=' ~ view if view != 'plan' else '') }}
+  {{ clen_switch(base ~ '/oblasti', year, '#vyber', '&pohled=' ~ view if view != 'plan' else '') }}
+  {% if (year - 1) in years %}
   <nav class="switch" aria-label="Pohled" style="margin:0;--sw:13rem">
-    <a href="{{ base }}/oblasti?rok={{ year }}#vyber"{% if view == 'plan' %} aria-current="page"{% endif %}>Rozpočet a skutečnost</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=zmena#vyber"{% if view == 'zmena' %} aria-current="page"{% endif %}>Co se změnilo proti {{ year - 1 }}</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=vyvoj#vyber"{% if view == 'vyvoj' %} aria-current="page"{% endif %}>Vývoj v letech</a>
+    <a href="{{ base }}/oblasti?rok={{ year }}{{ cq }}#vyber"{% if view == 'plan' %} aria-current="page"{% endif %}>Rozpočet a skutečnost</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=zmena{{ cq }}#vyber"{% if view == 'zmena' %} aria-current="page"{% endif %}>Co se změnilo proti {{ year - 1 }}</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=vyvoj{{ cq }}#vyber"{% if view == 'vyvoj' %} aria-current="page"{% endif %}>Vývoj v letech</a>
   </nav>
   {% endif %}
 </div>
-{% if clen %}
-{% include "rozpocet/_kapitoly.html" %}
+{% if clen and not chapters %}
+{% include "rozpocet/_kapitoly_chybi.html" %}
 {% else %}
-<p class="note" style="margin:0 0 2.2rem">{% if view == 'vyvoj' %}Každá oblast od roku {{ years[0] }}: obrys je upravený rozpočet, výplň skutečnost. Každý graf má vlastní měřítko, maximum je napsané vlevo nahoře.{% elif view == 'zmena' %}Upravený rozpočet na rok {{ year }} proti rozpočtu na rok {{ year - 1 }}, osa v mil. Kč. Seřazeno od největšího nárůstu po největší pokles. Částky uvidíte po najetí na čáru. Účely pod 50 tis. Kč v obou letech vynecháváme.{% else %}Upravený rozpočet na rok {{ year }}: {{ mil(total) }} mil. Kč. {{ status(year) }}{% endif %}</p>
+{% if clen %}{% include "rozpocet/_kapitoly.html" %}{% endif %}
+<p class="note" style="margin:0 0 2.2rem">{% if view == 'vyvoj' %}Každá {{ 'kapitola' if clen else 'oblast' }} od roku {{ years[0] }}: obrys je upravený rozpočet, výplň skutečnost. Každý graf má vlastní měřítko, maximum je napsané vlevo nahoře.{% elif view == 'zmena' %}Upravený rozpočet na rok {{ year }} proti rozpočtu na rok {{ year - 1 }}, osa v mil. Kč. Seřazeno od největšího nárůstu po největší pokles. Částky uvidíte po najetí na čáru. Účely pod 50 tis. Kč v obou letech vynecháváme.{% else %}Upravený rozpočet na rok {{ year }}: {{ mil(total) }} mil. Kč. {{ status(year) }}{% endif %}</p>
 
 {% if view == 'zmena' %}
 <div class="rz-scale">
@@ -32,7 +33,7 @@
 <p class="rz-legend"><span><i class="k-plan"></i>upravený rozpočet</span><span><i class="k-spent"></i>skutečnost</span><span><i class="k-now"></i>{{ years[-1] }}: zatím</span></p>
 <ol class="rz-trends">
 {% for t in trends %}
-  <li>
+  <li id="g-{{ t.key }}" style="scroll-margin-top:1rem">
     <div><h3>{{ t.name }}</h3><p class="off">{{ t.official }}</p></div>
     <div class="rz-spark" role="img" aria-label="{{ t.name }}: {% for p in t.points %}{{ p.title }}{{ '; ' if not loop.last }}{% endfor %}">
       <span class="rz-spark-top">max. {{ t.top }} mil. Kč</span>
@@ -49,7 +50,7 @@
 <div class="rz-colhead" aria-hidden="true"><span></span><span>Rozpočet <span class="rz-unit">mil. Kč</span></span><span>Skutečnost <span class="rz-unit">mil. Kč</span></span><span>Čerpání</span></div>
 {% endif %}
 {% for g in groups %}
-<section class="rz-g">
+<section class="rz-g" id="g-{{ g.key }}" style="scroll-margin-top:1rem">
   {% if view == 'zmena' %}
   <div class="rz-gh ch t-{{ g.tone }}">
     <h2>{{ g.name }}</h2>
@@ -59,7 +60,7 @@
   <ol class="rz-rows">
     {% for r in g.rows %}
     <li class="rz-r ch t-{{ r.tone }}">
-      <p>{% if r.code|length == 4 %}<a href="{{ base }}/oblasti/{{ r.code }}?rok={{ year }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %}</p>
+      <p>{% if r.par|length == 4 %}<a href="{{ base }}/oblasti/{{ r.par }}?rok={{ year }}{{ cq }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %}</p>
       {{ dumbbell(r) }}
       <p class="rz-d">{{ r.d_label }}</p>
     </li>
@@ -75,7 +76,7 @@
   <ol class="rz-rows">
     {% for r in g.rows %}
     <li class="rz-r">
-      <p>{% if r.code|length == 4 %}<a href="{{ base }}/oblasti/{{ r.code }}?rok={{ year }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %} <span class="off">({{ r.official }})</span></p>
+      <p>{% if r.par|length == 4 %}<a href="{{ base }}/oblasti/{{ r.par }}?rok={{ year }}{{ cq }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %} <span class="off">({{ r.official }})</span></p>
       <p class="rz-num" data-u="rozpočet">{{ r.plan_label }}</p>
       <p class="rz-num" data-u="skutečnost{{ zatim }}">{{ r.actual_label }}</p>
       <div class="rz-meter"><span class="rz-bar thin{{ ' zatim' if running }}"><i style="width:{{ r.pct }}%"></i></span><span style="font-size:.85rem;color:var(--ink-2)">{{ r.pct ~ ' %' if r.plan else '–' }}</span></div>
@@ -88,6 +89,7 @@
 
 {% endif %}
 {% endif %}
+{% if clen and chapters %}<p class="note">Kapitoly si určuje obvod sám a mohou se rok od roku měnit. V kapitole ukazujeme účely (paragrafy státní skladby), na které jde její rozpočet. Jeden účel může spadat pod víc kapitol, proto se kapitoly s oblastmi nedají jednoduše převést jedny na druhé. Pro srovnání s jinými obvody a obcemi slouží členění <a href="{{ base }}/oblasti?rok={{ year }}">podle oblastí</a>.</p>{% endif %}
 {% if not clen %}<p class="note">Oblasti jsou oddíly a účely paragrafy státní rozpočtové skladby (vyhláška č. 412/2021 Sb.), stejné pro každou obec v Česku. Oblasti pod 1 % rozpočtu jsou sloučené v Ostatních. Srozumitelné názvy jsme doplnili my, úřední jsou šedě. V materiálech pro zastupitelstvo je rozpočet tříděný jinak, podle <a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly">kapitol obvodu</a> (dokumenty na <a href="https://pardubice.eu/rozpocet-mo5">webu obvodu</a>).</p>
 <p class="note">Odvod a převody městu: obvod posílá městu podíl z vybraného místního poplatku za komunální odpad (konsolidační převod mezi obvodem a městem). Rozklikávací rozpočet města ho chybně vede mezi výdaji veřejné správy jako „Úroky z vklad. účtu“. Ve skutečnosti nejde o výdaj na chod obvodu, ale o odvod části vybraných příjmů.</p>{% endif %}
 {% endblock %}

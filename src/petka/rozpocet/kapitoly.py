@@ -210,7 +210,9 @@ def estimate(lines: list[dict], basis: dict) -> list[dict]:
     and § 6330 to konsolidační převody, the rest to "Nezařazeno". The city's data holds the
     sociální fond's spending (not the transfer into it), so the fund is its own kapitola here. In 2025 only 7 of 200 pairs
     sat in more than one kapitola (about 2 % of the budget), so the split is a close guess for
-    nearby years, not the zastupitelstvo's figures. lines: [{par, pol, r, a}] in tis. Kč."""
+    nearby years, not the zastupitelstvo's figures. lines: [{par, pol, r, a}] in tis. Kč.
+    Each kapitola also gets "parts": its share of each paragraf, by položka, for the breakdown
+    (ukazatele can't be estimated: new ones each year share paragrafy with old ones)."""
     groups = basis["kapitoly"] + ([basis["fond"]] if basis.get("fond") else [])
     names = {k["orj"]: k["name"] for k in groups}
     by_pair: dict = {}
@@ -233,7 +235,14 @@ def estimate(lines: list[dict], basis: dict) -> list[dict]:
         total = sum(split.values())
         for orj, w in split.items():
             k = out.setdefault(orj, {"orj": orj, "name": names.get(orj, "Nezařazeno"), "r": 0.0, "a": 0.0, "ukazatele": []})
-            k["r"] += x["r"] * w / total
-            k["a"] += x["a"] * w / total
+            r, a = x["r"] * w / total, x["a"] * w / total
+            k["r"] += r
+            k["a"] += a
+            part = k.setdefault("parts", {}).setdefault(par, {"r": 0.0, "a": 0.0, "items": {}})
+            part["r"] += r
+            part["a"] += a
+            item = part["items"].setdefault(x["pol"], {"r": 0.0, "a": 0.0})
+            item["r"] += r
+            item["a"] += a
     order = [k["orj"] for k in groups] + ["?"]
     return [out[o] for o in order if o in out and (abs(out[o]["r"]) >= 0.5 or abs(out[o]["a"]) >= 0.5)]

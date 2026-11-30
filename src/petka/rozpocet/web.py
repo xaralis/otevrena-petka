@@ -75,24 +75,81 @@ def _clen(request: Request) -> str:
 
 
 def _chapters(year: int | None) -> dict | None:
-    """Kapitoly of the year with ukazatele, shares and percentages for the pages; None without
-    a file for the year."""
+    """The year split by kapitola and paragraf, as group() reads it: {"cur": {"<orj>|<par>": (r, a,
+    official)}, "names": {orj: name}, "pairs": {orj: {(par, pol)}}, ...}. From the ekonomický odbor's
+    file for the year, else estimated from the nearest year that has one; None without any file."""
     data = kapitoly.load(year) if year else None
-    if not data and year:
+    out = {"year": year, "estimate": False, "basis": None, "period": data and data.get("period")}
+    if data:   # the sociální fond has its own sheet; shown as a kapitola, as in estimated years
+        ks = data["kapitoly"] + ([data["fond"]] if data.get("fond") else [])
+    else:
         have = kapitoly.years()
-        if not have:
+        if not have or not year:
             return None
         basis = min(have, key=lambda y: (abs(y - year), -y))
-        data = {"year": year, "period": None, "estimate": True, "basis": basis,
-                "kapitoly": kapitoly.estimate(q.year_lines(year), kapitoly.load(basis))}
-    if not data:
-        return None
-    total = sum(k["r"] for k in data["kapitoly"])
-    for k in data["kapitoly"]:
-        k.update(pct=q.pct(k["a"], k["r"]), share=q.share(k["r"], total),
-                 plan_label=q.mil(k["r"]), actual_label=q.mil(k["a"]))
-        k["ukazatele"] = [dict(u, pct=q.pct(u["a"], u["r"])) for u in k["ukazatele"] if u["r"] or u["a"]]
-    return {**data, "total": total}
+        ks = kapitoly.estimate(q.year_lines(year), kapitoly.load(basis))
+        out.update(estimate=True, basis=basis)
+    cur: dict = {}
+    pairs: dict = {}
+    for k in ks:
+        if data:
+            parts = {}
+            for u in k["ukazatele"]:
+                for x in u["lines"]:
+                    v = parts.setdefault(x["par"] or "", {"r": 0.0, "a": 0.0, "items": {}})
+                    v["r"] += x["r"]
+                    v["a"] += x["a"]
+                    v["items"].setdefault(x["pol"], 0)
+            rest = (k["r"] - sum(v["r"] for v in parts.values()), k["a"] - sum(v["a"] for v in parts.values()))
+            if abs(rest[0]) >= 50 or abs(rest[1]) >= 50:   # more than rounding in the file: keep the kapitola's total
+                v = parts.setdefault("", {"r": 0.0, "a": 0.0, "items": {}})
+                v["r"] += rest[0]
+                v["a"] += rest[1]
+        else:
+            parts = k.get("parts", {})
+        for par, v in parts.items():
+            off = ("bez paragrafu, v GINIS chybně jako Úroky z vklad. účtu" if par == "odvod"
+                   else source.official("paragraf", par) or "") if par else ""
+            cur[f"{k['orj']}|{par}"] = (v["r"], v["a"], off)
+            pairs.setdefault(k["orj"], set()).update((par, pol) for pol in v["items"])
+    out.update(cur=cur, pairs=pairs, names={k["orj"]: k["name"] for k in ks},
+               total=sum(x[0] for x in cur.values()))
+    return out
+
+
+def _kap_key(code: str) -> str:
+    return code.split("|")[0]
+
+
+def _kap_heading(names_: dict):
+    def heading(orj: str) -> tuple[str, str]:
+        if orj == "kp":
+            return names_.get(orj, "Konsolidační převody"), "převody mezi obvodem, městem a sociálním fondem"
+        if orj == "?":
+            return "Nezařazeno", "účely, které rozpis kapitol nezná"
+        return names_.get(orj, f"Kapitola {orj}"), f"kapitola {orj}"
+    return heading
+
+
+def _groups(clen: str, year: int, view: str, ys: list[int]) -> dict:
+    """Groups of the year for either breakdown, with the trend over the years for view "vyvoj".
+    Both views go through queries.group; only the grouping differs (oddíl / kapitola)."""
+    if not clen:
+        cur, prev = q.by_paragraph(year), (q.by_paragraph(year - 1) if (year - 1) in ys else {})
+        groups, axis = q.group(cur, prev, view)
+        trends = q.trends(groups, {y: q.by_paragraph(y) for y in ys}, year) if view == "vyvoj" else []
+        return {"groups": groups, "axis": axis, "trends": trends, "chapters": None,
+                "total": sum(g["plan"] for g in groups)}
+    ch = _chapters(year)
+    if not ch:
+        return {"groups": [], "axis": None, "trends": [], "chapters": None, "total": 0}
+    pv = _chapters(year - 1) if (year - 1) in ys else None
+    heading = _kap_heading(ch["names"])
+    groups, axis = q.group(ch["cur"], pv["cur"] if pv else {}, view, key=_kap_key, heading=heading, merge=False)
+    trends = []
+    if view == "vyvoj":
+        trends = q.trends(groups, {y: (_chapters(y) or {}).get("cur", {}) for y in ys}, year, key=_kap_key)
+    return {"groups": groups, "axis": axis, "trends": trends, "chapters": ch, "total": ch["total"]}
 
 
 def _ctx(request: Request, base: str, tab: str, **kw) -> dict:
@@ -104,8 +161,7 @@ def _ctx(request: Request, base: str, tab: str, **kw) -> dict:
     return {"base": base, "tab": tab, "years": ys, "as_of": as_of, "today": dt.date.today(),
             "mil": q.mil, "tis": q.tis, "marks": _marks([s["year"] for s in kw.get("series") or []]), "running": running,
             "zatim": " zatím" if running else "", "clen": clen, "cq": "&clen=kapitoly" if clen else "",
-            "kap_years": kapitoly.years(), "label": names.PARAGRAF,
-            "polozka": lambda c: names.POLOZKA.get(str(c)) or source.official("polozka", c) or str(c), **kw}
+            "kap_years": kapitoly.years(), "label": names.PARAGRAF, **kw}
 
 
 def _render(request: Request, name: str, ctx: dict):
@@ -127,14 +183,14 @@ def overview(request: Request, token: str, rok: str = ""):
     for s in series:
         s.update(r_h=round(s["r"] / top * 280), a_h=round(s["a"] / top * 280), label=q.mil(s["a"]))
     ticks = [{"pos": round(v / top * 280), "label": int(v / 1000)} for v in range(0, int(top) + 1, step)]
-    groups, _ = q.group(q.by_paragraph(year), q.by_paragraph(year - 1), "plan")
+    g = _groups(_clen(request), year, "plan", ys)
     t = tot.get(year, {})
     last_closed = max((y for y in ys if y < year), default=None)
     closed_pct = (q.pct(tot[last_closed]["vydaje"]["actual"], tot[last_closed]["vydaje"]["revised"])
                   if last_closed in tot else None)
     return _render(request, "prehled.html", _ctx(
-        request, base, "prehled", year=year, t=t, series=series, ticks=ticks, groups=groups,
-        chapters=_chapters(year) if _clen(request) else None,
+        request, base, "prehled", year=year, t=t, series=series, ticks=ticks, groups=g["groups"],
+        chapters=g["chapters"], gtotal=g["total"],
         from_city=FROM_CITY.get(year), last_closed=last_closed, closed_pct=closed_pct,
         first=series[0] if series else None, peak=max(series, key=lambda s: s["a"]) if series else None))
 
@@ -144,17 +200,11 @@ def areas(request: Request, token: str, rok: str = "", pohled: str = ""):
     base = _check(token)
     ys = [y["year"] for y in q.years()]
     year = _year(rok, ys)
-    if _clen(request):
-        return _render(request, "oblasti.html", _ctx(request, base, "oblasti", year=year, view="plan",
-                                                      chapters=_chapters(year)))
     view = pohled if pohled in ("zmena", "vyvoj") else "plan"
     if view == "zmena" and (year - 1) not in ys:
         view = "plan"
-    groups, axis = q.group(q.by_paragraph(year), q.by_paragraph(year - 1), "zmena" if view == "zmena" else "plan")
-    total = sum(g["plan"] for g in groups)
-    trends = q.trends(groups, {y: q.by_paragraph(y) for y in ys}, year) if view == "vyvoj" else []
-    return _render(request, "oblasti.html", _ctx(request, base, "oblasti", year=year, view=view,
-                                                  groups=groups, axis=axis, total=total, trends=trends))
+    g = _groups(_clen(request), year, view, ys)
+    return _render(request, "oblasti.html", _ctx(request, base, "oblasti", year=year, view=view, **g))
 
 
 def _item(par: str, item: int, ys: list[int]) -> dict | None:
@@ -193,12 +243,18 @@ def area(request: Request, token: str, par: str, rok: str = "", polozka: str = "
     official = cur.get(par, (0, 0, ""))[2] or q.by_paragraph(series[-1]["year"]).get(par, (0, 0, ""))[2]
     total = sum(x[0] for x in cur.values())
     k = names.key(par)
+    in_kap = []        # kapitoly the paragraf falls under this year, biggest first
+    if _clen(request) and (ch := _chapters(year)):
+        heading = _kap_heading(ch["names"])
+        in_kap = sorted(({"orj": c.split("|")[0], "name": heading(c.split("|")[0])[0], "r": x[0]}
+                         for c, x in ch["cur"].items() if c.split("|")[1] == par and (x[0] or x[1])),
+                        key=lambda x: -x["r"])
     return _render(request, "oblast.html", _ctx(
         request, base, "oblasti", year=year, par=par, label=names.PARAGRAF.get(par, official or par),
         official=official, oddil=names.oddil(k), oddil_code=k, series=series, ticks=ticks,
         items=shown, rest_n=len(rest), rest_sum=sum(i["r"] for i in rest), invoices=inv, inv_n=n, inv_sum=s,
         now=cur.get(par, (0, 0, "")), share=q.pct(cur.get(par, (0,))[0], total), describe=q.describe,
-        kinds=names.ITEM_KIND, about=names.ABOUT.get(par),
+        kinds=names.ITEM_KIND, about=names.ABOUT.get(par), in_kap=in_kap,
         # without JS a položka's link opens its years here (?polozka=); with JS rozbal.js fetches item_part
         open_item=_item(par, int(polozka), ys) if polozka.isdigit() else None))
 
@@ -217,20 +273,31 @@ def item_part(request: Request, token: str, par: str, item: str):
 
 
 @pages.get("/faktury", response_class=HTMLResponse)
-def invoice_list(request: Request, token: str, rok: str = "", oblast: str = "", razeni: str = "",
-                 hledat: str = "", strana: str = "1"):
+def invoice_list(request: Request, token: str, rok: str = "", oblast: str = "", kapitola: str = "",
+                 razeni: str = "", hledat: str = "", strana: str = "1"):
     base = _check(token)
     ys = [y["year"] for y in q.years()]
     year = _year(rok, ys)
-    oblast = oblast if oblast.isdigit() and len(oblast) == 2 else ""
     page = max(1, int(strana)) if strana.isdigit() else 1
-    rows, n, s = q.invoices(year, hledat, oblast, sort=razeni, limit=PER_PAGE, offset=(page - 1) * PER_PAGE)
+    if _clen(request):
+        # kapitoly: the invoices whose paragraf and položka the kapitola has (a pair in two
+        # kapitoly shows under both)
+        ch = _chapters(year)
+        heading = _kap_heading(ch["names"]) if ch else None
+        choices = [(k, heading(k)[0]) for k in ch["names"] if ch["pairs"].get(k)] if ch else []
+        oblast = kapitola if kapitola in dict(choices) else ""
+        pairs = sorted(ch["pairs"][oblast]) if oblast else None
+    else:
+        oblast = oblast if oblast.isdigit() and len(oblast) == 2 else ""
+        present = sorted({str(p)[:2] for p in q.by_paragraph(year) if p.isdigit()})
+        choices, pairs = [(k, names.oddil(k)[0]) for k in present], None
+    rows, n, s = q.invoices(year, hledat, "" if pairs is not None else oblast, sort=razeni, limit=PER_PAGE,
+                            offset=(page - 1) * PER_PAGE, pairs=pairs)
     _, all_n, all_s = q.invoices(year, limit=0)
     spent = q.totals().get(year, {}).get("vydaje", {}).get("actual") or 0
-    present = sorted({str(p)[:2] for p in q.by_paragraph(year) if p.isdigit()})
     return _render(request, "faktury.html", _ctx(
         request, base, "faktury", year=year, rows=rows, n=n, s=s, all_n=all_n, all_s=all_s,
-        share=q.pct(all_s, spent), top=q.invoice_top(year), oblasti=[(k, names.oddil(k)[0]) for k in present],
+        share=q.pct(all_s, spent), top=q.invoice_top(year), oblasti=choices,
         oblast=oblast, razeni="oblast" if razeni == "oblast" else "castka", hledat=hledat.strip(), page=page,
         pages=max(1, -(-n // PER_PAGE)), describe=q.describe, kinds=names.ITEM_KIND, label=names.PARAGRAF))
 

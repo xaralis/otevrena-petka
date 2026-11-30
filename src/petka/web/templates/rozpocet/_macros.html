@@ -3,8 +3,8 @@
 {%- endmacro %}
 {# Oblasti (state classification, comparable with other districts) or the district's own kapitoly.
    The choice travels in ?clen=kapitoly through every link of the section. #}
-{% macro clen_switch(url, year, anchor='') -%}
-<nav class="switch" aria-label="Členění výdajů" style="margin:0;--sw:13rem"><a href="{{ url }}?rok={{ year }}{{ anchor }}"{% if not clen %} aria-current="page"{% endif %}>Podle oblastí</a><a href="{{ url }}?rok={{ year }}&amp;clen=kapitoly{{ anchor }}"{% if clen %} aria-current="page"{% endif %}>Podle kapitol obvodu</a></nav>
+{% macro clen_switch(url, year, anchor='', extra='') -%}
+<nav class="switch" aria-label="Členění výdajů" style="margin:0;--sw:13rem"><a href="{{ url }}?rok={{ year }}{{ extra }}{{ anchor }}"{% if not clen %} aria-current="page"{% endif %}>Podle oblastí</a><a href="{{ url }}?rok={{ year }}{{ extra }}&amp;clen=kapitoly{{ anchor }}"{% if clen %} aria-current="page"{% endif %}>Podle kapitol obvodu</a></nav>
 {%- endmacro %}
 {% macro status(year) -%}
 {% if year == years[-1] and as_of[year] and as_of[year].year == year %}Stav ke dni {{ as_of[year]|d }}. Rok ještě běží, čísla budou růst.{% else %}Rok {{ year }} je uzavřený, čísla jsou konečná.{% endif %}

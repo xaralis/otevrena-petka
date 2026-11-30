@@ -251,16 +251,29 @@ def test_kapitoly_are_a_choice_kept_in_links(monkeypatch, tmp_path):
     monkeypatch.setattr(queries, "years", lambda unit=None: [{"year": y, "as_of": dt.date(y, 12, 31)} for y in (2024, 2025, 2026)])
     monkeypatch.setenv("ROZPOCET_NAHLED_TOKEN", "a" * 24)
     base = "/finance/rozpocet/nahled/" + "a" * 24
+    monkeypatch.setattr(queries, "year_lines", lambda year, unit=None: [{"par": "3631", "pol": 5169, "r": 600.0, "a": 100.0}])
     c = TestClient(app)
     html = c.get(base + "/oblasti?rok=2025&clen=kapitoly").text
-    assert "Osvětlení a výzdoba (test)" in html and "rozpis (2)" in html
+    assert 'id="g-15"' in html and "Životní prostředí" in html and "čerpání rozpočtu" in html
     assert "/oblasti/3631?rok=2025&amp;clen=kapitoly" in html            # proklik keeps the choice
     assert "?rok=2024&amp;clen=kapitoly" in html                          # so does the year switch
     assert base + "/faktury?clen=kapitoly" in html                    # and the tabs
-    assert "Podle kapitol máme zatím jen rok 2025" in html
-    monkeypatch.setattr(queries, "year_lines", lambda year, unit=None: [{"par": "3631", "pol": 5169, "r": 600.0, "a": 100.0}])
+    assert "pohled=vyvoj&amp;clen=kapitoly" in html                   # same views as oblasti
+    for view in ("zmena", "vyvoj"):
+        page = c.get(base + f"/oblasti?rok=2025&pohled={view}&clen=kapitoly")
+        assert page.status_code == 200 and "Životní prostředí" in page.text
     estimated = c.get(base + "/oblasti?rok=2026&clen=kapitoly").text   # no rozpis for 2026: estimated from 2025
     assert "Odhad." in estimated and "rozpis roku 2025" in estimated and "Životní prostředí" in estimated
+    assert "/oblasti/3631?rok=2026&amp;clen=kapitoly" in estimated      # with its rows too
+    seen = {}
+    def invoices(year, q="", oddil="", sort="castka", limit=20, offset=0, pairs=None, **kw):
+        seen.setdefault("pairs", pairs)
+        return [], 0, 0.0
+    monkeypatch.setattr(queries, "invoices", invoices)
+    monkeypatch.setattr(queries, "totals", lambda unit=None: {})
+    monkeypatch.setattr(queries, "invoice_top", lambda year, unit=None, n=5: [])
+    inv = c.get(base + "/faktury?rok=2025&kapitola=15&clen=kapitoly").text
+    assert seen["pairs"] == [("3631", 5169)] and "ze všech kapitol" in inv   # invoices of the kapitola
     r = c.get(base + "/kapitoly?rok=2025", follow_redirects=False)
     assert r.status_code == 307 and r.headers["location"].endswith("/oblasti?clen=kapitoly&rok=2025")
 

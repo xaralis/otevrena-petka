@@ -2,20 +2,20 @@
 {% from "_portal.html" import search_box %}
 {% block title %}Faktury {{ year }}{% endblock %}
 {% block band_extra %}
-{% call search_box("fq", base ~ "/faktury", "Hledat ve fakturách", "Co hledáte? Třeba chodník, Lexova nebo seč", hledat, name="hledat") %}<input type="hidden" name="rok" value="{{ year }}">{% endcall %}
+{% call search_box("fq", base ~ "/faktury", "Hledat ve fakturách", "Co hledáte? Třeba chodník, Lexova nebo seč", hledat, name="hledat") %}<input type="hidden" name="rok" value="{{ year }}">{% if clen %}<input type="hidden" name="clen" value="kapitoly">{% endif %}{% endcall %}
 {% endblock %}
 {% block main %}
 <form class="sentence" action="{{ base }}/faktury" method="get" aria-label="Filtry">
-  {% if hledat %}<input type="hidden" name="hledat" value="{{ hledat }}">{% endif %}
+  {% if hledat %}<input type="hidden" name="hledat" value="{{ hledat }}">{% endif %}{% if clen %}<input type="hidden" name="clen" value="kapitoly">{% endif %}
   <p>
     <span class="seg"><span class="w">Faktury z roku</span><span class="m">Rok</span>
     <select name="rok" aria-label="Rok">{% for y in years|reverse %}<option{% if y == year %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></span>
-    <span class="seg"><span class="m">Oblast</span>
-    <select name="oblast" aria-label="Oblast"><option value="">ze všech oblastí</option>{% for k, n in oblasti %}<option value="{{ k }}"{% if k == oblast %} selected{% endif %}>{{ n|lower }}</option>{% endfor %}</select><span class="w">,</span></span>
+    <span class="seg"><span class="m">{{ 'Kapitola' if clen else 'Oblast' }}</span>
+    <select name="{{ 'kapitola' if clen else 'oblast' }}" aria-label="{{ 'Kapitola' if clen else 'Oblast' }}"><option value="">{{ 'ze všech kapitol' if clen else 'ze všech oblastí' }}</option>{% for k, n in oblasti %}<option value="{{ k }}"{% if k == oblast %} selected{% endif %}>{{ n|lower }}</option>{% endfor %}</select><span class="w">,</span></span>
     <span class="seg"><span class="w">seřazené</span><span class="m">Řadit</span>
-    <select name="razeni" aria-label="Řazení"><option value="castka">podle částky</option><option value="oblast"{% if razeni == 'oblast' %} selected{% endif %}>podle oblasti</option></select></span>
+    <select name="razeni" aria-label="Řazení"><option value="castka">podle částky</option><option value="oblast"{% if razeni == 'oblast' %} selected{% endif %}>podle {{ 'účelu' if clen else 'oblasti' }}</option></select></span>
   </p>
-  <div class="sentence-go"><button type="submit">Zobrazit</button>{% if oblast or razeni == 'oblast' or hledat %}<a href="{{ base }}/faktury?rok={{ year }}">Zrušit výběr</a>{% endif %}</div>
+  <div class="sentence-go"><button type="submit">Zobrazit</button>{% if oblast or razeni == 'oblast' or hledat %}<a href="{{ base }}/faktury?rok={{ year }}{{ cq }}">Zrušit výběr</a>{% endif %}</div>
 </form>
 
 <div class="rz-two" style="margin-top:2rem">
@@ -28,9 +28,9 @@
     {% endif %}
     {% if rows %}
     <ol class="rz-inv">{% for f in rows %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a> · {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
-    {% set qs = 'rok=' ~ year ~ ('&oblast=' ~ oblast if oblast else '') ~ ('&razeni=oblast' if razeni == 'oblast' else '') ~ ('&hledat=' ~ hledat|urlencode if hledat else '') %}
+    {% set qs = 'rok=' ~ year ~ (('&kapitola=' if clen else '&oblast=') ~ oblast if oblast else '') ~ ('&razeni=oblast' if razeni == 'oblast' else '') ~ ('&hledat=' ~ hledat|urlencode if hledat else '') ~ cq %}
     <div class="pager"><span class="muted">{{ (page - 1) * 20 + 1 }}–{{ [page * 20, n]|min }} z {{ n }}</span><span style="display:flex;gap:1rem">{% if page > 1 %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page - 1 }}">← Předchozí</a>{% endif %}{% if page < pages %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page + 1 }}">Další →</a>{% endif %}</span></div>
-    {% else %}<div class="empty">Nic jsme nenašli. Zkuste jiné slovo nebo všechny oblasti.</div>{% endif %}
+    {% else %}<div class="empty">Nic jsme nenašli. Zkuste jiné slovo nebo {{ 'všechny kapitoly' if clen else 'všechny oblasti' }}.</div>{% endif %}
     {% if year == years[-1] %}<p class="note">Stav k {{ as_of[year]|d }}.</p>{% endif %}
   </div>
   <aside>
