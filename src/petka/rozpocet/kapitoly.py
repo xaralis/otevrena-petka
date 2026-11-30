@@ -67,6 +67,26 @@ class _Sheet:
         return self._fmt(r, c)
 
 
+def norm(name: str) -> str:
+    """A ukazatel's name for matching across years and sources: the xls and the PDF rozbory write
+    the same ukazatel with other dashes, spaces and capitals ("SDÚ -platy" / "SDÚ – platy")."""
+    s = re.sub(r"[‐-―−-]", " ", (name or "").lower())
+    s = re.sub(r"[.,:;()\"„“]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def same(a: str, b: str) -> bool:
+    """Whether two names are the same ukazatel: equal once normalised, or differing in a word
+    or two ("náhrady v nemoci" / "náhrady mezd v době nemoci")."""
+    import difflib
+    x, y = norm(a), norm(b)
+    if x == y:
+        return True
+    if re.findall(r"\d+", x) != re.findall(r"\d+", y):   # "participativní rozpočet 2024" is not 2025
+        return False
+    return difflib.SequenceMatcher(None, x, y).ratio() >= 0.85
+
+
 def _sheets(path: Path) -> list[_Sheet]:
     if Path(path).suffix.lower() == ".xlsx":
         import openpyxl

@@ -309,3 +309,12 @@ def test_kapitoly_lines_without_subtotals():
     out = kapitoly._leaves(lines)
     assert [x["name"] for x in out] == ["PHM auto", "PHM technika", "část z dotace", "materiál", "služby"]
     assert all("_d" not in x for x in out)                    # same depth never folds ("materiál" 5 = "služby" 5)
+
+
+def test_ukazatel_names_match_across_sources():
+    from petka.rozpocet.kapitoly import same
+    assert same("SDÚ -platy zaměstnanců", "SDÚ – platy zaměstnanců")
+    assert same("platy zaměstnanců a náhrady v nemoci", "platy zaměstnanců a náhrady mezd v době nemoci")
+    assert same("péče o zeleň, pvrky a hřiště", "Péče o zeleň, pvrky a hřiště")
+    assert not same("participativní rozpočet 2024", "participativní rozpočet 2025")
+    assert not same("odpady", "provoz ÚMO V")
