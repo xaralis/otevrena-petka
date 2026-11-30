@@ -8,23 +8,23 @@
 <div class="rz-two">
   <div>
     <h2 style="margin-top:0">Kolik to stálo rok od roku</h2>
-    <p class="rz-legend"><span><i class="k-plan"></i>plán včetně změn</span><span><i class="k-spent"></i>skutečně utraceno</span><span><i class="k-now"></i>{{ years[-1] }}: zatím</span></p>
+    <p class="rz-legend"><span><i class="k-plan"></i>upravený rozpočet</span><span><i class="k-spent"></i>skutečnost</span><span><i class="k-now"></i>{{ years[-1] }}: zatím</span></p>
     {{ columns(series, ticks, 220) }}
-    <p class="note">Nad sloupcem plán po všech změnách během roku, v tmavé části skutečně utraceno.</p>
+    <p class="note">Celý sloupec je upravený rozpočet (se všemi změnami během roku), tmavá část skutečnost.</p>
 
     <h2>Za co obvod {% if year == years[-1] %}letos platí{% else %}platil v roce {{ year }}{% endif %}</h2>
     {% if items %}
     <div class="rz-items-wrap">
     <table class="ledger rz-items">
-      <thead><tr><th scope="col">Položka</th><th scope="col" class="num-cell nowrap">Plán <span class="rz-unit">tis. Kč</span></th><th scope="col" class="num-cell nowrap">Utraceno{{ zatim }} <span class="rz-unit">tis. Kč</span></th></tr></thead>
+      <thead><tr><th scope="col">Položka</th><th scope="col" class="num-cell nowrap">Rozpočet <span class="rz-unit">tis. Kč</span></th><th scope="col" class="num-cell nowrap">Skutečnost <span class="rz-unit">tis. Kč</span></th></tr></thead>
       <tbody>{% for i in items %}<tr id="pol-{{ i.item }}">
         <td>{% if i.item %}<a href="?rok={{ year }}&amp;polozka={{ i.item }}#pol-{{ i.item }}" data-part="{{ base }}/oblasti/{{ par }}/polozka/{{ i.item }}" aria-expanded="{{ 'true' if open_item and open_item.item == i.item else 'false' }}">{{ i.label }}</a> <span class="muted small">pol. {{ i.item }}</span>{% else %}{{ i.label }}{% endif %}</td>
-        <td class="num-cell" data-u="plán">{{ tis(i.r) }}</td><td class="num-cell" data-u="utraceno{{ zatim }}">{{ tis(i.a) }}</td>
+        <td class="num-cell" data-u="rozpočet">{{ tis(i.r) }}</td><td class="num-cell" data-u="skutečnost{{ zatim }}">{{ tis(i.a) }}</td>
       </tr>{% if open_item and open_item.item == i.item %}<tr class="part-open"><td colspan="3">{% with d = open_item %}{% include "rozpocet/_polozka.html" %}{% endwith %}</td></tr>{% endif %}{% endfor %}</tbody>
     </table>
     </div>
     <p class="note">{% if rest_n %}Dalších {{ rest_n }} drobných položek za {{ tis(rest_sum) }} tis. Kč.{% endif %}</p>
-    {% else %}<p class="muted">V roce {{ year }} tu obvod nic neplánoval.</p>{% endif %}
+    {% else %}<p class="muted">V roce {{ year }} tu obvod neměl nic v rozpočtu.</p>{% endif %}
 
     <h2>Největší faktury roku {{ year }}</h2>
     {% if invoices %}
@@ -36,9 +36,9 @@
   <aside>
     <h3 class="side-h">{{ 'Letos' if year == years[-1] else 'Rok ' ~ year }}</h3>
     <p class="rz-big" style="font-size:2.2rem;margin:.2rem 0 0">{{ mil(now[0]) }} <span class="rz-unit">mil. Kč</span></p>
-    <p style="margin:0;color:var(--ink-2)">plán, <b>{{ share }} %</b> rozpočtu obvodu</p>
-    <span class="rz-combo" role="img" aria-label="{{ share }} procent rozpočtu obvodu, z toho utraceno {{ (now[1] / now[0] * 100)|round|int if now[0] else 0 }} procent"><i style="width:{{ [share, 1]|max }}%"><i class="{{ 'zatim' if running }}" style="width:{{ (now[1] / now[0] * 100)|round|int if now[0] else 0 }}%"></i></i></span>
-    <p style="margin:0;color:var(--ink-2)">utraceno{{ zatim }} {{ mil(now[1]) }} mil. Kč ({{ (now[1] / now[0] * 100)|round|int if now[0] else 0 }} % plánu)</p>
+    <p style="margin:0;color:var(--ink-2)">rozpočet, <b>{{ share }} %</b> rozpočtu obvodu</p>
+    <span class="rz-combo" role="img" aria-label="{{ share }} procent rozpočtu obvodu, z toho vyčerpáno {{ (now[1] / now[0] * 100)|round|int if now[0] else 0 }} procent"><i style="width:{{ [share, 1]|max }}%"><i class="{{ 'zatim' if running }}" style="width:{{ (now[1] / now[0] * 100)|round|int if now[0] else 0 }}%"></i></i></span>
+    <p style="margin:0;color:var(--ink-2)">skutečnost{{ zatim }} {{ mil(now[1]) }} mil. Kč ({{ (now[1] / now[0] * 100)|round|int if now[0] else 0 }} % rozpočtu)</p>
     <div style="height:1.4rem"></div>
     <dl class="facts">
       <dt>V účetnictví</dt>

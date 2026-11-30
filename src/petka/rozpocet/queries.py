@@ -104,7 +104,7 @@ def group(cur: dict, prev: dict, view: str = "plan") -> tuple[list[dict], dict]:
               for k, ps in big]
     groups.sort(key=lambda g: -g["plan"] if view == "plan" else -g["d"])
     if small:
-        groups.append(mk("Ostatní", "oddíly pod 1 % plánu: " + ", ".join(sorted(k for k, _ in small)),
+        groups.append(mk("Ostatní", "oddíly pod 1 % rozpočtu: " + ", ".join(sorted(k for k, _ in small)),
                          [p for _, ps in small for p in ps], with_oddil=True))
     return groups, axis
 
@@ -125,7 +125,7 @@ def trends(groups: list[dict], by_year: dict[int, dict], year: int) -> list[dict
         top = max([max(p["r"], p["a"]) for p in pts] + [1])
         for p in pts:
             p.update(r_h=round(p["r"] / top * 100), a_h=round(p["a"] / top * 100), now=p["year"] == year,
-                     title=f"{p['year']}: plán {mil(p['r'])}, utraceno {mil(p['a'])} mil. Kč")
+                     title=f"{p['year']}: rozpočet {mil(p['r'])}, skutečnost {mil(p['a'])} mil. Kč")
         first = next((p for p in pts if p["a"]), pts[0])
         out.append({"name": g["name"], "official": g["official"], "points": pts, "top": mil(top),
                     "first": first, "last_closed": next((p for p in reversed(pts) if p["year"] < max(by_year)), pts[-1])})
@@ -153,7 +153,7 @@ def by_paragraph(year: int, unit: str = UNIT) -> dict:
     out: dict = {}
     for x in rows:
         c = _code(x["paragraph"], x["paragraph_name"])
-        name = "bez paragrafu" if c == "odvod" else (source.official("paragraf", c) or x["paragraph_name"])
+        name = "bez paragrafu, v GINIS chybně jako Úroky z vklad. účtu" if c == "odvod" else (source.official("paragraf", c) or x["paragraph_name"])
         r, a, n = out.get(c, (0, 0, name))
         out[c] = (r + float(x["r"]), a + float(x["a"]), n)
     return out
