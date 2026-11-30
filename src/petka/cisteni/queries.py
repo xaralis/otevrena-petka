@@ -169,6 +169,32 @@ def on_street(stretch: dict, street: dict, tol: float = ON_STREET) -> bool:
     return a.length > 0 and a.difference(b.buffer(tol)).length <= 0.1 * a.length
 
 
+def of_street(its: list[dict], slug_: str, line: dict | None, geoms: dict[str, dict]) -> list[dict]:
+    """A street's cleanings: the places filed under it, and the stretches filed under another
+    street that lie on its line. The harmonogram names a stretch after the street it continues:
+    „Rokycanova od ul. K Višňovce k ul. K Blahobytu“ is the west side of Benešovo náměstí in
+    RÚIAN, and people living there looked for it under the square (30. 11. 2026)."""
+    if not line:
+        return [i for i in its if i["slug"] == slug_]
+    from shapely.geometry import shape
+    box = shape(line).buffer(0.0005).bounds          # ~40 m: only stretches near the street are measured
+    lying: dict[str, bool] = {}
+
+    def on(key: str) -> bool:
+        if key not in lying:
+            g = geoms.get(key)
+            ok = bool(g) and g["type"] in ("LineString", "MultiLineString")
+            if ok:
+                x0, y0, x1, y1 = shape(g).bounds
+                ok = x0 <= box[2] and x1 >= box[0] and y0 <= box[3] and y1 >= box[1] and on_street(g, line)
+            lying[key] = ok
+        return lying[key]
+    # a stretch of another street is never "the whole street" here, and keeps its own name
+    return [i if i["slug"] == slug_ else
+            {**i, "method": "segment", "short": f"{i['street']} {i['short']}".strip(), "filed_under": i["street"]}
+            for i in its if i["slug"] == slug_ or on(i["key"])]
+
+
 def is_area(g: dict | None) -> bool:
     """A parkoviště or vnitroblok: cleaned whole, drawn as a polygon (its shape is an estimate).
     The maps show it as a marker at a point inside and its outline only while pointed at."""

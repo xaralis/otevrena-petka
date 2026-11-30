@@ -392,7 +392,8 @@ def fixture(monkeypatch):
         out = [i for i in its if i["date"] >= since and where.matches(i["obvody"])]
         return [i for i in out if i["slug"] in slugs] if slugs is not None else out
 
-    geoms = {i["key"]: GEOM for i in its if i["located"]}
+    geoms = {i["key"]: GEOM if i["street"] == "Wolkerova" else {**GEOM, "coordinates": [[15.76, 50.04], [15.77, 50.04]]}
+             for i in its if i["located"]}
     monkeypatch.setattr(queries, "items", items)
     monkeypatch.setattr(queries, "geometries", lambda obvod: geoms)
     monkeypatch.setattr(queries, "checked", lambda: dt.datetime(2026, 11, 12, 6, 0))
@@ -538,6 +539,20 @@ def test_feeds(fixture):
     assert fixture["slugs"] == ["wolkerova", "lexova"]
     r = get("/verejny-prostor/blokove-cisteni/ulice/wolkerova.ics")
     assert r.status_code == 200 and len(list(Calendar.from_ical(r.text).walk("VEVENT"))) == 2
+
+
+def test_street_feed_has_stretches_filed_under_another_street(fixture, monkeypatch):
+    # the harmonogram files the west side of Benešovo náměstí under Rokycanova (30. 11. 2026):
+    # a stretch lying on the street's line is in its calendar, one elsewhere isn't
+    far = {"type": "LineString", "coordinates": [[15.70, 50.0], [15.71, 50.0]]}
+    monkeypatch.setattr(queries, "geometries",
+                        lambda obvod: {"wolkerova": GEOM, "sokolovska od ul. kpt. nalepky k ul. wolkerova - obe strany komunikace": GEOM}
+                        | {k: far for k in ("josefa ressla od ul. lexova - prava strana komunikace",)})
+    r = get("/verejny-prostor/blokove-cisteni/ulice/wolkerova.ics")
+    cal = Calendar.from_ical(r.text)
+    assert [str(e["SUMMARY"]) for e in cal.walk("VEVENT")] == ["Blokové čištění: Wolkerova"] * 3
+    assert "Sokolovská od ul. kpt. Nálepky" in r.text          # the harmonogram's words in the description
+    assert "Wolkerova" in str(cal["X-WR-CALNAME"])
     assert get("/verejny-prostor/blokove-cisteni/kalendar.ics").status_code == 404
 
 
