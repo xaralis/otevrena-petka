@@ -304,7 +304,7 @@ def test_kapitoly_lines_without_subtotals():
     lines = [ln("veřejné hřiště (pumptrack)", 450.0, 90.0, -1),       # the ukazatel's own row has a § too
              ln("PHM", 80.0, 40.0, 1), ln("PHM auto", 30.0, 10.0, 2), ln("PHM technika", 50.0, 30.0, 2),
              ln("část z dotace", 100.0, 0.0, 1), ln("materiál", 5.0, 0.0, 1), ln("služby", 5.0, 0.0, 1)]
-    lines[0]["r"], lines[0]["a"] = 190.0, 70.0
+    lines[0]["r"], lines[0]["a"] = 190.0, 40.0
     out = kapitoly._leaves(lines)
     assert [x["name"] for x in out] == ["PHM auto", "PHM technika", "část z dotace", "materiál", "služby"]
     assert all("_d" not in x for x in out)                    # same depth never folds ("materiál" 5 = "služby" 5)
