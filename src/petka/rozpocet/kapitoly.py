@@ -165,3 +165,38 @@ def load(year: int, directory: Path | None = None) -> dict | None:
     directory = directory or DIR
     p = directory / f"{year}.json"
     return json.loads(p.read_text()) if p.exists() else None
+
+
+def estimate(lines: list[dict], basis: dict) -> list[dict]:
+    """Kapitoly of a year we have no rozpis for, from the city's data by paragraf × položka.
+
+    Each pair goes to the kapitoly the basis year's rozpis puts it in, split by their budgets
+    there; a pair the rozpis doesn't know goes by its paragraf alone, the waste-fee transfer
+    and § 6330 to konsolidační převody, the rest to "Nezařazeno". In 2025 only 7 of 200 pairs
+    sat in more than one kapitola (about 2 % of the budget), so the split is a close guess for
+    nearby years, not the zastupitelstvo's figures. lines: [{par, pol, r, a}] in tis. Kč."""
+    names = {k["orj"]: k["name"] for k in basis["kapitoly"]}
+    by_pair: dict = {}
+    by_par: dict = {}
+    for k in basis["kapitoly"]:
+        for u in k["ukazatele"]:
+            for x in u["lines"]:
+                w = abs(x["r"]) or abs(x["a"]) or 0.001
+                by_pair.setdefault((x["par"], x["pol"]), {}).setdefault(k["orj"], 0.0)
+                by_pair[(x["par"], x["pol"])][k["orj"]] += w
+                by_par.setdefault(x["par"], {}).setdefault(k["orj"], 0.0)
+                by_par[x["par"]][k["orj"]] += w
+    out: dict = {}
+    for x in lines:
+        par = str(x["par"])
+        if par in ("odvod", "6330") and "kp" in names:
+            split = {"kp": 1.0}
+        else:
+            split = by_pair.get((par, x["pol"])) or by_par.get(par) or {"?": 1.0}
+        total = sum(split.values())
+        for orj, w in split.items():
+            k = out.setdefault(orj, {"orj": orj, "name": names.get(orj, "Nezařazeno"), "r": 0.0, "a": 0.0, "ukazatele": []})
+            k["r"] += x["r"] * w / total
+            k["a"] += x["a"] * w / total
+    order = [k["orj"] for k in basis["kapitoly"]] + ["?"]
+    return [out[o] for o in order if o in out and (abs(out[o]["r"]) >= 0.5 or abs(out[o]["a"]) >= 0.5)]

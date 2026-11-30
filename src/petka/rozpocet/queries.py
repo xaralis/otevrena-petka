@@ -169,6 +169,16 @@ def totals(unit: str = UNIT) -> dict:
     return out
 
 
+def year_lines(year: int, unit: str = UNIT) -> list[dict]:
+    """Every paragraf × položka of the year (paragraf as by_paragraph codes it, "odvod" included),
+    for estimating kapitoly where we have no rozpis (kapitoly.estimate)."""
+    with db.pool().connection() as conn:
+        rows = conn.execute(
+            """SELECT paragraph, paragraph_name, item, sum(revised)::float AS r, sum(actual)::float AS a
+               FROM budget_lines WHERE unit = %s AND year = %s GROUP BY 1, 2, 3""", (unit, year)).fetchall()
+    return [{"par": _code(x["paragraph"], x["paragraph_name"]), "pol": x["item"], "r": x["r"], "a": x["a"]} for x in rows]
+
+
 def paragraph_series(par: str, unit: str = UNIT) -> list[dict]:
     with db.pool().connection() as conn:
         return conn.execute(

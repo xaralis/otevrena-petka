@@ -1,16 +1,17 @@
+{% from "rozpocet/_macros.html" import status with context %}
 <p class="rz-lead" style="margin-top:.8rem">Takhle je rozpočet členěný v materiálech pro zastupitelstvo: podle kapitol, které si obvod sám určil, a v nich podle závazných ukazatelů. Ukazatel je řádek rozpočtu, který zastupitelstvo schvaluje a který jde změnit jen rozpočtovým opatřením. Hodí se, když chcete vědět, kolik stojí konkrétní akce nebo činnost obvodu.</p>
 {# Kapitoly → závazné ukazatele → rozpis; included by oblasti.html when ?clen=kapitoly. #}
 {% set data = chapters %}
 {% if not data %}
 {% include "rozpocet/_kapitoly_chybi.html" %}
 {% else %}
-<p class="note" style="margin:0 0 2.2rem">Upravený rozpočet na rok {{ year }}: {{ tis(data.total) }} tis. Kč, skutečnost za období {{ data.period }}. Zdroj: čerpání rozpočtu, které pro zastupitelstvo připravuje ekonomický odbor úřadu.{% if kap_years|length < years|length %} Podle kapitol máme zatím jen rok{{ 'y' if kap_years|length > 1 }} {{ kap_years|join(', ') }}, ostatní roky doplníme.{% endif %}</p>
+{% if data.estimate %}<p class="note" style="margin:0 0 2.2rem"><b>Odhad.</b> Pro rok {{ year }} rozpis podle kapitol od úřadu zatím nemáme, kapitoly jsme proto dopočítali z rozklikávacího rozpočtu podle toho, jak účely a druhy výdajů do kapitol rozdělil rozpis roku {{ data.basis }}. Celkem {{ tis(data.total) }} tis. Kč. {{ status(year) }} Závazné ukazatele bez rozpisu od úřadu ukázat nejde.</p>{% else %}<p class="note" style="margin:0 0 2.2rem">Upravený rozpočet na rok {{ year }}: {{ tis(data.total) }} tis. Kč, skutečnost za období {{ data.period }}. Zdroj: čerpání rozpočtu, které pro zastupitelstvo připravuje ekonomický odbor úřadu.{% if kap_years|length < years|length %} Podle kapitol máme zatím jen rok{{ 'y' if kap_years|length > 1 }} {{ kap_years|join(', ') }}, ostatní roky doplníme.{% endif %}</p>{% endif %}
 
 <div class="rz-colhead" aria-hidden="true"><span></span><span>Rozpočet <span class="rz-unit">tis. Kč</span></span><span>Skutečnost <span class="rz-unit">tis. Kč</span></span><span>Čerpání</span></div>
 {% for k in data.kapitoly %}
 <section class="rz-g" id="k-{{ k.orj }}" style="scroll-margin-top:1rem">
   <div class="rz-gh">
-    <div><h2>{{ k.name }}</h2><p class="off">{{ 'kapitola ' ~ k.orj if k.orj != 'kp' else 'převody mezi obvodem, městem a sociálním fondem' }} · {{ k.share if k.share else '<1' }} % rozpočtu</p></div>
+    <div><h2>{{ k.name }}</h2><p class="off">{{ 'kapitola ' ~ k.orj if k.orj != 'kp' else 'převody mezi obvodem, městem a sociálním fondem' }}, {{ k.share if k.share else '<1' }} % rozpočtu</p></div>
     <p class="rz-num" data-u="rozpočet"><b>{{ tis(k.r) }}</b></p>
     <p class="rz-num" data-u="skutečnost"><b>{{ tis(k.a) }}</b><span class="rz-mu"> <span class="rz-unit">tis. Kč</span></span></p>
     <div class="rz-meter-l" style="padding-bottom:.35rem"><div class="rz-meter"><span class="rz-bar"><i style="width:{{ k.pct }}%"></i></span><span>{{ k.pct }} %</span></div></div>

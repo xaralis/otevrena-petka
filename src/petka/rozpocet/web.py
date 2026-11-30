@@ -78,6 +78,13 @@ def _chapters(year: int | None) -> dict | None:
     """Kapitoly of the year with ukazatele, shares and percentages for the pages; None without
     a file for the year."""
     data = kapitoly.load(year) if year else None
+    if not data and year:
+        have = kapitoly.years()
+        if not have:
+            return None
+        basis = min(have, key=lambda y: (abs(y - year), -y))
+        data = {"year": year, "period": None, "estimate": True, "basis": basis,
+                "kapitoly": kapitoly.estimate(q.year_lines(year), kapitoly.load(basis))}
     if not data:
         return None
     total = sum(k["r"] for k in data["kapitoly"])

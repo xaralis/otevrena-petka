@@ -52,7 +52,7 @@
 <h2>Za co obvod {% if year == years[-1] %}letos platí{% else %}platil v roce {{ year }}{% endif %}</h2>
 <div id="clen" style="margin:0 0 1rem;scroll-margin-top:1rem">{{ clen_switch(base, year, '#clen') }}</div>
 {% if clen %}
-<p class="rz-lead">Kapitoly obvodu, jak je rozpočet členěný v materiálech pro zastupitelstvo. Klikněte na kapitolu a uvidíte její závazné ukazatele.</p>
+<p class="rz-lead">Kapitoly obvodu, jak je rozpočet členěný v materiálech pro zastupitelstvo. Klikněte na kapitolu a uvidíte {{ "ji podrobněji" if chapters and chapters.estimate else "její závazné ukazatele" }}.</p>
 {% if chapters %}
 <div style="overflow-x:auto">
 <table class="ledger rz-ov">
@@ -61,12 +61,12 @@
   {% for g in chapters.kapitoly %}
     <tr><td><a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly#k-{{ g.orj }}" style="color:var(--ink);font-weight:600;text-decoration:none">{{ g.name }}</a></td><td class="num-cell rz-ov-plan">{{ g.plan_label }}</td>
       <td class="rz-ov-s" style="vertical-align:middle"><div class="rz-meter"><span class="rz-bar"><i style="width:{{ g.share }}%"></i></span><span style="font-weight:700">{{ g.share if g.share else '<1' }} %</span></div></td>
-      <td class="num-cell rz-ov-a" data-u="skutečnost">{{ g.actual_label }}</td><td class="rz-ov-p" style="vertical-align:middle;width:14%"><div class="rz-meter"><span class="rz-bar thin"><i style="width:{{ g.pct }}%"></i></span><span style="font-size:.9rem;color:var(--ink-2)">{{ g.pct }} %</span></div></td><td class="rz-ov-m"><div class="rz-ov-mh"><b>{{ g.name }}</b><span><b>{{ g.share if g.share else '<1' }} %</b> rozpočtu</span></div><span class="rz-combo" role="img" aria-label="{{ g.share }} procent rozpočtu, z toho vyčerpáno {{ g.pct }} procent"><i style="width:{{ [g.share, 1]|max }}%"><i style="width:{{ g.pct }}%"></i></i></span><p>rozpočet {{ g.plan_label }} · skutečnost {{ g.actual_label }} mil. Kč ({{ g.pct }} % vyčerpáno)</p></td></tr>
+      <td class="num-cell rz-ov-a" data-u="skutečnost{{ zatim }}">{{ g.actual_label }}</td><td class="rz-ov-p" style="vertical-align:middle;width:14%"><div class="rz-meter"><span class="rz-bar thin"><i style="width:{{ g.pct }}%"></i></span><span style="font-size:.9rem;color:var(--ink-2)">{{ g.pct }} %</span></div></td><td class="rz-ov-m"><div class="rz-ov-mh"><b>{{ g.name }}</b><span><b>{{ g.share if g.share else '<1' }} %</b> rozpočtu</span></div><span class="rz-combo" role="img" aria-label="{{ g.share }} procent rozpočtu, z toho vyčerpáno {{ g.pct }} procent"><i style="width:{{ [g.share, 1]|max }}%"><i style="width:{{ g.pct }}%"></i></i></span><p>rozpočet {{ g.plan_label }} · skutečnost {{ g.actual_label }} mil. Kč ({{ g.pct }} % vyčerpáno)</p></td></tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
-<p class="note">Skutečnost za období {{ chapters.period }} podle čerpání rozpočtu, které připravuje ekonomický odbor úřadu. Podíl na rozpočtu: jaká část z celkového upraveného rozpočtu {{ mil(chapters.total) }} mil. Kč připadá na kapitolu.</p>
+<p class="note">{% if chapters.estimate %}<b>Odhad.</b> Rozpis podle kapitol od úřadu za rok {{ year }} zatím nemáme. Kapitoly jsme dopočítali z rozklikávacího rozpočtu podle rozpisu roku {{ chapters.basis }}, takže se od skutečných čísel kapitol mohou mírně lišit.{% else %}Skutečnost za období {{ chapters.period }} podle čerpání rozpočtu, které připravuje ekonomický odbor úřadu.{% endif %} Podíl na rozpočtu: jaká část z celkového upraveného rozpočtu {{ mil(chapters.total) }} mil. Kč připadá na kapitolu.</p>
 {% else %}
 {% include "rozpocet/_kapitoly_chybi.html" %}
 {% endif %}

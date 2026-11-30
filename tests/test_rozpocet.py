@@ -258,7 +258,25 @@ def test_kapitoly_are_a_choice_kept_in_links(monkeypatch, tmp_path):
     assert "?rok=2024&amp;clen=kapitoly" in html                          # so does the year switch
     assert base + "/faktury?clen=kapitoly" in html                    # and the tabs
     assert "Podle kapitol máme zatím jen rok 2025" in html
-    missing = c.get(base + "/oblasti?rok=2026&clen=kapitoly").text
-    assert "Pro rok 2026 zatím rozpis podle kapitol obvodu nemáme" in missing
+    monkeypatch.setattr(queries, "year_lines", lambda year, unit=None: [{"par": "3631", "pol": 5169, "r": 600.0, "a": 100.0}])
+    estimated = c.get(base + "/oblasti?rok=2026&clen=kapitoly").text   # no rozpis for 2026: estimated from 2025
+    assert "Odhad." in estimated and "rozpis roku 2025" in estimated and "Životní prostředí" in estimated
     r = c.get(base + "/kapitoly?rok=2025", follow_redirects=False)
     assert r.status_code == 307 and r.headers["location"].endswith("/oblasti?clen=kapitoly&rok=2025")
+
+
+def test_kapitoly_estimate_from_the_rozpis_of_another_year():
+    from petka.rozpocet import kapitoly
+    line = lambda par, pol, r: {"name": "x", "par": par, "pol": pol, "org": 1, "r": r, "a": 0.0}
+    basis = {"kapitoly": [
+        {"orj": "15", "name": "Životní prostředí", "ukazatele": [{"name": "zeleň", "r": 0, "a": 0, "lines": [line("3745", 5169, 900.0)]}]},
+        {"orj": "27", "name": "Doprava", "ukazatele": [{"name": "chodníky", "r": 0, "a": 0, "lines": [
+            line("3745", 5169, 100.0), line("2219", 6121, 500.0)]}]},
+        {"orj": "kp", "name": "Konsolidační převody", "ukazatele": []}]}
+    out = {k["orj"]: k for k in kapitoly.estimate([
+        {"par": "3745", "pol": 5169, "r": 1000.0, "a": 500.0},     # split 9 : 1 as in the rozpis
+        {"par": "2219", "pol": 5171, "r": 40.0, "a": 0.0},         # unknown pair: by paragraf
+        {"par": "odvod", "pol": None, "r": 8000.0, "a": 8000.0},   # waste fee to the city
+        {"par": "3111", "pol": 5331, "r": 30.0, "a": 30.0}], basis)}
+    assert round(out["15"]["r"]) == 900 and round(out["27"]["r"]) == 140 and out["kp"]["r"] == 8000.0
+    assert out["?"]["name"] == "Nezařazeno" and out["?"]["r"] == 30.0
