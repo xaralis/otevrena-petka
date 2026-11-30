@@ -318,3 +318,12 @@ def test_ukazatel_names_match_across_sources():
     assert same("péče o zeleň, pvrky a hřiště", "Péče o zeleň, pvrky a hřiště")
     assert not same("participativní rozpočet 2024", "participativní rozpočet 2025")
     assert not same("odpady", "provoz ÚMO V")
+
+
+def test_ukazatel_key_strips_pdf_suffix_date_and_uses_aliases():
+    from petka.rozpocet import kapitoly
+    assert kapitoly.norm("Velká cena Pardubic v běžných výdajích v kapitole 33") == "velká cena pardubic"
+    assert kapitoly.norm("dotace SK Dražkovice – Dětský den 25. 5. 2024") == "dotace sk dražkovice dětský den"
+    assert kapitoly.key("33", "příspěvky a dary") == kapitoly.key("33", "příspěvky")
+    assert kapitoly.key("14", "výpočetní technika (provoz)") == "výpočetní technika"
+    assert kapitoly.key("15", "příspěvky a dary") == "příspěvky a dary"

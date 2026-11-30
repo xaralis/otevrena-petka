@@ -128,7 +128,7 @@ def _chapters(year: int | None, by_paragraf: bool = False) -> dict | None:
             name = u["name"] or "bez názvu"
             off = ", ".join(order[:4]) + (" a další" if len(order) > 4 else "")
             off = ("paragraf " if len(order) == 1 else "paragrafy ") + off if order else "bez paragrafu"
-            code = f"{k['orj']}|{kapitoly.norm(name)}"
+            code = f"{k['orj']}|{kapitoly.key(k['orj'], name)}"
             r, a = cur.get(code, (0.0, 0.0))[:2]
             cur[code] = (r + u["r"], a + u["a"], off, name[:1].upper() + name[1:],
                          f"/kapitoly/{k['orj']}?ukazatel={quote(name)}&")
@@ -259,7 +259,7 @@ def indicator(request: Request, token: str, orj: str, ukazatel: str = "", rok: s
         for k in d["kapitoly"] + ([d["fond"]] if d.get("fond") else []):
             if k["orj"] != orj:
                 continue
-            us = [u for u in k["ukazatele"] if kapitoly.norm(u["name"]) == kapitoly.norm(ukazatel)]
+            us = [u for u in k["ukazatele"] if kapitoly.key(orj, u["name"]) == kapitoly.key(orj, ukazatel)]
             if not us:   # the name changed a little between years or sources: the closest one
                 us = [u for u in k["ukazatele"] if kapitoly.same(u["name"], ukazatel)][:1]
             if us:

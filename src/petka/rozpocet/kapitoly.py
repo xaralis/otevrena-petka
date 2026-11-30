@@ -72,7 +72,25 @@ def norm(name: str) -> str:
     the same ukazatel with other dashes, spaces and capitals ("SDÚ -platy" / "SDÚ – platy")."""
     s = re.sub(r"[‐-―−-]", " ", (name or "").lower())
     s = re.sub(r"[.,:;()\"„“]", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r" v běžných výdajích v kapitole \d+$", "", s)   # the rozbory 2021 and 2023 add it
+    return re.sub(r" \d{1,2} \d{1,2} \d{4}$", "", s)               # "Dětský den 25. 5. 2024"
+
+
+def _aliases() -> dict:
+    """aliasy.json, {orj: {older name: name in the latest rozpis}}: ukazatele renamed between
+    years that no rule catches ("příspěvky a dary" / "příspěvky")."""
+    f = DIR / "aliasy.json"
+    if not f.exists():
+        return {}
+    raw = json.loads(f.read_text(encoding="utf-8"))
+    return {orj: {norm(a): norm(b) for a, b in m.items()} for orj, m in raw.items() if isinstance(m, dict)}
+
+
+def key(orj: str, name: str) -> str:
+    """The ukazatel's identity across years: its normalised name, through aliasy.json."""
+    x = norm(name)
+    return _aliases().get(str(orj), {}).get(x, x)
 
 
 def same(a: str, b: str) -> bool:
