@@ -29,8 +29,8 @@
 
     <h2>Faktury roku {{ year }}</h2>
     {% if invoices %}
-    <p class="rz-lead">{{ inv_n }} faktur za {{ mil(inv_sum) }} mil. Kč na stejném paragrafu a položce jako tento ukazatel. Rozklikávací rozpočet města u faktur ukazatel neuvádí. Pokud stejný paragraf a položku má i jiný ukazatel, jeho faktury od těchto oddělit neumíme.</p>
-    <ol class="rz-inv">{% for f in invoices %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a> · {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
+    <p class="rz-lead">{{ inv_n }} {{ 'faktura' if inv_n == 1 else ('faktury' if inv_n < 5 else 'faktur') }} za {{ mil(inv_sum) }} mil. Kč na stejném paragrafu a položce jako tento ukazatel. Rozklikávací rozpočet města u faktur ukazatel neuvádí. Pokud stejný paragraf a položku má i jiný ukazatel, jeho faktury od těchto oddělit neumíme.</p>
+    <ol class="rz-inv">{% for f in invoices %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a>, {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
     {% else %}<p class="muted">Žádné faktury na paragrafech a položkách tohoto ukazatele.</p>{% endif %}
   </div>
   <aside>
