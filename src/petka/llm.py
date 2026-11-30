@@ -117,27 +117,82 @@ class AnthropicAPI(LLM):
               model: str | None = None) -> dict:
         import anthropic
 
-        client = anthropic.Anthropic()
+        try:
+            msg = self._stream(anthropic.Anthropic(), system, content, effort, max_tokens, model,
+                               {"type": "json_schema", "schema": schema})
+        except anthropic.BadRequestError as e:
+            if not too_complex(e):
+                raise
+            # the API compiles the schema into a grammar with a size limit; a schema over it
+            # (the parse of a meeting) goes as text and the answer is checked here instead
+            log.warning("schema too large for structured output, validating locally")
+            msg = self._stream(anthropic.Anthropic(), system + schema_prompt(schema), content, effort,
+                               max_tokens, model, None)
+            return _finish(msg, schema)
+        return _finish(msg, None)
+
+    def _stream(self, client, system, content, effort, max_tokens, model, fmt):
+        output_config = {"effort": effort, **({"format": fmt} if fmt else {})}
         with client.beta.messages.stream(
             model=model or self.model,
             max_tokens=max_tokens,
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": content}],
-            output_config={"effort": effort,
-                           "format": {"type": "json_schema", "schema": schema}},
+            output_config=output_config,
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
         ) as stream:
-            msg = stream.get_final_message()
-        if msg.stop_reason == "refusal":
-            raise LLMError(f"refused: {msg.stop_details}")
-        if msg.stop_reason == "max_tokens":
-            raise LLMError("output truncated at max_tokens")
-        text = next(b.text for b in msg.content if b.type == "text")
-        u = msg.usage
-        log.info("llm api model=%s in=%s cache_read=%s out=%s", msg.model, u.input_tokens,
-                 u.cache_read_input_tokens, u.output_tokens)
+            return stream.get_final_message()
+
+
+def too_complex(e: Exception) -> bool:
+    """A 400 saying the schema is too big or complex for structured outputs."""
+    m = str(getattr(e, "message", "") or e).lower()
+    return "grammar" in m and ("too large" in m or "too complex" in m)
+
+
+def schema_prompt(schema: dict) -> str:
+    return ("\n\nOdpověz jediným objektem JSON (bez dalšího textu a bez ```), který odpovídá "
+            "tomuto JSON Schema:\n" + json.dumps(schema, ensure_ascii=False))
+
+
+def extract_json(text: str) -> dict:
+    """The JSON object in a free-text answer (it may be fenced or have words around it)."""
+    t = text.strip()
+    if t.startswith("```"):
+        t = t.split("\n", 1)[1] if "\n" in t else t
+        t = t.rsplit("```", 1)[0]
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        a, b = t.find("{"), t.rfind("}")
+        if a < 0 or b < a:
+            raise LLMError("no JSON object in the answer")
+        try:
+            return json.loads(t[a:b + 1])
+        except json.JSONDecodeError as e:
+            raise LLMError(f"invalid JSON in the answer: {e}") from e
+
+
+def _finish(msg, schema: dict | None) -> dict:
+    """The answer of a finished message; with `schema` parsed from free text and validated."""
+    if msg.stop_reason == "refusal":
+        raise LLMError(f"refused: {msg.stop_details}")
+    if msg.stop_reason == "max_tokens":
+        raise LLMError("output truncated at max_tokens")
+    text = "".join(b.text for b in msg.content if b.type == "text")
+    u = msg.usage
+    log.info("llm api model=%s in=%s cache_read=%s out=%s", msg.model, u.input_tokens,
+             u.cache_read_input_tokens, u.output_tokens)
+    if schema is None:
         return json.loads(text)
+    import jsonschema
+    out = extract_json(text)
+    try:
+        jsonschema.validate(out, schema)
+    except jsonschema.ValidationError as e:
+        raise LLMError(f"answer does not match the schema: {e.message} at {list(e.absolute_path)}") from e
+    return out
 
 
 class ClaudeCLI(LLM):
