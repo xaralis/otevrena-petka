@@ -1,0 +1,4572 @@
+{
+ "year": 2017,
+ "period": "leden-prosinec 2017",
+ "kapitoly": [
+  {
+   "orj": "13",
+   "name": "Sociální věci",
+   "r": 0.0,
+   "a": 0.0,
+   "ukazatele": [
+    {
+     "name": "dotace a dary",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "dotace a dary",
+       "par": "3529",
+       "pol": 5339,
+       "org": 398,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "dotace z rezerv",
+       "par": "3543",
+       "pol": 5493,
+       "org": 398,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "dotace z rezerv",
+       "par": "3543",
+       "pol": 5331,
+       "org": 398,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "dary z rezerv",
+       "par": "4379",
+       "pol": 5194,
+       "org": 398,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "orj": "14",
+   "name": "Vnitřní správa",
+   "r": 15146.1,
+   "a": 14348.885,
+   "ukazatele": [
+    {
+     "name": "platy zaměstnanců a náhrady v nemoci",
+     "r": 7058.0,
+     "a": 7057.502,
+     "lines": [
+      {
+       "name": "platy zaměstnanců z rozpočtu ÚMO",
+       "par": "6171",
+       "pol": 5011,
+       "org": 134,
+       "r": 7012.708,
+       "a": 7012.264
+      },
+      {
+       "name": "platby platy z dotace na aktivní politiku zaměstnanosti",
+       "par": "6171",
+       "pol": 5011,
+       "org": 134,
+       "r": 41.792,
+       "a": 41.792
+      },
+      {
+       "name": "platy zaměsntanců z příspěvku na úhradu mzd.n. s podílem OP LZZ",
+       "par": "6171",
+       "pol": 5011,
+       "org": 134,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "platy VPP-VS hrazené z prostředků CZ",
+       "par": "6171",
+       "pol": 5011,
+       "org": 134,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "platy VPP-VS hrazené z prostředků EU",
+       "par": "6171",
+       "pol": 5011,
+       "org": 134,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "náhrady za DPN",
+       "par": "6171",
+       "pol": 5424,
+       "org": 134,
+       "r": 3.5,
+       "a": 3.446
+      }
+     ]
+    },
+    {
+     "name": "odměny členové zastupitelstva",
+     "r": 1766.1,
+     "a": 1739.328,
+     "lines": [
+      {
+       "name": "odměny členů zastupitelstva",
+       "par": "6112",
+       "pol": 5023,
+       "org": 133,
+       "r": 1766.1,
+       "a": 1739.328
+      },
+      {
+       "name": "náhrady za DPN",
+       "par": "6112",
+       "pol": 5424,
+       "org": 133,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dohody",
+     "r": 226.0,
+     "a": 126.803,
+     "lines": [
+      {
+       "name": "dohody - tržní správce, zástup knihovna atd.",
+       "par": "6171",
+       "pol": 5021,
+       "org": 137,
+       "r": 226.0,
+       "a": 126.803
+      },
+      {
+       "name": "dohody - prezentace MO, vedení kroniky",
+       "par": "6171",
+       "pol": 5021,
+       "org": 138,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "sociální a zdravotní pojištění, ostatní pojištění zaměst. a zastup.(vč. dohod a komisí)",
+     "r": 3008.0,
+     "a": 2841.441,
+     "lines": [
+      {
+       "name": "soc. poj. zaměstnanci, dohody, zastupitelé, komise celkem: soc. poj. -zaměstnanci dohody",
+       "par": "6171",
+       "pol": 5031,
+       "org": 140,
+       "r": 1833.552,
+       "a": 1796.908
+      },
+      {
+       "name": "soc. poj. zaměstnanci, dohody, zastupitelé, komise celkem: soc. poj. - zaměstnanci z dotace na akt.pol.zaměstnanosti",
+       "par": "6171",
+       "pol": 5031,
+       "org": 140,
+       "r": 10.448,
+       "a": 10.448
+      },
+      {
+       "name": "soc. poj. zaměstnanci, dohody, zastupitelé, komise celkem: SP zaměsntanců z příspěvku na úhradu mzd.n. s podílem OP LZZ",
+       "par": "6171",
+       "pol": 5031,
+       "org": 140,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "soc. poj. zaměstnanci, dohody, zastupitelé, komise celkem: SP VPP-VS hrazené z prostředků CZ",
+       "par": "6171",
+       "pol": 5031,
+       "org": 140,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "soc. poj. zaměstnanci, dohody, zastupitelé, komise celkem: SP VPP-VS hrazené z prostředků EU",
+       "par": "6171",
+       "pol": 5031,
+       "org": 140,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "soc. poj. zaměstnanci, dohody, zastupitelé, komise celkem: soc. poj. - zastupitelé, komise",
+       "par": "6112",
+       "pol": 5031,
+       "org": 140,
+       "r": 225.0,
+       "a": 188.36
+      },
+      {
+       "name": "zdrav. poj. -zaměstnanci, dohody, zastupitelé, komise celkem: zdrav.poj. - zaměstnanci, dohody",
+       "par": "6171",
+       "pol": 5032,
+       "org": 140,
+       "r": 662.24,
+       "a": 646.281
+      },
+      {
+       "name": "zdrav. poj. -zaměstnanci, dohody, zastupitelé, komise celkem: zdrav. poj. - zaměstnanci z dotace na akt.pol.zaměstnanosti",
+       "par": "6171",
+       "pol": 5032,
+       "org": 140,
+       "r": 3.76,
+       "a": 3.76
+      },
+      {
+       "name": "zdrav. poj. -zaměstnanci, dohody, zastupitelé, komise celkem: ZP zaměsntanců z příspěvku na úhradu mzd.n. s podílem OP LZZ",
+       "par": "6171",
+       "pol": 5032,
+       "org": 140,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdrav. poj. -zaměstnanci, dohody, zastupitelé, komise celkem: ZP VPP-VS hrazené z prostředků CZ",
+       "par": "6171",
+       "pol": 5032,
+       "org": 140,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdrav. poj. -zaměstnanci, dohody, zastupitelé, komise celkem: ZP VPP-VS hrazené z prostředků EU",
+       "par": "6171",
+       "pol": 5032,
+       "org": 140,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdrav. poj. -zaměstnanci, dohody, zastupitelé, komise celkem: zdrav poj. - zastupitelé, komise",
+       "par": "6112",
+       "pol": 5032,
+       "org": 140,
+       "r": 233.0,
+       "a": 164.982
+      },
+      {
+       "name": "ostatní.poj. - zaměstnanci, dohody celkem: ost.povin. pojistné - zam., dohody",
+       "par": "6171",
+       "pol": 5038,
+       "org": 140,
+       "r": 40.0,
+       "a": 30.702
+      }
+     ]
+    },
+    {
+     "name": "provoz ÚMO V",
+     "r": 1510.0,
+     "a": 1341.349,
+     "lines": [
+      {
+       "name": "léky a zdravotnický materiál",
+       "par": "6171",
+       "pol": 5133,
+       "org": 141,
+       "r": 0.3,
+       "a": 0.0
+      },
+      {
+       "name": "odborná literatura, předplatné",
+       "par": "6171",
+       "pol": 5136,
+       "org": 141,
+       "r": 47.0,
+       "a": 46.938
+      },
+      {
+       "name": "drobný dlouhodobý majetek",
+       "par": "6171",
+       "pol": 5137,
+       "org": 141,
+       "r": 31.0,
+       "a": 30.079
+      },
+      {
+       "name": "kancelářské potřeby",
+       "par": "6171",
+       "pol": 5139,
+       "org": 142,
+       "r": 138.0,
+       "a": 116.826
+      },
+      {
+       "name": "úklidové prostředky",
+       "par": "6171",
+       "pol": 5139,
+       "org": 143,
+       "r": 44.0,
+       "a": 38.491
+      },
+      {
+       "name": "ostatní materiál",
+       "par": "6171",
+       "pol": 5139,
+       "org": 144,
+       "r": 20.0,
+       "a": 14.844
+      },
+      {
+       "name": "voda vč. stočného",
+       "par": "6171",
+       "pol": 5151,
+       "org": 141,
+       "r": 50.0,
+       "a": 32.997
+      },
+      {
+       "name": "teplo",
+       "par": "6171",
+       "pol": 5152,
+       "org": 141,
+       "r": 60.0,
+       "a": 57.469
+      },
+      {
+       "name": "plyn",
+       "par": "6171",
+       "pol": 5153,
+       "org": 141,
+       "r": 4.0,
+       "a": 3.075
+      },
+      {
+       "name": "elektrická energie",
+       "par": "6171",
+       "pol": 5154,
+       "org": 141,
+       "r": 83.0,
+       "a": 78.865
+      },
+      {
+       "name": "PHM",
+       "par": "6171",
+       "pol": 5156,
+       "org": 141,
+       "r": 26.0,
+       "a": 23.045
+      },
+      {
+       "name": "nájemné ZMO,RMO,jednání starosty",
+       "par": "6112",
+       "pol": 5164,
+       "org": 141,
+       "r": 17.9,
+       "a": 10.8
+      },
+      {
+       "name": "nájemné ostatní",
+       "par": "6171",
+       "pol": 5164,
+       "org": 141,
+       "r": 85.1,
+       "a": 85.1
+      },
+      {
+       "name": "služby pošt",
+       "par": "6171",
+       "pol": 5161,
+       "org": 141,
+       "r": 109.0,
+       "a": 107.709
+      },
+      {
+       "name": "složenky TKO",
+       "par": "6171",
+       "pol": 5139,
+       "org": 146,
+       "r": 12.6,
+       "a": 12.568
+      },
+      {
+       "name": "služby telekomunikací (telefonní popl.)",
+       "par": "6171",
+       "pol": 5162,
+       "org": 141,
+       "r": 106.0,
+       "a": 96.587
+      },
+      {
+       "name": "služby peněžních ústavů (popl. banka)",
+       "par": "6310",
+       "pol": 5163,
+       "org": 141,
+       "r": 22.5,
+       "a": 18.592
+      },
+      {
+       "name": "konzultační, poradenské a právní služby",
+       "par": "6171",
+       "pol": 5166,
+       "org": 141,
+       "r": 7.0,
+       "a": 0.0
+      },
+      {
+       "name": "školení,vzdělávání zastupitelů",
+       "par": "6112",
+       "pol": 5167,
+       "org": 141,
+       "r": 5.1,
+       "a": 4.4
+      },
+      {
+       "name": "školení,vzdělávání zaměstnanců",
+       "par": "6171",
+       "pol": 5167,
+       "org": 141,
+       "r": 126.9,
+       "a": 122.977
+      },
+      {
+       "name": "služby stravování",
+       "par": "6171",
+       "pol": 5169,
+       "org": 147,
+       "r": 210.0,
+       "a": 168.412
+      },
+      {
+       "name": "ostatní služby",
+       "par": "6171",
+       "pol": 5169,
+       "org": 141,
+       "r": 204.4,
+       "a": 200.088
+      },
+      {
+       "name": "poplatky za poskytování elektronického výstupu v rámci CZECH POINT",
+       "par": "6171",
+       "pol": 5169,
+       "org": 141,
+       "r": 2.7,
+       "a": 0.45
+      },
+      {
+       "name": "poplatek za zveřejnění ve věstníku VZ",
+       "par": "6171",
+       "pol": 5169,
+       "org": 141,
+       "r": 0.9,
+       "a": 0.807
+      },
+      {
+       "name": "tiskoviny",
+       "par": "6171",
+       "pol": 5139,
+       "org": 141,
+       "r": 3.2,
+       "a": 2.787
+      },
+      {
+       "name": "opravy a udržování (ÚMO, nikoliv VT)",
+       "par": "6171",
+       "pol": 5171,
+       "org": 141,
+       "r": 27.0,
+       "a": 26.837
+      },
+      {
+       "name": "cestovní zaměstnanci",
+       "par": "6171",
+       "pol": 5173,
+       "org": 141,
+       "r": 21.6,
+       "a": 21.556
+      },
+      {
+       "name": "cestovné starosta",
+       "par": "6112",
+       "pol": 5173,
+       "org": 141,
+       "r": 8.0,
+       "a": 6.842
+      },
+      {
+       "name": "úč. poplatky starosta",
+       "par": "6112",
+       "pol": null,
+       "org": 141,
+       "r": 3.9,
+       "a": 3.896
+      },
+      {
+       "name": "úč. poplatky zaměstnanci",
+       "par": "6171",
+       "pol": 5176,
+       "org": 141,
+       "r": 6.5,
+       "a": 6.5
+      },
+      {
+       "name": "nákup kolků",
+       "par": "6171",
+       "pol": 5361,
+       "org": 141,
+       "r": 0.5,
+       "a": 0.0
+      },
+      {
+       "name": "nákup kolků pro vl. potřebu",
+       "par": "6171",
+       "pol": 5361,
+       "org": 141,
+       "r": 0.5,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní zálohy zaměstnanců",
+       "par": "6171",
+       "pol": 5189,
+       "org": 141,
+       "r": 11.4,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní zálohy starosta",
+       "par": "6112",
+       "pol": 5189,
+       "org": 141,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "poskytnuté neinv.příspěvky a náhrady-náklady řízení",
+       "par": "6171",
+       "pol": 5192,
+       "org": 141,
+       "r": 8.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní neinvestiční výdaje",
+       "par": "6399",
+       "pol": 5909,
+       "org": 141,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "dálniční známka do ciziny (5179), tuzemská (5362), platby SP (5362)",
+       "par": "6171",
+       "pol": 5362,
+       "org": 141,
+       "r": 2.0,
+       "a": 1.81
+      },
+      {
+       "name": "úhrady sankcí jiným rozpočtům",
+       "par": "6171",
+       "pol": 5363,
+       "org": 141,
+       "r": 2.0,
+       "a": 0.0
+      },
+      {
+       "name": "jiné sankční platby (jiné než na pol. 5363)",
+       "par": "6171",
+       "pol": 5191,
+       "org": 141,
+       "r": 2.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní nákupy (např.úpravy DNM do 60 tis. Kč kromě SW)",
+       "par": "6112",
+       "pol": 5179,
+       "org": 141,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní neinv. Výdaje",
+       "par": "6409",
+       "pol": 5909,
+       "org": 141,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "plnění povinnosti zaměstnávat osoby se zdravotním postižením",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "plnění povinnosti zaměstnávat osoby se zdravotním postižením",
+       "par": "6171",
+       "pol": 5195,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dlouhod. hmot. majetek, technické zhodnocení DHM(nad 40tis. Kč)",
+     "r": 41.0,
+     "a": 20.812,
+     "lines": [
+      {
+       "name": "budovy, haly, stavby",
+       "par": "6171",
+       "pol": 6121,
+       "org": 148,
+       "r": 20.9,
+       "a": 20.812
+      },
+      {
+       "name": "stroje, přístroje, zařízení",
+       "par": "6171",
+       "pol": 6122,
+       "org": 148,
+       "r": 20.1,
+       "a": 0.0
+      },
+      {
+       "name": "dopravní prostředky",
+       "par": "6171",
+       "pol": 6123,
+       "org": 148,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "pohoštění",
+     "r": 70.0,
+     "a": 29.758,
+     "lines": [
+      {
+       "name": "pohoštění",
+       "par": "6112",
+       "pol": 5175,
+       "org": null,
+       "r": 61.7,
+       "a": 21.5
+      },
+      {
+       "name": "pohoštění VS, SDÚ",
+       "par": "6171",
+       "pol": 5175,
+       "org": null,
+       "r": 8.3,
+       "a": 8.258
+      }
+     ]
+    },
+    {
+     "name": "odměny a dary za práci v komisích a výborech",
+     "r": 100.0,
+     "a": 85.8,
+     "lines": [
+      {
+       "name": "odměny a dary za práci v komisích a výborech",
+       "par": "6112",
+       "pol": 5021,
+       "org": null,
+       "r": 100.0,
+       "a": 85.8
+      }
+     ]
+    },
+    {
+     "name": "výpočetní technika (provoz)",
+     "r": 110.0,
+     "a": 52.625,
+     "lines": [
+      {
+       "name": "opravy a udržování",
+       "par": "6171",
+       "pol": 5171,
+       "org": 149,
+       "r": 5.0,
+       "a": 0.0
+      },
+      {
+       "name": "program. vybavení (do 60 tis.Kč) vč. TZ",
+       "par": "6171",
+       "pol": 5172,
+       "org": 149,
+       "r": 4.0,
+       "a": 0.0
+      },
+      {
+       "name": "materiál",
+       "par": "6171",
+       "pol": 5139,
+       "org": 149,
+       "r": 6.0,
+       "a": 0.0
+      },
+      {
+       "name": "knihy, učební pomůcky, tisk",
+       "par": "6171",
+       "pol": 5136,
+       "org": 149,
+       "r": 1.0,
+       "a": 0.0
+      },
+      {
+       "name": "nájemné",
+       "par": "6171",
+       "pol": 5164,
+       "org": 149,
+       "r": 2.0,
+       "a": 0.484
+      },
+      {
+       "name": "služby souvis. s inf. a komunikačními technologiemi",
+       "par": "6171",
+       "pol": 5168,
+       "org": 149,
+       "r": 76.0,
+       "a": 51.862
+      },
+      {
+       "name": "ostatní služby",
+       "par": "6171",
+       "pol": 5169,
+       "org": 149,
+       "r": 6.0,
+       "a": 0.278
+      },
+      {
+       "name": "konzultační a poradenské služby",
+       "par": "6171",
+       "pol": 5166,
+       "org": 149,
+       "r": 4.0,
+       "a": 0.0
+      },
+      {
+       "name": "služby školení a vzdělávání",
+       "par": "6171",
+       "pol": 5167,
+       "org": 141,
+       "r": 2.0,
+       "a": 0.0
+      },
+      {
+       "name": "výp. technika - DDHM (do 40 its.Kč)",
+       "par": "6171",
+       "pol": 5137,
+       "org": 149,
+       "r": 4.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "věcné dary",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "věcné dary",
+       "par": "6112",
+       "pol": 5194,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "převod pokut ze živností v rámci fin.vypořádání",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "převod pokut ze živností v rámci fin.vypořádání",
+       "par": "6402",
+       "pol": 5909,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "převod 1/2 části SP VHP za r. 2006 odvedené v r. 2007 na FÚ",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "převod 1/2 části SP VHP za r. 2006 odvedené v r. 2007 na FÚ",
+       "par": "6409",
+       "pol": 5909,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "zpravodaj MO",
+     "r": 270.0,
+     "a": 149.226,
+     "lines": [
+      {
+       "name": "zpravodaj MO",
+       "par": "3349",
+       "pol": 5139,
+       "org": 1482,
+       "r": 270.0,
+       "a": 149.226
+      }
+     ]
+    },
+    {
+     "name": "peněžní a věcné dary",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "peněžní a věcné dary",
+       "par": "6171",
+       "pol": 5194,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ostatní neinv. výdaje - vymožené sociální dávky na pohledávky z minulých let",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": []
+    },
+    {
+     "name": "DHM vč. technického zhodnocení - tržnice",
+     "r": 10.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "DHM vč. technického zhodnocení - tržnice",
+       "par": "6171",
+       "pol": 6121,
+       "org": 11481,
+       "r": 10.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "opravy DHM a DDHM a pořízení DDHM - tržnice",
+     "r": 10.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "opravy DHM a DDHM a pořízení DDHM - tržnice",
+       "par": "6171",
+       "pol": 5171,
+       "org": 1481,
+       "r": 10.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "studie výkonu veřejné správy na MO",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "studie výkonu veřejné správy na MO",
+       "par": "6171",
+       "pol": 5166,
+       "org": 1483,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "personální audit",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "personální audit",
+       "par": "6171",
+       "pol": 5166,
+       "org": 1486,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "právní audit",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "právní audit",
+       "par": "6171",
+       "pol": 5166,
+       "org": 1487,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "posudky - stavební úřad",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "posudky - stavební úřad",
+       "par": "6171",
+       "pol": 5166,
+       "org": 1488,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "výdaje na krajské volby",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "refundace",
+       "par": "6115",
+       "pol": 5019,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "odměny OVK, dohody PP",
+       "par": "6115",
+       "pol": 5021,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "sociální pojištění",
+       "par": "6115",
+       "pol": 5031,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdravotní pojištění",
+       "par": "6115",
+       "pol": 5032,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "DDHM",
+       "par": "6115",
+       "pol": 5137,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "nákup materiálu",
+       "par": "6115",
+       "pol": 5139,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "nájemné",
+       "par": "6115",
+       "pol": 5164,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "služby pošt",
+       "par": "6115",
+       "pol": 5161,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní služby",
+       "par": "6115",
+       "pol": 5169,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "cestovné",
+       "par": "6115",
+       "pol": 5173,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "volby do Evropského parlamentu",
+     "r": 0.6,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "refundace mzdy",
+       "par": "6117",
+       "pol": 5019,
+       "org": null,
+       "r": 0.6,
+       "a": 0.0
+      },
+      {
+       "name": "odměny OVK, dohody PP",
+       "par": "6117",
+       "pol": 5021,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "sociální pojištění",
+       "par": "6117",
+       "pol": 5031,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdravotní pojištění",
+       "par": "6117",
+       "pol": 5032,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "reundace pojistného",
+       "par": "6117",
+       "pol": 5039,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "DDHM",
+       "par": "6117",
+       "pol": 5137,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "nákup materiálu",
+       "par": "6117",
+       "pol": 5139,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "nájemné",
+       "par": "6117",
+       "pol": 5164,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "služby pošt",
+       "par": "6117",
+       "pol": 5161,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní služby",
+       "par": "6117",
+       "pol": 5169,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "cestovné",
+       "par": "6117",
+       "pol": 5173,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "výdaje na parlamentní volby",
+     "r": 410.0,
+     "a": 405.116,
+     "lines": [
+      {
+       "name": "refundace mzdy",
+       "par": "6114",
+       "pol": 5019,
+       "org": null,
+       "r": 6.4,
+       "a": 3.81
+      },
+      {
+       "name": "odměny OVK, dohody PP",
+       "par": "6114",
+       "pol": 5021,
+       "org": null,
+       "r": 317.6,
+       "a": 317.558
+      },
+      {
+       "name": "sociální pojištění",
+       "par": "6114",
+       "pol": 5031,
+       "org": null,
+       "r": 13.8,
+       "a": 13.75
+      },
+      {
+       "name": "zdravotní pojištění",
+       "par": "6114",
+       "pol": 5032,
+       "org": null,
+       "r": 5.0,
+       "a": 4.95
+      },
+      {
+       "name": "reundace pojistného",
+       "par": "6114",
+       "pol": 5039,
+       "org": null,
+       "r": 2.3,
+       "a": 1.299
+      },
+      {
+       "name": "DDHM",
+       "par": "6114",
+       "pol": 5137,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "nákup materiálu",
+       "par": "6114",
+       "pol": 5139,
+       "org": null,
+       "r": 2.8,
+       "a": 2.747
+      },
+      {
+       "name": "nájemné",
+       "par": "6114",
+       "pol": 5164,
+       "org": null,
+       "r": 38.3,
+       "a": 38.235
+      },
+      {
+       "name": "služby pošt",
+       "par": "6114",
+       "pol": 5161,
+       "org": null,
+       "r": 1.8,
+       "a": 1.797
+      },
+      {
+       "name": "ostatní služby",
+       "par": "6114",
+       "pol": 5169,
+       "org": null,
+       "r": 21.9,
+       "a": 20.88
+      },
+      {
+       "name": "cestovné",
+       "par": "6114",
+       "pol": 5173,
+       "org": null,
+       "r": 0.1,
+       "a": 0.09
+      }
+     ]
+    },
+    {
+     "name": "výdaje na prezidentské volby",
+     "r": 20.0,
+     "a": 4.235,
+     "lines": [
+      {
+       "name": "materiál",
+       "par": "6118",
+       "pol": 5139,
+       "org": null,
+       "r": 10.0,
+       "a": 0.0
+      },
+      {
+       "name": "nájemné",
+       "par": "6118",
+       "pol": 5164,
+       "org": null,
+       "r": 10.0,
+       "a": 4.235
+      }
+     ]
+    },
+    {
+     "name": "vrácení příjmů z předchozích let",
+     "r": 10.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "vrácení příjmů z předchozích let",
+       "par": "6171",
+       "pol": 5909,
+       "org": 1491,
+       "r": 10.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "platby daní (DPH)",
+     "r": 40.0,
+     "a": 7.91,
+     "lines": [
+      {
+       "name": "platby daní (DPH)",
+       "par": "6399",
+       "pol": 5362,
+       "org": null,
+       "r": 40.0,
+       "a": 7.91
+      }
+     ]
+    },
+    {
+     "name": "moduly k programu Ginis",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "moduly k programu Ginis",
+       "par": "6171",
+       "pol": 6111,
+       "org": 1492,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "propagační předměty a aktivity",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "ostatní služby",
+       "par": "6112",
+       "pol": 5169,
+       "org": 1489,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "věcné dary",
+       "par": "6112",
+       "pol": 5194,
+       "org": 1489,
+       "r": 10.0,
+       "a": 10.0
+      },
+      {
+       "name": "věcné dary",
+       "par": "6171",
+       "pol": 5194,
+       "org": 1489,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "výdaje k refundaci ze SF",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "výdaje k refundaci ze SF",
+       "par": "6171",
+       "pol": 5169,
+       "org": 16,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "pořízení auta",
+     "r": 477.0,
+     "a": 476.98,
+     "lines": [
+      {
+       "name": "pořízení auta",
+       "par": "6171",
+       "pol": 6123,
+       "org": 1493,
+       "r": 477.0,
+       "a": 476.98
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "orj": "15",
+   "name": "Životní prostředí",
+   "r": 15148.624,
+   "a": 11789.409,
+   "ukazatele": [
+    {
+     "name": "péče o zeleň",
+     "r": 6586.3,
+     "a": 5705.967,
+     "lines": [
+      {
+       "name": "seč trávy (dodavatelské náklady)",
+       "par": "3745",
+       "pol": 5169,
+       "org": 50,
+       "r": 1086.0,
+       "a": 1017.982
+      },
+      {
+       "name": "DDHM",
+       "par": "3745",
+       "pol": 5137,
+       "org": 51,
+       "r": 23.1,
+       "a": 22.893
+      },
+      {
+       "name": "materiál",
+       "par": "3745",
+       "pol": 5139,
+       "org": 51,
+       "r": 40.0,
+       "a": 4.065
+      },
+      {
+       "name": "konzultace, posudky",
+       "par": "3745",
+       "pol": 5166,
+       "org": 51,
+       "r": 15.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní služby (vč. PD)",
+       "par": "3745",
+       "pol": 5169,
+       "org": 51,
+       "r": 3764.1,
+       "a": 3720.544
+      },
+      {
+       "name": "zálivka",
+       "par": "3745",
+       "pol": 5169,
+       "org": 51,
+       "r": 630.0,
+       "a": 318.23
+      },
+      {
+       "name": "opravy a udržování",
+       "par": "3745",
+       "pol": 5171,
+       "org": 51,
+       "r": 80.0,
+       "a": 8.289
+      },
+      {
+       "name": "psí exkrementy",
+       "par": "3745",
+       "pol": 5169,
+       "org": 52,
+       "r": 201.1,
+       "a": 193.863
+      },
+      {
+       "name": "DDHM",
+       "par": "3421",
+       "pol": 5137,
+       "org": 53,
+       "r": 10.0,
+       "a": 1.136
+      },
+      {
+       "name": "materiál",
+       "par": "3421",
+       "pol": 5139,
+       "org": 53,
+       "r": 30.0,
+       "a": 0.0
+      },
+      {
+       "name": "materiál",
+       "par": "3745",
+       "pol": 5139,
+       "org": 53,
+       "r": 40.0,
+       "a": 23.73
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3421",
+       "pol": 5169,
+       "org": 53,
+       "r": 130.0,
+       "a": 54.05
+      },
+      {
+       "name": "ostatní služby v zeleni",
+       "par": "3745",
+       "pol": 5169,
+       "org": 53,
+       "r": 40.0,
+       "a": 15.192
+      },
+      {
+       "name": "opravy a údržba v zeleni",
+       "par": "3745",
+       "pol": 5171,
+       "org": 53,
+       "r": 40.0,
+       "a": 1.355
+      },
+      {
+       "name": "opravy a udržování",
+       "par": "3421",
+       "pol": 5171,
+       "org": 53,
+       "r": 457.0,
+       "a": 324.638
+      }
+     ]
+    },
+    {
+     "name": "obnova zeleně v ul. Sokolovská - Lexova",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "obnova zeleně v ul. Sokolovská - Lexova",
+       "par": "3745",
+       "pol": 5169,
+       "org": 1011,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "obnova zeleně Višňovka vč. následné péče",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "obnova zeleně Višňovka vč. následné péče",
+       "par": "3745",
+       "pol": 5169,
+       "org": 1021,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "alej u cyklostezky Nové Jesenčany",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "alej u cyklostezky Nové Jesenčany",
+       "par": "3745",
+       "pol": 5169,
+       "org": 1022,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "výsadba stromů v ul. Pichlova a Pod Břízkami",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "výsadba stromů v ul. Pichlova a Pod Břízkami",
+       "par": "3745",
+       "pol": 5169,
+       "org": 1022,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "úpravy parku Dražkovice",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "úpravy parku Dražkovice",
+       "par": "3745",
+       "pol": null,
+       "org": 1028,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zeleň",
+       "par": "3745",
+       "pol": 5169,
+       "org": 1028,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "prvky",
+       "par": "3745",
+       "pol": 6121,
+       "org": 1028,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "chodník",
+       "par": "3745",
+       "pol": 5171,
+       "org": 1028,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "realizace ochranného valu v ul. Teplého",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "realizace ochranného valu v ul. Teplého",
+       "par": "3751",
+       "pol": 6121,
+       "org": 1029,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "monitorovací stanice",
+     "r": 400.0,
+     "a": 348.849,
+     "lines": [
+      {
+       "name": "poskytnuté přísp.a náhrady-z rozpočtu",
+       "par": "3716",
+       "pol": 5192,
+       "org": 54,
+       "r": 260.0,
+       "a": 238.6
+      },
+      {
+       "name": "elektrická energie hrazená z provozu",
+       "par": "3716",
+       "pol": 5154,
+       "org": 54,
+       "r": 90.0,
+       "a": 60.249
+      },
+      {
+       "name": "příspěvek na provoz hrazený z dotace od PK",
+       "par": "3716",
+       "pol": 5192,
+       "org": 54,
+       "r": 50.0,
+       "a": 50.0
+      }
+     ]
+    },
+    {
+     "name": "odpady",
+     "r": 1800.0,
+     "a": 1342.914,
+     "lines": [
+      {
+       "name": "sběr a svoz odpadů - kontejnery",
+       "par": "3723",
+       "pol": 5169,
+       "org": 55,
+       "r": 760.0,
+       "a": 615.184
+      },
+      {
+       "name": "sběr a svoz odpadů - separační dvory",
+       "par": "3723",
+       "pol": 5169,
+       "org": 56,
+       "r": 25.0,
+       "a": 4.813
+      },
+      {
+       "name": "sběr a svoz odpadů - odpadkové koše",
+       "par": "3723",
+       "pol": 5169,
+       "org": 57,
+       "r": 760.0,
+       "a": 722.917
+      },
+      {
+       "name": "černé skládky",
+       "par": "3729",
+       "pol": 5169,
+       "org": 58,
+       "r": 50.0,
+       "a": 0.0
+      },
+      {
+       "name": "nákup služeb",
+       "par": "3723",
+       "pol": 5169,
+       "org": 59,
+       "r": 10.0,
+       "a": 0.0
+      },
+      {
+       "name": "DDHM (vč. TZ\" pod hranici)",
+       "par": "3723",
+       "pol": 5137,
+       "org": 59,
+       "r": 30.0,
+       "a": 0.0
+      },
+      {
+       "name": "nákup materiálu",
+       "par": "3723",
+       "pol": 5139,
+       "org": 59,
+       "r": 5.0,
+       "a": 0.0
+      },
+      {
+       "name": "opravy a údržba",
+       "par": "3723",
+       "pol": 5171,
+       "org": 59,
+       "r": 160.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dětské hřiště na dopravním hřišti",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "dětské hřiště na dopravním hřišti",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1009,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dětská hřiště vnitroblok K Višňovce - S.K.Neumanna",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "dětská hřiště vnitroblok K Višňovce - S.K.Neumanna",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1015,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dopadová plocha na dětském hřišti u KD Dukla",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "dopadová plocha na dětském hřišti u KD Dukla",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1019,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "oplocení hřiště v ul. kpt. Nálepky",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "oplocení hřiště v ul. kpt. Nálepky",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1024,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dětské hřiště u restaurace Pod košem",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "dětské hřiště u restaurace Pod košem",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1022,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dopadová plocha na dětských hřištích v ul. K Višňovce",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "dopadová plocha na dětských hřištích v ul. K Višňovce",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1023,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "sportovní hřiště Staňkova",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "sportovní hřiště Staňkova",
+       "par": "3412",
+       "pol": 6121,
+       "org": 1025,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "investice (např.koše, lavičky, hřiště atd., vyvádí se na MmP)",
+     "r": 550.0,
+     "a": 263.638,
+     "lines": [
+      {
+       "name": "investice - dětká hřiště",
+       "par": "3421",
+       "pol": 6121,
+       "org": 60,
+       "r": 140.0,
+       "a": 64.493
+      },
+      {
+       "name": "investice - kontejnerová stání (ohrádky)",
+       "par": "3723",
+       "pol": 6121,
+       "org": 60,
+       "r": 203.0,
+       "a": 0.0
+      },
+      {
+       "name": "investice - koše, lavička, tabule, sušáky",
+       "par": "3745",
+       "pol": 6121,
+       "org": 60,
+       "r": 207.0,
+       "a": 199.145
+      }
+     ]
+    },
+    {
+     "name": "oplocení prostoru pro volné pobíhání psů",
+     "r": 300.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "oplocení prostoru pro volné pobíhání psů",
+       "par": "3745",
+       "pol": 6121,
+       "org": 1033,
+       "r": 300.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "údržba mobiliáře v Lesoparku Dukla",
+     "r": 60.0,
+     "a": 1.633,
+     "lines": [
+      {
+       "name": "údržba mobiliáře v Lesoparku Dukla",
+       "par": "3421",
+       "pol": 5171,
+       "org": 1036,
+       "r": 60.0,
+       "a": 1.633
+      }
+     ]
+    },
+    {
+     "name": "rekonstrukce DH za OK Centrem",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "rekonstrukce DH za OK Centrem",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1037,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "rekonstrukce povrchu DH za OK Centrem",
+     "r": 499.0,
+     "a": 498.208,
+     "lines": [
+      {
+       "name": "rekonstrukce povrchu DH za OK Centrem",
+       "par": "3421",
+       "pol": 6121,
+       "org": 1039,
+       "r": 499.0,
+       "a": 498.208
+      }
+     ]
+    },
+    {
+     "name": "DHM - péče o zeleň",
+     "r": 300.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "DHM - péče o zeleň",
+       "par": "3745",
+       "pol": 6129,
+       "org": 1040,
+       "r": 300.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "zlepšení života občanů jednotlivých MO zatížených provozem letiště",
+     "r": 333.4,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "zlepšení života občanů jednotlivých MO zatížených provozem letiště",
+       "par": "3745",
+       "pol": 5169,
+       "org": 1038,
+       "r": 333.4,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "osvětlení a výzdoba",
+     "r": 280.0,
+     "a": 129.005,
+     "lines": [
+      {
+       "name": "DHM",
+       "par": "3631",
+       "pol": 6129,
+       "org": 511,
+       "r": 90.0,
+       "a": 0.0
+      },
+      {
+       "name": "DDHM",
+       "par": "3631",
+       "pol": 5137,
+       "org": 511,
+       "r": 110.0,
+       "a": 86.303
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3631",
+       "pol": 5169,
+       "org": 511,
+       "r": 73.9,
+       "a": 39.446
+      },
+      {
+       "name": "elektrická energie",
+       "par": "3631",
+       "pol": 5154,
+       "org": 511,
+       "r": 5.0,
+       "a": 2.239
+      }
+     ]
+    },
+    {
+     "name": "správa hřiště v ul. Kpt. Nálepky",
+     "r": 14.0,
+     "a": 12.578,
+     "lines": [
+      {
+       "name": "odměna",
+       "par": "3421",
+       "pol": 5021,
+       "org": 672,
+       "r": 9.6,
+       "a": 9.3
+      },
+      {
+       "name": "SP",
+       "par": "3421",
+       "pol": 5031,
+       "org": 672,
+       "r": 2.4,
+       "a": 2.325
+      },
+      {
+       "name": "ZP",
+       "par": "3421",
+       "pol": 5032,
+       "org": 672,
+       "r": 1.0,
+       "a": 0.837
+      },
+      {
+       "name": "ostatní pojištění",
+       "par": "3421",
+       "pol": 5038,
+       "org": 672,
+       "r": 1.0,
+       "a": 0.116
+      },
+      {
+       "name": "DDHM",
+       "par": "3421",
+       "pol": 5137,
+       "org": 672,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "veřejná služba",
+     "r": 20.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "veřejná služba",
+       "par": "3745",
+       "pol": 5132,
+       "org": 671,
+       "r": 20.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SDÚ -platy zaměstnanců",
+     "r": 2693.227,
+     "a": 2361.205,
+     "lines": [
+      {
+       "name": "SDÚ platy z výdajů ÚMO",
+       "par": "3745",
+       "pol": 5011,
+       "org": 65,
+       "r": 1471.82,
+       "a": 1140.15
+      },
+      {
+       "name": "náhrady za DPN: náhrady za DPN z výdajů ÚMO",
+       "par": "3745",
+       "pol": 5424,
+       "org": 65,
+       "r": 10.423,
+       "a": 10.071
+      },
+      {
+       "name": "náhrady za DPN: náhrady za DPN z dotace na akt.pol.zam",
+       "par": "3745",
+       "pol": 5424,
+       "org": 65,
+       "r": 21.039,
+       "a": 21.039
+      },
+      {
+       "name": "náhrady za DPN: náhrady za DPN z úp (část z OPZ)",
+       "par": "3745",
+       "pol": 5424,
+       "org": 65,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "náhrady za DPN: náhrady za DPN z úp (část z OPZ)",
+       "par": "3745",
+       "pol": 5424,
+       "org": 65,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "SDÚ platy z dotace na aktivní politiku zaměstnanosti",
+       "par": "3745",
+       "pol": 5011,
+       "org": 65,
+       "r": 1073.533,
+       "a": 1073.533
+      },
+      {
+       "name": "SDÚ platy z příspěvku na úhr.mzdových nákl. (část z OP LZZ)",
+       "par": "3745",
+       "pol": 5011,
+       "org": 65,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "SDÚ platy z příspěvku na úhr.mzdových nákl. (část z OP LZZ): SDÚ platy hrazené z prostředkůCZ",
+       "par": "3745",
+       "pol": 5011,
+       "org": 65,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "SDÚ platy z příspěvku na úhr.mzdových nákl. (část z OP LZZ): SDÚ platy hrazené z prostředků EU",
+       "par": "3745",
+       "pol": 5011,
+       "org": 65,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "SDÚ platy z dotace z úp (část z OPZ): SDÚ platy hrazené z prostředkůCZ",
+       "par": "3745",
+       "pol": 5011,
+       "org": 65,
+       "r": 20.512,
+       "a": 20.512
+      },
+      {
+       "name": "SDÚ platy z dotace z úp (část z OPZ): SDÚ platy hrazené z prostředků EU",
+       "par": "3745",
+       "pol": 5011,
+       "org": 65,
+       "r": 95.9,
+       "a": 95.9
+      }
+     ]
+    },
+    {
+     "name": "SDÚ -soc. a zdrav. pojištění, ostatní povinné pojistné",
+     "r": 932.697,
+     "a": 804.617,
+     "lines": [
+      {
+       "name": "sociální pojištění: SP z výdajů ÚMO",
+       "par": "3745",
+       "pol": 5031,
+       "org": 66,
+       "r": 372.434,
+       "a": 281.645
+      },
+      {
+       "name": "sociální pojištění: SP z dotace na aktivní politiku zaměstnanosti",
+       "par": "3745",
+       "pol": 5031,
+       "org": 66,
+       "r": 273.643,
+       "a": 273.643
+      },
+      {
+       "name": "sociální pojištění: SP hrazené z příspěvku na úhr.mzdových nákl. (část z OP LZZ)",
+       "par": "3745",
+       "pol": 5031,
+       "org": 66,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "sociální pojištění: SDÚ SP hrazené z prostředkůCZ",
+       "par": "3745",
+       "pol": 5031,
+       "org": 66,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "sociální pojištění: SDÚ SP hrazené z prostř. EU",
+       "par": "3745",
+       "pol": 5031,
+       "org": 66,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "sociální pojištění: SDÚ SP hrazené z prostředkůCZ",
+       "par": "3745",
+       "pol": 5031,
+       "org": 66,
+       "r": 5.13,
+       "a": 5.13
+      },
+      {
+       "name": "sociální pojištění: SDÚ SP hrazené z prostř. EU",
+       "par": "3745",
+       "pol": 5031,
+       "org": 66,
+       "r": 23.982,
+       "a": 23.982
+      },
+      {
+       "name": "zdravotní pojištění: ZP z výdajů ÚMO",
+       "par": "3745",
+       "pol": 5032,
+       "org": 66,
+       "r": 134.523,
+       "a": 101.357
+      },
+      {
+       "name": "zdravotní pojištění: ZP z dotace na aktivní politiku zaměs.",
+       "par": "3745",
+       "pol": 5032,
+       "org": 66,
+       "r": 98.509,
+       "a": 98.509
+      },
+      {
+       "name": "zdravotní pojištění: ZP hrazené z příspěvku na úhr.mzdových nákl. (část z OP LZZ)",
+       "par": "3745",
+       "pol": 5032,
+       "org": 66,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdravotní pojištění: SDÚ ZP hrazené z prostředkůCZ",
+       "par": "3745",
+       "pol": 5032,
+       "org": 66,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdravotní pojištění: SDÚ ZP hrazené z prostř. EU",
+       "par": "3745",
+       "pol": 5032,
+       "org": 66,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zdravotní pojištění: SDÚ ZP hrazené z prostředkůCZ",
+       "par": "3745",
+       "pol": 5032,
+       "org": 66,
+       "r": 1.846,
+       "a": 1.846
+      },
+      {
+       "name": "zdravotní pojištění: SDÚ ZP hrazené z prostř. EU",
+       "par": "3745",
+       "pol": 5032,
+       "org": 66,
+       "r": 8.63,
+       "a": 8.63
+      },
+      {
+       "name": "ostatní povinné pojištění - SDÚ",
+       "par": "3745",
+       "pol": 5038,
+       "org": 66,
+       "r": 14.0,
+       "a": 9.875
+      }
+     ]
+    },
+    {
+     "name": "SDÚ – provoz",
+     "r": 380.0,
+     "a": 320.794,
+     "lines": [
+      {
+       "name": "OOP",
+       "par": "3745",
+       "pol": 5132,
+       "org": 67,
+       "r": 13.0,
+       "a": 12.139
+      },
+      {
+       "name": "drobný dlouhodobý hmotný majetek",
+       "par": "3745",
+       "pol": 5137,
+       "org": 67,
+       "r": 47.0,
+       "a": 46.949
+      },
+      {
+       "name": "materiál",
+       "par": "3745",
+       "pol": 5139,
+       "org": 67,
+       "r": 73.1,
+       "a": 64.943
+      },
+      {
+       "name": "PHM auto",
+       "par": "3745",
+       "pol": 5156,
+       "org": 67,
+       "r": 32.0,
+       "a": 28.158
+      },
+      {
+       "name": "PHM technika",
+       "par": "3745",
+       "pol": 5156,
+       "org": 67,
+       "r": 48.0,
+       "a": 27.316
+      },
+      {
+       "name": "nájemné",
+       "par": "3745",
+       "pol": 5164,
+       "org": 67,
+       "r": 5.0,
+       "a": 0.53
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3745",
+       "pol": 5169,
+       "org": 67,
+       "r": 7.5,
+       "a": 6.945
+      },
+      {
+       "name": "opravy a udržování",
+       "par": "3745",
+       "pol": 5171,
+       "org": 67,
+       "r": 150.0,
+       "a": 133.504
+      },
+      {
+       "name": "dál. Známka",
+       "par": "3745",
+       "pol": 5362,
+       "org": 67,
+       "r": 0.4,
+       "a": 0.31
+      },
+      {
+       "name": "ostatní poskytované zálohy",
+       "par": "3745",
+       "pol": 5189,
+       "org": 67,
+       "r": 4.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "SDÚ – DHM",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "SDÚ – DHM",
+       "par": "3745",
+       "pol": 6122,
+       "org": 68,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "výdaje na veřejnou službu",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "výdaje na veřejnou službu",
+       "par": "3745",
+       "pol": 5134,
+       "org": 671,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "orj": "27",
+   "name": "Doprava",
+   "r": 22202.8,
+   "a": 17653.407,
+   "ukazatele": [
+    {
+     "name": "opravy a údržba komunikací (vč. dopr. značení a kanalizace)",
+     "r": 4537.8,
+     "a": 3879.703,
+     "lines": [
+      {
+       "name": "silnice - dopravní značení trvalé, čištění vpustí, ostatní služby",
+       "par": "2212",
+       "pol": 5169,
+       "org": 270,
+       "r": 69.0,
+       "a": 50.564
+      },
+      {
+       "name": "silnice - opravy a udržování silnic, opravy vpustí",
+       "par": "2212",
+       "pol": 5171,
+       "org": 270,
+       "r": 2826.0,
+       "a": 2591.944
+      },
+      {
+       "name": "dopravní značení přechodné",
+       "par": "2229",
+       "pol": 5169,
+       "org": 270,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "DDHM",
+       "par": "2212",
+       "pol": 5137,
+       "org": 270,
+       "r": 11.0,
+       "a": 10.635
+      },
+      {
+       "name": "DDHM",
+       "par": "2229",
+       "pol": 5137,
+       "org": 270,
+       "r": 10.0,
+       "a": 0.0
+      },
+      {
+       "name": "nájemné",
+       "par": "2212",
+       "pol": 5164,
+       "org": 270,
+       "r": 24.0,
+       "a": 23.206
+      },
+      {
+       "name": "materiál (k posypu atd.)",
+       "par": "2212",
+       "pol": 5139,
+       "org": 270,
+       "r": 15.0,
+       "a": 0.0
+      },
+      {
+       "name": "čištění kanalizace",
+       "par": "2321",
+       "pol": 5169,
+       "org": 270,
+       "r": 24.0,
+       "a": 0.0
+      },
+      {
+       "name": "oprava kanalizace",
+       "par": "2321",
+       "pol": 5171,
+       "org": 270,
+       "r": 40.0,
+       "a": 0.0
+      },
+      {
+       "name": "materiál (k posypu atd.)",
+       "par": "2219",
+       "pol": 5139,
+       "org": 271,
+       "r": 5.0,
+       "a": 1.972
+      },
+      {
+       "name": "konzultační služby",
+       "par": "2219",
+       "pol": 5166,
+       "org": 271,
+       "r": 18.0,
+       "a": 0.0
+      },
+      {
+       "name": "ost. služby",
+       "par": "2219",
+       "pol": 5169,
+       "org": 271,
+       "r": 21.8,
+       "a": 21.707
+      },
+      {
+       "name": "opravy a udržování",
+       "par": "2219",
+       "pol": 5171,
+       "org": 271,
+       "r": 1279.8,
+       "a": 1166.769
+      },
+      {
+       "name": "DDHM",
+       "par": "2219",
+       "pol": 5137,
+       "org": 271,
+       "r": 14.2,
+       "a": 0.0
+      },
+      {
+       "name": "DDHM",
+       "par": "2229",
+       "pol": 5137,
+       "org": 271,
+       "r": 8.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní výdaje",
+       "par": "2229",
+       "pol": 5169,
+       "org": 271,
+       "r": 5.0,
+       "a": 0.0
+      },
+      {
+       "name": "čištění kanalizace",
+       "par": "2321",
+       "pol": 5169,
+       "org": 271,
+       "r": 12.0,
+       "a": 0.0
+      },
+      {
+       "name": "silnice - dopravní značení trvalé, čištění vpustí, ostatní služby",
+       "par": "2212",
+       "pol": 5169,
+       "org": 272,
+       "r": 10.0,
+       "a": 0.989
+      },
+      {
+       "name": "silnice - opravy a udržování silnic, opravy vpustí",
+       "par": "2212",
+       "pol": 5171,
+       "org": 272,
+       "r": 80.0,
+       "a": 3.148
+      },
+      {
+       "name": "chodníky - ostatní služby",
+       "par": "2219",
+       "pol": 5169,
+       "org": 272,
+       "r": 21.0,
+       "a": 0.0
+      },
+      {
+       "name": "opravy chodníky a parkoviště",
+       "par": "2219",
+       "pol": 5171,
+       "org": 272,
+       "r": 35.0,
+       "a": 8.769
+      },
+      {
+       "name": "dopr. značení přech., ost.výdaje",
+       "par": "2229",
+       "pol": 5169,
+       "org": 272,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "čištění kanalizace",
+       "par": "2321",
+       "pol": 5169,
+       "org": 272,
+       "r": 9.0,
+       "a": 0.0
+      },
+      {
+       "name": "osvětlení",
+       "par": "3631",
+       "pol": 5171,
+       "org": 272,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "opravy - PD",
+     "r": 200.0,
+     "a": 71.39,
+     "lines": [
+      {
+       "name": "opravy - PD silnice",
+       "par": "2212",
+       "pol": 5169,
+       "org": 5273,
+       "r": 30.0,
+       "a": 0.0
+      },
+      {
+       "name": "opravy - PD chodníky",
+       "par": "2219",
+       "pol": 5169,
+       "org": 5273,
+       "r": 130.0,
+       "a": 71.39
+      },
+      {
+       "name": "studie",
+       "par": "2212",
+       "pol": 5166,
+       "org": 5273,
+       "r": 20.0,
+       "a": 0.0
+      },
+      {
+       "name": "opravy - PD kanalizace",
+       "par": "2321",
+       "pol": 5169,
+       "org": 5273,
+       "r": 20.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "rekonstrukce, investice - PD",
+     "r": 1500.0,
+     "a": 727.695,
+     "lines": [
+      {
+       "name": "rekonstrukce - PD silnice",
+       "par": "2212",
+       "pol": 6121,
+       "org": 273,
+       "r": 550.0,
+       "a": 101.943
+      },
+      {
+       "name": "rekonstrukce -PD chodníky, parkoviště",
+       "par": "2219",
+       "pol": 6121,
+       "org": 273,
+       "r": 850.0,
+       "a": 625.752
+      },
+      {
+       "name": "rekonstrukce-PD kanalizace",
+       "par": "2321",
+       "pol": 6121,
+       "org": 273,
+       "r": 40.0,
+       "a": 0.0
+      },
+      {
+       "name": "veřejné osvětlení - PD",
+       "par": "3631",
+       "pol": 6121,
+       "org": 273,
+       "r": 60.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "úprava cyklistické stezky K Dolíčku",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "úprava cyklistické stezky K Dolíčku",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2736,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "chodník vč. rekonstrukce zálivu MHD ul. Kpt. Nálepky",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodník vč. rekonstrukce zálivu MHD ul. Kpt. Nálepky",
+       "par": "2219",
+       "pol": null,
+       "org": 2743,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "komunikace",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2743,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "zálivy a zastávky",
+       "par": "2221",
+       "pol": 6121,
+       "org": 2743,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "stavební úpravy chodníku ul. V Ráji v úseku Demokratické mládeže - Na Záboří",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "stavební úpravy chodníku ul. V Ráji v úseku Demokratické mládeže - Na Záboří",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2760,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "oprava povrchu chodníků ul. Holcova",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "oprava povrchu chodníků ul. Holcova",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2764,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "oprava povrchu chodníků ul. Teplého",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "oprava povrchu chodníků ul. Teplého",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2765,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "komunikace a parkovací stání v ul. K Vinici",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": []
+    },
+    {
+     "name": "chodník a parkovací stání A. Krause",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodník a parkovací stání A. Krause",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2766,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "PD Dražkovice sever",
+     "r": 65.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "PD Dražkovice sever",
+       "par": "2212",
+       "pol": 6121,
+       "org": 2763,
+       "r": 65.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "provoz osvětlení kaple v Dražkovicích",
+     "r": 20.0,
+     "a": 3.62,
+     "lines": [
+      {
+       "name": "el. energie",
+       "par": "3631",
+       "pol": 5154,
+       "org": 276,
+       "r": 20.0,
+       "a": 3.62
+      }
+     ]
+    },
+    {
+     "name": "akce v ul. Teplého v úseku Rožkova - Lexova",
+     "r": 242.0,
+     "a": 241.755,
+     "lines": [
+      {
+       "name": "akce v ul. Teplého v úseku Rožkova - Lexova",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2774,
+       "r": 242.0,
+       "a": 241.755
+      }
+     ]
+    },
+    {
+     "name": "chodník na Záboří",
+     "r": 2500.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodník na Záboří",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2781,
+       "r": 2500.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "oprava chodníku ul. Sokolovská",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "oprava chodníku ul. Sokolovská",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2777,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "chodník Na Záboří (jedna strana)",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodník Na Záboří (jedna strana)",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2781,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "stavební úpravy - oprava chodníků v ul. Mikulovická",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "stavební úpravy - oprava chodníků v ul. Mikulovická",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2791,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "chodníky ul. Ke Krematoriu v úseku Holcova - Nemošická",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodníky ul. Ke Krematoriu v úseku Holcova - Nemošická",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2792,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "chodník ul. Holcova v úseku Chrudimská - Ke Krematoriu",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodník ul. Holcova v úseku Chrudimská - Ke Krematoriu",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2793,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "stavební úpravy zpevněných ploch ul. Wolkerova u č. p. 2122 – 2123",
+     "r": 400.0,
+     "a": 332.336,
+     "lines": [
+      {
+       "name": "stavební úpravy zpevněných ploch ul. Wolkerova u č. p. 2122 – 2123",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2794,
+       "r": 400.0,
+       "a": 332.336
+      }
+     ]
+    },
+    {
+     "name": "realizace chodníku Dražkovice",
+     "r": 615.0,
+     "a": 610.494,
+     "lines": [
+      {
+       "name": "realizace chodníku Dražkovice",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2806,
+       "r": 615.0,
+       "a": 610.494
+      }
+     ]
+    },
+    {
+     "name": "stavební úpravy stávající zpevněné plochy náměstí Dukelských hrdinů",
+     "r": 9113.0,
+     "a": 9012.498,
+     "lines": [
+      {
+       "name": "stavební úpravy stávající zpevněné plochy náměstí Dukelských hrdinů",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2808,
+       "r": 9113.0,
+       "a": 9012.498
+      }
+     ]
+    },
+    {
+     "name": "oprava chodníku ul. Chrudimská v úseku ul. Široká – Čacké, vpravo směr Chrudim",
+     "r": 461.0,
+     "a": 460.395,
+     "lines": [
+      {
+       "name": "oprava chodníku ul. Chrudimská v úseku ul. Široká – Čacké, vpravo směr Chrudim",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2807,
+       "r": 461.0,
+       "a": 460.395
+      }
+     ]
+    },
+    {
+     "name": "oprava chodníku ul. Chrudimská, vlevo směr Chrudim",
+     "r": 2314.0,
+     "a": 2313.52,
+     "lines": [
+      {
+       "name": "oprava chodníku ul. Chrudimská, vlevo směr Chrudim",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2810,
+       "r": 2314.0,
+       "a": 2313.52
+      }
+     ]
+    },
+    {
+     "name": "přechod pro chodce Nemošická ulice",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "přechod pro chodce Nemošická ulice",
+       "par": "2212",
+       "pol": 6121,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "parkoviště ul. Sokolovská",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "parkoviště ul. Sokolovská",
+       "par": "2219",
+       "pol": 6121,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "provoz přípojky náměstí Dukelských hrdinů",
+     "r": 20.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "provoz přípojky náměstí Dukelských hrdinů",
+       "par": "3631",
+       "pol": 5154,
+       "org": 2816,
+       "r": 20.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "odtah vraků",
+     "r": 15.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "materiál",
+       "par": "2229",
+       "pol": 5139,
+       "org": 274,
+       "r": 5.0,
+       "a": 0.0
+      },
+      {
+       "name": "ocenění vraku",
+       "par": "2229",
+       "pol": 5166,
+       "org": 274,
+       "r": 5.0,
+       "a": 0.0
+      },
+      {
+       "name": "odtah - ost. Služby",
+       "par": "2229",
+       "pol": 5169,
+       "org": 274,
+       "r": 5.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "zpevnění a odvodnění cesty před č.p. 223 Na Záboří",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "zpevnění a odvodnění cesty před č.p. 223 Na Záboří",
+       "par": "2212",
+       "pol": 6121,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "parkoviště a komunikace vnitroblok K Blahobytu",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "parkoviště a komunikace vnitroblok K Blahobytu",
+       "par": "2219",
+       "pol": 6121,
+       "org": 2731,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "parkoviště vč. přilehlého chodníku v ul. K Višňovce",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "parkoviště vč. přilehlého chodníku v ul. K Višňovce",
+       "par": "2219",
+       "pol": null,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "chodníky v ul. K Višňovce",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodníky v ul. K Višňovce",
+       "par": "2219",
+       "pol": null,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "upevnění radaru",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "upevnění radaru",
+       "par": "5311",
+       "pol": 5171,
+       "org": 2737,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "akce v ul. Na Záboří u čp.223",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "akce v ul. Na Záboří u čp.223",
+       "par": "2212",
+       "pol": 5171,
+       "org": 2711,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "chodník v ul. Gorkého u KD Dukla",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "chodník v ul. Gorkého u KD Dukla",
+       "par": "2219",
+       "pol": 5171,
+       "org": 2714,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "přechod v ul. Gorkého",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "přechod v ul. Gorkého",
+       "par": "3312",
+       "pol": 6121,
+       "org": 2718,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "investice",
+     "r": 200.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "investice",
+       "par": "2212",
+       "pol": 6121,
+       "org": 275,
+       "r": 90.0,
+       "a": 0.0
+      },
+      {
+       "name": "investice",
+       "par": "2221",
+       "pol": 6121,
+       "org": 275,
+       "r": 10.0,
+       "a": 0.0
+      },
+      {
+       "name": "investice",
+       "par": "2219",
+       "pol": 6121,
+       "org": 275,
+       "r": 50.0,
+       "a": 0.0
+      },
+      {
+       "name": "osvětlení",
+       "par": "3631",
+       "pol": 6121,
+       "org": 275,
+       "r": 50.0,
+       "a": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "orj": "33",
+   "name": "Školství, mládež, tělovýchova a kultura",
+   "r": 911.0,
+   "a": 811.415,
+   "ukazatele": [
+    {
+     "name": "příspěvky a dary",
+     "r": 13.5,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "na příspěvky (program-z komise) zbývá",
+       "par": "3319",
+       "pol": 5331,
+       "org": 400,
+       "r": 10.5,
+       "a": 0.0
+      },
+      {
+       "name": "na příspěvky (program-z komise) zbývá",
+       "par": "3419",
+       "pol": 5222,
+       "org": 400,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "dary (mimo program)",
+       "par": "3319",
+       "pol": 5493,
+       "org": 400,
+       "r": 3.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "ples městského obvodu",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "ples městského obvodu",
+       "par": "3399",
+       "pol": null,
+       "org": 115,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3399",
+       "pol": 5169,
+       "org": 115,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3399",
+       "pol": 5175,
+       "org": 115,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "akce Dětský den",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "akce Dětský den",
+       "par": "3419",
+       "pol": 5169,
+       "org": 113,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "materiál",
+       "par": "3419",
+       "pol": 5139,
+       "org": 113,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "nájemné",
+       "par": "3419",
+       "pol": 5164,
+       "org": 113,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3419",
+       "pol": 5169,
+       "org": 113,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3419",
+       "pol": 5175,
+       "org": 113,
+       "r": 2.0,
+       "a": 0.0
+      },
+      {
+       "name": "věcné dary",
+       "par": "3419",
+       "pol": 5194,
+       "org": 113,
+       "r": 12.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní výdaje",
+       "par": "3419",
+       "pol": 5499,
+       "org": 113,
+       "r": 1.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "akce komise pro děti",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "akce komise pro děti",
+       "par": "3319",
+       "pol": 5194,
+       "org": 130,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "páteční koncerty",
+     "r": 60.0,
+     "a": 42.076,
+     "lines": [
+      {
+       "name": "vystoupení, poplatky",
+       "par": "3312",
+       "pol": 5041,
+       "org": 116,
+       "r": 55.0,
+       "a": 38.076
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3312",
+       "pol": 5169,
+       "org": 116,
+       "r": 5.0,
+       "a": 4.0
+      }
+     ]
+    },
+    {
+     "name": "mikulášské akce pro děti",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "mikulášské akce pro děti",
+       "par": "3319",
+       "pol": 5169,
+       "org": 121,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "drobné akce pro občany",
+     "r": 50.0,
+     "a": 31.918,
+     "lines": [
+      {
+       "name": "materiál",
+       "par": "3319",
+       "pol": 5139,
+       "org": 129,
+       "r": 7.0,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3319",
+       "pol": 5169,
+       "org": 129,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3319",
+       "pol": 5175,
+       "org": 129,
+       "r": 32.0,
+       "a": 31.918
+      },
+      {
+       "name": "věcné dary",
+       "par": "3319",
+       "pol": 5194,
+       "org": 129,
+       "r": 10.0,
+       "a": 0.0
+      },
+      {
+       "name": "materiál",
+       "par": "3399",
+       "pol": 5139,
+       "org": 129,
+       "r": 1.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "prezentace MO",
+     "r": 350.0,
+     "a": 300.204,
+     "lines": [
+      {
+       "name": "vystoupení",
+       "par": "3319",
+       "pol": 5041,
+       "org": 124,
+       "r": 0.2,
+       "a": 0.0
+      },
+      {
+       "name": "mateirál",
+       "par": "3319",
+       "pol": 5139,
+       "org": 124,
+       "r": 10.7,
+       "a": 10.673
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3319",
+       "pol": 5164,
+       "org": 124,
+       "r": 1.0,
+       "a": 1.0
+      },
+      {
+       "name": "nájemné",
+       "par": "3319",
+       "pol": 5175,
+       "org": 124,
+       "r": 6.9,
+       "a": 6.9
+      },
+      {
+       "name": "dary",
+       "par": "3319",
+       "pol": 5194,
+       "org": 124,
+       "r": 1.2,
+       "a": 1.188
+      },
+      {
+       "name": "nájemné",
+       "par": "3319",
+       "pol": 5164,
+       "org": 124,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3319",
+       "pol": 5175,
+       "org": 124,
+       "r": 28.3,
+       "a": 27.208
+      },
+      {
+       "name": "vystoupení",
+       "par": "3319",
+       "pol": 5041,
+       "org": 124,
+       "r": 5.0,
+       "a": 5.0
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3319",
+       "pol": 5169,
+       "org": 124,
+       "r": 1.7,
+       "a": 0.0
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3299",
+       "pol": 5169,
+       "org": 124,
+       "r": 20.0,
+       "a": 20.0
+      },
+      {
+       "name": "materiál",
+       "par": "3319",
+       "pol": 5139,
+       "org": 124,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3319",
+       "pol": 5175,
+       "org": 124,
+       "r": 7.0,
+       "a": 6.4
+      },
+      {
+       "name": "mateirál",
+       "par": "3319",
+       "pol": 5139,
+       "org": 124,
+       "r": 3.5,
+       "a": 0.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3319",
+       "pol": 5175,
+       "org": 124,
+       "r": 2.0,
+       "a": 1.301
+      },
+      {
+       "name": "vystoupení",
+       "par": "3319",
+       "pol": 5041,
+       "org": 124,
+       "r": 37.3,
+       "a": 24.7
+      },
+      {
+       "name": "nájemné",
+       "par": "3319",
+       "pol": 5164,
+       "org": 124,
+       "r": 21.5,
+       "a": 21.417
+      },
+      {
+       "name": "ostatní služby",
+       "par": "3319",
+       "pol": 5169,
+       "org": 124,
+       "r": 54.0,
+       "a": 53.962
+      },
+      {
+       "name": "věcné dary",
+       "par": "3319",
+       "pol": 5194,
+       "org": 124,
+       "r": 36.7,
+       "a": 36.667
+      },
+      {
+       "name": "materiál",
+       "par": "3319",
+       "pol": 5041,
+       "org": 124,
+       "r": 4.0,
+       "a": 4.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3319",
+       "pol": 5175,
+       "org": 124,
+       "r": 26.0,
+       "a": 25.184
+      },
+      {
+       "name": "materiál",
+       "par": "3319",
+       "pol": 5139,
+       "org": 124,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "pohoštění",
+       "par": "3319",
+       "pol": 5175,
+       "org": 124,
+       "r": 15.0,
+       "a": 14.803
+      },
+      {
+       "name": "materiál",
+       "par": "3319",
+       "pol": 5139,
+       "org": 124,
+       "r": 0.7,
+       "a": 0.558
+      },
+      {
+       "name": "pohoštění",
+       "par": "3319",
+       "pol": 5175,
+       "org": 124,
+       "r": 21.1,
+       "a": 21.063
+      },
+      {
+       "name": "vystoupení",
+       "par": "3319",
+       "pol": 5041,
+       "org": 124,
+       "r": 16.0,
+       "a": 16.0
+      },
+      {
+       "name": "drobné dárky",
+       "par": "3319",
+       "pol": 5194,
+       "org": 124,
+       "r": 2.2,
+       "a": 2.18
+      },
+      {
+       "name": "Rezerva na drobné akce",
+       "par": "3319",
+       "pol": 5169,
+       "org": 124,
+       "r": 28.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Anglické gymnázium Pardubice, Gorkého na akci AGYSLINGUA",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Anglické gymnázium Pardubice, Gorkého na akci AGYSLINGUA",
+       "par": "3239",
+       "pol": 5213,
+       "org": 31701,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace TJ Tesla Pardubice na akci Turnaj ve stolním tenisu",
+     "r": 4.9,
+     "a": 4.9,
+     "lines": [
+      {
+       "name": "dotace TJ Tesla Pardubice na akci Turnaj ve stolním tenisu",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31702,
+       "r": 4.9,
+       "a": 4.9
+      }
+     ]
+    },
+    {
+     "name": "dotace Hvězda Pardubice na akci Velká cena v hodu břemenem",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Hvězda Pardubice na akci Velká cena v hodu břemenem",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31703,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Hvězda Pardubice na akci Pardubický atletický mítink",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Hvězda Pardubice na akci Pardubický atletický mítink",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31704,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Hvězda Pardubice na akci Desítka Hvězdy Pardubice, lidový běh, dětský den",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Hvězda Pardubice na akci Desítka Hvězdy Pardubice, lidový běh, dětský den",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31705,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Atletika bez bariér na akci Školní atletický parapohár",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Atletika bez bariér na akci Školní atletický parapohár",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31706,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Atletika bez bariér na podporu handicapované mládeže",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Atletika bez bariér na podporu handicapované mládeže",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31707,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Atletika bez bariér na akci Český pohár v atletice vozíčkářů",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Atletika bez bariér na akci Český pohár v atletice vozíčkářů",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31708,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Pardubice - Jesničánky na akci Je nám dobře na planetě Zemi",
+     "r": 4.9,
+     "a": 4.9,
+     "lines": [
+      {
+       "name": "dotace MŠ Pardubice - Jesničánky na akci Je nám dobře na planetě Zemi",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31709,
+       "r": 4.9,
+       "a": 4.9
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Pardubice - Jesničánky na akci Svátek matek",
+     "r": 4.8,
+     "a": 4.8,
+     "lines": [
+      {
+       "name": "dotace MŠ Pardubice - Jesničánky na akci Svátek matek",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31710,
+       "r": 4.8,
+       "a": 4.8
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Pardubice - Jesničánky na akci My jsme malí námořníci",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Pardubice - Jesničánky na akci My jsme malí námořníci",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31711,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace SK Dražkovice na akci Dětský den a rodinná diskotéka",
+     "r": 4.0,
+     "a": 4.0,
+     "lines": [
+      {
+       "name": "dotace SK Dražkovice na akci Dětský den a rodinná diskotéka",
+       "par": "3319",
+       "pol": 5222,
+       "org": 31712,
+       "r": 4.0,
+       "a": 4.0
+      }
+     ]
+    },
+    {
+     "name": "dotace SDH Dražkovice na akci Pálení čarodějnic",
+     "r": 4.5,
+     "a": 4.5,
+     "lines": [
+      {
+       "name": "dotace SDH Dražkovice na akci Pálení čarodějnic",
+       "par": "3319",
+       "pol": 5222,
+       "org": 31713,
+       "r": 4.5,
+       "a": 4.5
+      }
+     ]
+    },
+    {
+     "name": "dotace ZŠ Benešovo nám. na akci Pasování na čtenáře",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace ZŠ Benešovo nám. na akci Pasování na čtenáře",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31714,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace ZŠ Benešovo nám. na akci Dětský den",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace ZŠ Benešovo nám. na akci Dětský den",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31715,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace ZŠ Benešovo nám. na akci Vyřazení žáků",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace ZŠ Benešovo nám. na akci Vyřazení žáků",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31716,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Kamarád na akci Rozloučení s předškoláky",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Kamarád na akci Rozloučení s předškoláky",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31717,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Kin – ball Pardubice na akci Turnaj v kin - ballu",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace Kin – ball Pardubice na akci Turnaj v kin - ballu",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31718,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Benešovo náměstí na výlet do ZOO Praha",
+     "r": 4.5,
+     "a": 4.5,
+     "lines": [
+      {
+       "name": "dotace MŠ Benešovo náměstí na výlet do ZOO Praha",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31719,
+       "r": 4.5,
+       "a": 4.5
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Benešovo náměstí na pobyt s tématikou Malý záchranář",
+     "r": 3.0,
+     "a": 3.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Benešovo náměstí na pobyt s tématikou Malý záchranář",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31720,
+       "r": 3.0,
+       "a": 3.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Benešovo náměstí na karnevaly",
+     "r": 6.0,
+     "a": 6.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Benešovo náměstí na karnevaly",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31721,
+       "r": 6.0,
+       "a": 6.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Benešovo náměstí na Rozloučení s předškoláky",
+     "r": 6.0,
+     "a": 6.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Benešovo náměstí na Rozloučení s předškoláky",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31722,
+       "r": 6.0,
+       "a": 6.0
+      }
+     ]
+    },
+    {
+     "name": "dotace NOE – Křesťanská ZŠ a MŠ v Pardubicích na akci Den předškoláka",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace NOE – Křesťanská ZŠ a MŠ v Pardubicích na akci Den předškoláka",
+       "par": "3319",
+       "pol": 5223,
+       "org": 31723,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Kin-ball Pardubice na akci Evropský šampionát juniorů",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Kin-ball Pardubice na akci Evropský šampionát juniorů",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31724,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Spolek pro podporu waldorfské pedagogiky na akci Turnaj v kin-ballu",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace Spolek pro podporu waldorfské pedagogiky na akci Turnaj v kin-ballu",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31725,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace GameCon Praha na akci GameCon 2017",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace GameCon Praha na akci GameCon 2017",
+       "par": "3429",
+       "pol": 5222,
+       "org": 31726,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace GameCon Praha na akci Parcon 2017",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace GameCon Praha na akci Parcon 2017",
+       "par": "3429",
+       "pol": 5222,
+       "org": 31727,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace BK Pardubice na akci Příprava BK Synthesia",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace BK Pardubice na akci Příprava BK Synthesia",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31728,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Šumák z. s. na akci Bramborové slavnosti",
+     "r": 6.0,
+     "a": 6.0,
+     "lines": [
+      {
+       "name": "dotace Šumák z. s. na akci Bramborové slavnosti",
+       "par": "3319",
+       "pol": 5222,
+       "org": 31729,
+       "r": 6.0,
+       "a": 6.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Ondřej Zahaluk na akci Pes v nouzi",
+     "r": 6.0,
+     "a": 6.0,
+     "lines": [
+      {
+       "name": "dotace Ondřej Zahaluk na akci Pes v nouzi",
+       "par": "3312",
+       "pol": 5493,
+       "org": 31730,
+       "r": 6.0,
+       "a": 6.0
+      }
+     ]
+    },
+    {
+     "name": "dotace SDH Dražkovice na akci Mikulášská besídka",
+     "r": 7.0,
+     "a": 7.0,
+     "lines": [
+      {
+       "name": "dotace SDH Dražkovice na akci Mikulášská besídka",
+       "par": "3319",
+       "pol": 5222,
+       "org": 31731,
+       "r": 7.0,
+       "a": 7.0
+      }
+     ]
+    },
+    {
+     "name": "dotace dotace DDM ALFA na akci Strašidelná noc",
+     "r": 3.0,
+     "a": 3.0,
+     "lines": [
+      {
+       "name": "dotace dotace DDM ALFA na akci Strašidelná noc",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31732,
+       "r": 3.0,
+       "a": 3.0
+      }
+     ]
+    },
+    {
+     "name": "dotace ZŠ Resslova na akci Vánoční jarmark",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace ZŠ Resslova na akci Vánoční jarmark",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31733,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace ZŠ Resslova na akci Rolnička",
+     "r": 3.0,
+     "a": 3.0,
+     "lines": [
+      {
+       "name": "dotace ZŠ Resslova na akci Rolnička",
+       "par": "3312",
+       "pol": 5331,
+       "org": 31734,
+       "r": 3.0,
+       "a": 3.0
+      }
+     ]
+    },
+    {
+     "name": "dotace TJ Tesla na akci Turnaj ve stolním tenisu",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace TJ Tesla na akci Turnaj ve stolním tenisu",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31735,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Raisova na akci Malí badatelé",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Raisova na akci Malí badatelé",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31736,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Raisova na akci Podzimní čarování",
+     "r": 4.9,
+     "a": 4.9,
+     "lines": [
+      {
+       "name": "dotace MŠ Raisova na akci Podzimní čarování",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31737,
+       "r": 4.9,
+       "a": 4.9
+      }
+     ]
+    },
+    {
+     "name": "dotace BK Pardubice na nákup nafukovacího hřiště",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace BK Pardubice na nákup nafukovacího hřiště",
+       "par": "3419",
+       "pol": 6322,
+       "org": 31738,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace ZŠ Resslova na nákup sportovního vybavení",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace ZŠ Resslova na nákup sportovního vybavení",
+       "par": "3419",
+       "pol": 5331,
+       "org": 31739,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace ZŠ Resslova na nákup hudebních nástrojů",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace ZŠ Resslova na nákup hudebních nástrojů",
+       "par": "3312",
+       "pol": 5331,
+       "org": 31740,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace Atletika bez bariér na akci Ples sportovců",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace Atletika bez bariér na akci Ples sportovců",
+       "par": "3399",
+       "pol": 5222,
+       "org": 31741,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace BK Pardubice na turnaj v Polsku",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": [
+      {
+       "name": "dotace BK Pardubice na turnaj v Polsku",
+       "par": "3419",
+       "pol": 5222,
+       "org": 31742,
+       "r": 10.0,
+       "a": 10.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Raisova na akci Máme rádi i větší kamarády",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Raisova na akci Máme rádi i větší kamarády",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31743,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "dotace MŠ Raisova na akci Zvířátka a podzimní příroda",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": [
+      {
+       "name": "dotace MŠ Raisova na akci Zvířátka a podzimní příroda",
+       "par": "3319",
+       "pol": 5331,
+       "org": 31744,
+       "r": 5.0,
+       "a": 5.0
+      }
+     ]
+    },
+    {
+     "name": "životní jubila občanů - dárky věcné a peněžní",
+     "r": 140.0,
+     "a": 139.717,
+     "lines": [
+      {
+       "name": "životní jubila občanů - dárky věcné a peněžní",
+       "par": "3399",
+       "pol": 5194,
+       "org": 117,
+       "r": 140.0,
+       "a": 139.717
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "orj": "34",
+   "name": "Knihovna",
+   "r": 113.0,
+   "a": 76.357,
+   "ukazatele": [
+    {
+     "name": "knihovna",
+     "r": 113.0,
+     "a": 76.357,
+     "lines": [
+      {
+       "name": "knihovna - vybavení lékárničky",
+       "par": "3314",
+       "pol": 5133,
+       "org": null,
+       "r": 1.0,
+       "a": 0.0
+      },
+      {
+       "name": "knihovna - knihy, časopisy",
+       "par": "3314",
+       "pol": 5136,
+       "org": null,
+       "r": 57.0,
+       "a": 39.688
+      },
+      {
+       "name": "knihovna - DDHM",
+       "par": "3314",
+       "pol": 5137,
+       "org": null,
+       "r": 2.8,
+       "a": 0.0
+      },
+      {
+       "name": "knihovna - materiál",
+       "par": "3314",
+       "pol": 5139,
+       "org": null,
+       "r": 4.0,
+       "a": 3.98
+      },
+      {
+       "name": "knihovna - studená voda",
+       "par": "3314",
+       "pol": 5151,
+       "org": null,
+       "r": 3.0,
+       "a": 1.372
+      },
+      {
+       "name": "knihovna - teplo",
+       "par": "3314",
+       "pol": 5152,
+       "org": null,
+       "r": 14.0,
+       "a": 12.631
+      },
+      {
+       "name": "knihovna - el.energie",
+       "par": "3314",
+       "pol": 5154,
+       "org": null,
+       "r": 15.0,
+       "a": 12.493
+      },
+      {
+       "name": "knihovna - teplá voda",
+       "par": "3314",
+       "pol": 5157,
+       "org": null,
+       "r": 3.0,
+       "a": 2.127
+      },
+      {
+       "name": "knihovna - telefonní poplatky",
+       "par": "3314",
+       "pol": 5162,
+       "org": null,
+       "r": 8.0,
+       "a": 4.066
+      },
+      {
+       "name": "nákup ostatních služeb",
+       "par": "3314",
+       "pol": 5169,
+       "org": null,
+       "r": 2.0,
+       "a": 0.0
+      },
+      {
+       "name": "programové vybavení",
+       "par": "3314",
+       "pol": 5172,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "knihovna - záloha",
+       "par": "3314",
+       "pol": 5189,
+       "org": null,
+       "r": 1.0,
+       "a": 0.0
+      },
+      {
+       "name": "knihovna - služby školení a vzdělávání",
+       "par": "3314",
+       "pol": 5167,
+       "org": null,
+       "r": 2.0,
+       "a": 0.0
+      },
+      {
+       "name": "knihovna -nájemné",
+       "par": "3314",
+       "pol": 5164,
+       "org": null,
+       "r": 0.2,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "příspěvky na činnost",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "příspěvky na činnost",
+       "par": "3429",
+       "pol": 5222,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      },
+      {
+       "name": "příspěvky na činnost",
+       "par": "3429",
+       "pol": 5222,
+       "org": null,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "orj": "98",
+   "name": "Rezervy*)",
+   "r": 9364.6,
+   "a": 0.0,
+   "ukazatele": [
+    {
+     "name": "rezerva rady MO",
+     "r": 42.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "rezerva rady MO",
+       "par": "6409",
+       "pol": 5901,
+       "org": 9801,
+       "r": 42.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "rezerva starosty",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "rezerva starosty",
+       "par": "6409",
+       "pol": 5901,
+       "org": 9802,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "rezerva místostarosty",
+     "r": 0.0,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "rezerva místostarosty",
+       "par": "6409",
+       "pol": 5901,
+       "org": 9803,
+       "r": 0.0,
+       "a": 0.0
+      }
+     ]
+    },
+    {
+     "name": "rezerva rozpočtu",
+     "r": 9322.6,
+     "a": 0.0,
+     "lines": [
+      {
+       "name": "rezerva rozpočtu",
+       "par": "6409",
+       "pol": 5901,
+       "org": 9804,
+       "r": 9312.6,
+       "a": 0.0
+      },
+      {
+       "name": "rezerva rozpočtu - krizové stavy",
+       "par": "5212",
+       "pol": 5901,
+       "org": 9804,
+       "r": 10.0,
+       "a": 0.0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

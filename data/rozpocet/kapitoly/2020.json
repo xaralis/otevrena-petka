@@ -1,6 +1,6 @@
 {
  "year": 2020,
- "period": "leden-prosinec",
+ "period": "leden-prosinec 2020",
  "kapitoly": [
   {
    "orj": "13",
@@ -3015,14 +3015,6 @@
      "r": 384.4,
      "a": 322.584,
      "lines": [
-      {
-       "name": "Dětský karneval",
-       "par": "3319",
-       "pol": null,
-       "org": 124,
-       "r": 52.9,
-       "a": 52.494
-      },
       {
        "name": "pohoštění",
        "par": "3319",
