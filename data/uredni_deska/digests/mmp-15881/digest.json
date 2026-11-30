@@ -1,0 +1,830 @@
+{
+ "notice_id": "mmp-15881",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T10:24:55+00:00",
+ "source": {
+  "title": "Stanovení přechodné úpravy v souvislosti s uzavírkou křižovatky ulic Devotyho a Železničního pluku v Pardubicích.",
+  "url": "https://pardubice.eu/uredni-deska?id=15881",
+  "board": "mmp",
+  "mo5": true
+ },
+ "cluster": "doprava",
+ "headline": "Od 7. do 11. 12. přechodně: uzavírka křižovatky Devotyho a Železničního pluku",
+ "summary": "Od 7. 12. 2026 od 8:00 do 11. 12. 2026 do 16:00 platí kvůli stavebním pracím přechodné dopravní značení a uzavírka křižovatky ulic Devotyho a Železničního pluku. Opravovat se má nájezd na zvýšenou křižovatku, uzavírka souvisí se stavebními úpravami křižovatky a chodníků. Podle výkresu bude v okolí zákaz zastavení a v Železničního pluku od K Višňovce přestane dočasně platit značka jednosměrného provozu. Chodci mají podle výkresu průchod bez omezení.",
+ "where": "Křižovatka ulic Devotyho a Železničního pluku",
+ "period": {
+  "from": "2026-12-07",
+  "to": "2026-12-11",
+  "text": "od 7. 12. 2026 8:00 do 11. 12. 2026 16:00"
+ },
+ "action": {
+  "what": "Neparkujte tam, kde bude přenosná značka zákazu zastavení",
+  "deadline": null,
+  "how": "Sledujte přenosné značky v okolí křižovatky, hlavně v Železničního pluku mezi K Višňovce a Devotyho. Od kdy zákaz platí, má být uvedeno na tabulce pod značkou."
+ },
+ "affects": "Řidiče a obyvatele v okolí ulic Železničního pluku, Devotyho, K Višňovce a Pichlova",
+ "facts": [
+  {
+   "label": "Kdy",
+   "value": "7. 12. 2026 8:00 – 11. 12. 2026 16:00"
+  },
+  {
+   "label": "Důvod",
+   "value": "stavební práce, oprava nájezdu na zvýšenou křižovatku"
+  },
+  {
+   "label": "Parkování",
+   "value": "v okolí uzavírky přenosné značky zákazu zastavení"
+  },
+  {
+   "label": "Provoz",
+   "value": "v Železničního pluku u K Višňovce přestane dočasně platit značka jednosměrky, výkres počítá s obousměrným provozem"
+  },
+  {
+   "label": "Vjezd",
+   "value": "zákaz vjezdu k pracovnímu místu, mimo vozidel stavby"
+  },
+  {
+   "label": "Chodci",
+   "value": "průchod podle výkresu neomezen"
+  },
+  {
+   "label": "Investor",
+   "value": "Městský obvod Pardubice V"
+  },
+  {
+   "label": "Vydal",
+   "value": "Magistrát města Pardubic, odbor dopravy"
+  }
+ ],
+ "signs": [
+  {
+   "code": "B28",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "E13",
+   "text": "Platí od . .2026 (datum ve výkresu není vyplněné)",
+   "change": "nova"
+  },
+  {
+   "code": "E8a",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "E8c",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "B1",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "E13",
+   "text": "Mimo vozidel stavby",
+   "change": "nova"
+  },
+  {
+   "code": "Z2",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "S7",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "A9",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "P2",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "IP10a",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "IP10b",
+   "text": null,
+   "change": "nova"
+  },
+  {
+   "code": "E3a",
+   "text": "150 m",
+   "change": "nova"
+  },
+  {
+   "code": "IP4b",
+   "text": null,
+   "change": "odstranit"
+  }
+ ],
+ "places": [
+  "Devotyho",
+  "Železničního pluku",
+  "K Višňovce",
+  "Pichlova"
+ ],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": {
+  "file": "mmp-15881-2.pdf",
+  "page": 1,
+  "box": [
+   0.18,
+   0.1,
+   0.8,
+   0.57
+  ],
+  "caption": "Situace přechodného značení: pracovní místo (červeně) v Železničního pluku u Devotyho a rozmístění značek"
+ },
+ "parking": null,
+ "visual_plan": "Mapa se zvýrazněnou křižovatkou a úsekem Železničního pluku k ulici K Višňovce, doplněná výřezem situačního výkresu. Termín uzavírky ukázat výrazně.",
+ "reviewer_notes": "1) Obousměrný provoz v Železničního pluku je odvozen z výkresu (zrušení platnosti IP4b a značka A9), text vyhlášky ho slovně nepopisuje. Ověřte i přesný úsek.\n2) Pracovní místo je na výkresu v Železničního pluku těsně severně od Devotyho, text mluví o uzavírce celé křižovatky. Objízdná trasa v dokumentech není.\n3) Datum začátku zákazu zastavení je na tabulkách E13 nevyplněné.\n4) Přiřazení značek E3a (150 m), IP10a/b a S7 vychází ze seznamu ve vyhlášce a z detailu na výkresu.\n5) Vyhláška uvádí, že pátý den po vyvěšení je dnem nabytí účinnosti. Platnost úpravy je 7.–11. 12. 2026.\n6) Schéma B/17 (příloha č. 2) je obecný vzor označení prací na chodníku.",
+ "visual": {
+  "map": [
+   {
+    "kind": "street",
+    "label": "Devotyho",
+    "source_text": "Devotyho",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        15.77318,
+        50.025396
+       ],
+       [
+        15.774536,
+        50.025369
+       ]
+      ],
+      [
+       [
+        15.775016,
+        50.025494
+       ],
+       [
+        15.773166,
+        50.025537
+       ]
+      ],
+      [
+       [
+        15.770904,
+        50.025456
+       ],
+       [
+        15.771782,
+        50.025501
+       ],
+       [
+        15.771897,
+        50.025483
+       ],
+       [
+        15.772396,
+        50.0255
+       ],
+       [
+        15.77249,
+        50.025524
+       ],
+       [
+        15.773166,
+        50.025537
+       ]
+      ],
+      [
+       [
+        15.774536,
+        50.025369
+       ],
+       [
+        15.775011,
+        50.02536
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "kind": "street",
+    "label": "Železničního pluku",
+    "source_text": "Železničního pluku",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        15.773001,
+        50.027218
+       ],
+       [
+        15.773029,
+        50.028055
+       ]
+      ],
+      [
+       [
+        15.773029,
+        50.028055
+       ],
+       [
+        15.773037,
+        50.028495
+       ]
+      ],
+      [
+       [
+        15.773001,
+        50.027218
+       ],
+       [
+        15.773032,
+        50.027103
+       ]
+      ],
+      [
+       [
+        15.773286,
+        50.024258
+       ],
+       [
+        15.77318,
+        50.025396
+       ]
+      ],
+      [
+       [
+        15.773309,
+        50.023845
+       ],
+       [
+        15.773286,
+        50.024258
+       ]
+      ],
+      [
+       [
+        15.773166,
+        50.025537
+       ],
+       [
+        15.773089,
+        50.026426
+       ]
+      ],
+      [
+       [
+        15.773032,
+        50.027103
+       ],
+       [
+        15.773089,
+        50.026426
+       ]
+      ],
+      [
+       [
+        15.773166,
+        50.025537
+       ],
+       [
+        15.77318,
+        50.025396
+       ]
+      ],
+      [
+       [
+        15.773365,
+        50.023254
+       ],
+       [
+        15.773309,
+        50.023845
+       ]
+      ],
+      [
+       [
+        15.773037,
+        50.028495
+       ],
+       [
+        15.773077,
+        50.029186
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "kind": "street",
+    "label": "K Višňovce",
+    "source_text": "K Višňovce",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        15.770839,
+        50.026333
+       ],
+       [
+        15.771506,
+        50.026366
+       ],
+       [
+        15.771554,
+        50.026383
+       ],
+       [
+        15.773089,
+        50.026426
+       ]
+      ],
+      [
+       [
+        15.773089,
+        50.026426
+       ],
+       [
+        15.7733,
+        50.026432
+       ],
+       [
+        15.775066,
+        50.026364
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "kind": "street",
+    "label": "Pichlova",
+    "source_text": "Pichlova",
+    "geometry": {
+     "type": "MultiLineString",
+     "coordinates": [
+      [
+       [
+        15.770752,
+        50.027267
+       ],
+       [
+        15.771164,
+        50.027254
+       ]
+      ],
+      [
+       [
+        15.776977,
+        50.027136
+       ],
+       [
+        15.778855,
+        50.027104
+       ]
+      ],
+      [
+       [
+        15.775097,
+        50.027176
+       ],
+       [
+        15.776977,
+        50.027136
+       ]
+      ],
+      [
+       [
+        15.778838,
+        50.026924
+       ],
+       [
+        15.778439,
+        50.026954
+       ]
+      ],
+      [
+       [
+        15.776977,
+        50.027136
+       ],
+       [
+        15.776982,
+        50.026982
+       ]
+      ],
+      [
+       [
+        15.775097,
+        50.027176
+       ],
+       [
+        15.773001,
+        50.027218
+       ]
+      ],
+      [
+       [
+        15.773032,
+        50.027103
+       ],
+       [
+        15.775107,
+        50.027078
+       ]
+      ],
+      [
+       [
+        15.776982,
+        50.026982
+       ],
+       [
+        15.77512,
+        50.027018
+       ]
+      ],
+      [
+       [
+        15.771164,
+        50.027254
+       ],
+       [
+        15.773001,
+        50.027218
+       ]
+      ],
+      [
+       [
+        15.778439,
+        50.026954
+       ],
+       [
+        15.777162,
+        50.02698
+       ]
+      ],
+      [
+       [
+        15.777162,
+        50.02698
+       ],
+       [
+        15.776982,
+        50.026982
+       ]
+      ]
+     ]
+    }
+   }
+  ],
+  "ortho": {
+   "file": "ortofoto.jpg",
+   "width": 1200,
+   "height": 750,
+   "bbox": [
+    15.762994853032657,
+    50.0214744,
+    15.786612146967345,
+    50.0309656
+   ],
+   "shapes": [
+    {
+     "kind": "line",
+     "d": "M517.5,440.1 L586.4,442.2"
+    },
+    {
+     "kind": "line",
+     "d": "M610.8,432.4 L516.8,429.0"
+    },
+    {
+     "kind": "line",
+     "d": "M401.9,435.4 L446.5,431.8 L452.3,433.2 L477.7,431.9 L482.5,430.0 L516.8,429.0"
+    },
+    {
+     "kind": "line",
+     "d": "M586.4,442.2 L610.5,443.0"
+    },
+    {
+     "kind": "line",
+     "d": "M508.4,296.1 L509.8,230.0"
+    },
+    {
+     "kind": "line",
+     "d": "M509.8,230.0 L510.2,195.2"
+    },
+    {
+     "kind": "line",
+     "d": "M508.4,296.1 L510.0,305.2"
+    },
+    {
+     "kind": "line",
+     "d": "M522.9,530.0 L517.5,440.1"
+    },
+    {
+     "kind": "line",
+     "d": "M524.1,562.7 L522.9,530.0"
+    },
+    {
+     "kind": "line",
+     "d": "M516.8,429.0 L512.9,358.7"
+    },
+    {
+     "kind": "line",
+     "d": "M510.0,305.2 L512.9,358.7"
+    },
+    {
+     "kind": "line",
+     "d": "M516.8,429.0 L517.5,440.1"
+    },
+    {
+     "kind": "line",
+     "d": "M526.9,609.4 L524.1,562.7"
+    },
+    {
+     "kind": "line",
+     "d": "M510.2,195.2 L512.3,140.6"
+    },
+    {
+     "kind": "line",
+     "d": "M398.6,366.1 L432.5,363.5 L434.9,362.1 L512.9,358.7"
+    },
+    {
+     "kind": "line",
+     "d": "M512.9,358.7 L523.6,358.2 L613.3,363.6"
+    },
+    {
+     "kind": "line",
+     "d": "M394.1,292.3 L415.1,293.3"
+    },
+    {
+     "kind": "line",
+     "d": "M710.4,302.6 L805.9,305.1"
+    },
+    {
+     "kind": "line",
+     "d": "M614.9,299.5 L710.4,302.6"
+    },
+    {
+     "kind": "line",
+     "d": "M805.0,319.4 L784.7,317.0"
+    },
+    {
+     "kind": "line",
+     "d": "M710.4,302.6 L710.7,314.8"
+    },
+    {
+     "kind": "line",
+     "d": "M614.9,299.5 L508.4,296.1"
+    },
+    {
+     "kind": "line",
+     "d": "M510.0,305.2 L615.4,307.2"
+    },
+    {
+     "kind": "line",
+     "d": "M710.7,314.8 L616.1,311.9"
+    },
+    {
+     "kind": "line",
+     "d": "M415.1,293.3 L508.4,296.1"
+    },
+    {
+     "kind": "line",
+     "d": "M784.7,317.0 L719.8,314.9"
+    },
+    {
+     "kind": "line",
+     "d": "M719.8,314.9 L710.7,314.8"
+    }
+   ],
+   "credit": "Ortofoto © ČÚZK, CC BY 4.0, upraveno (vyznačeno místo)"
+  },
+  "drawing": {
+   "file": "vykres.png",
+   "caption": "Situace přechodného značení: pracovní místo (červeně) v Železničního pluku u Devotyho a rozmístění značek",
+   "annotated": "vykres-popis.png",
+   "marks": [
+    {
+     "x": 0.555,
+     "y": 0.821,
+     "text": "uzavřený úsek u křižovatky s Devotyho",
+     "kind": "nove"
+    },
+    {
+     "x": 0.495,
+     "y": 0.742,
+     "text": "dočasná zábrana se světly a zákazem vjezdu",
+     "kind": "nove"
+    },
+    {
+     "x": 0.484,
+     "y": 0.171,
+     "text": "dočasný zákaz vjezdu od Pichlovy, s dodatkovou tabulkou",
+     "kind": "nove"
+    },
+    {
+     "x": 0.512,
+     "y": 0.486,
+     "text": "značka jednosměrného provozu tu dočasně neplatí",
+     "kind": "zrusene"
+    },
+    {
+     "x": 0.566,
+     "y": 0.609,
+     "text": "dočasný zákaz zastavení",
+     "kind": "nove"
+    },
+    {
+     "x": 0.35,
+     "y": 0.824,
+     "text": "chodci tudy projdou bez omezení",
+     "kind": "misto"
+    }
+   ],
+   "legend": [
+    {
+     "color": "červená plocha",
+     "meaning": "místo uzavírky v ulici Železničního pluku"
+    }
+   ]
+  },
+  "signs": [
+   {
+    "code": "B28",
+    "name": "Zákaz zastavení",
+    "image": "B28.png",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "E13",
+    "name": "Text nebo symbol",
+    "image": "E13.jpg",
+    "text": "Platí od . .2026 (datum ve výkresu není vyplněné)",
+    "change": "nova"
+   },
+   {
+    "code": "E8a",
+    "name": "Začátek úseku",
+    "image": "E8a.png",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "E8c",
+    "name": "Konec úseku",
+    "image": "E8c.png",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "B1",
+    "name": "Zákaz vjezdu všech vozidel (v obou směrech)",
+    "image": "B1.png",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "E13",
+    "name": "Text nebo symbol",
+    "image": "E13.jpg",
+    "text": "Mimo vozidel stavby",
+    "change": "nova"
+   },
+   {
+    "code": "Z2",
+    "name": "Zábrana pro označení uzavírky",
+    "image": "Z2.jpg",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "S7",
+    "name": "Přerušované žluté světlo",
+    "image": null,
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "A9",
+    "name": "Provoz v obou směrech",
+    "image": "A9.png",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "P2",
+    "name": "Hlavní pozemní komunikace",
+    "image": "P2.png",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "IP10a",
+    "name": "Slepá pozemní komunikace",
+    "image": "IP10a.png",
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "IP10b",
+    "name": "Návěst před slepou pozemní komunikací",
+    "image": null,
+    "text": null,
+    "change": "nova"
+   },
+   {
+    "code": "E3a",
+    "name": "Vzdálenost",
+    "image": "E3a.jpg",
+    "text": "150 m",
+    "change": "nova"
+   },
+   {
+    "code": "IP4b",
+    "name": "Jednosměrný provoz",
+    "image": "IP4b.png",
+    "text": null,
+    "change": "odstranit"
+   }
+  ],
+  "parking": null,
+  "photo": null,
+  "thumb": "nahled.jpg"
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Termín, místo, důvod, investor i rozmístění značek odpovídají vyhlášce a výkresu; obousměrný provoz je správně odvozen ze zrušení jednosměrky a výstražné značky na výkresu."
+   },
+   "uplnost": {
+    "score": 4,
+    "reason": "Je tam co, kde, kdy, koho se to týká a co dělat, chybí jen upozornění, že auta stojící v zákazu zastavení mohou být odtažena."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je srozumitelný, jen místy zůstávají úřední obraty jako „přechodné dopravní značení“."
+   },
+   "obrazky": {
+    "score": 5,
+    "reason": "Výkres s očíslovanými popisky ukazuje správný úsek, uzavřené místo, zákazy vjezdu i zastavení a zrušenou jednosměrku; letecký snímek je jen orientační."
+   }
+  },
+  "summary": "Karta odpovídá vyhlášce i výkresu, termín i místo uzavírky sedí a obrázky ukazují správný úsek; chybí jen upozornění na možné odtažení aut.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "od",
+    "value": "2026-12-07",
+    "verdict": "v_dokumentu",
+    "evidence": "Vyhláška, str. 2: „Platnost úpravy: 7.12.2026 od 8:00 hod.“"
+   },
+   {
+    "field": "do",
+    "value": "2026-12-11",
+    "verdict": "v_dokumentu",
+    "evidence": "Vyhláška, str. 2: „– 11.12.2026 do 16:00 hod.“"
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T10:25:23+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 3,
+   "input": 12,
+   "cache_read": 27156,
+   "cache_write": 35254,
+   "output": 7487,
+   "usd": 0.3268
+  }
+ },
+ "published_at": "2026-11-30T10:25:23+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}

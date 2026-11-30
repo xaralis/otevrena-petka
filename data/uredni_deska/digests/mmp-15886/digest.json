@@ -1,0 +1,225 @@
+{
+ "notice_id": "mmp-15886",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T10:23:57+00:00",
+ "source": {
+  "title": "Stanovení přechodné úpravy v ulici Na Záboří v Pardubicích.",
+  "url": "https://pardubice.eu/uredni-deska?id=15886",
+  "board": "mmp",
+  "mo5": true
+ },
+ "cluster": "doprava",
+ "headline": "Od 5. do 13. 12. přechodně: kontejner zúží chodník v ulici Na Záboří před č. p. 48",
+ "summary": "Od 5. 12. 2026 do 13. 12. 2026 bude na chodníku před domem č. p. 48 v ulici Na Záboří kontejner na stavební materiál kvůli stavebním pracím. Pro chodce má zůstat průchod široký 1 metr, chodník je tam přitom široký 2,2 metru. Místo bude označené přenosnou zábranou.",
+ "where": "Chodník před domem č. p. 48 v ulici Na Záboří, Pardubice",
+ "period": {
+  "from": "2026-12-05",
+  "to": "2026-12-13",
+  "text": "5. 12. 2026 – 13. 12. 2026"
+ },
+ "action": null,
+ "affects": "Chodce, kteří chodí po chodníku v ulici Na Záboří kolem č. p. 48.",
+ "facts": [
+  {
+   "label": "Kdy",
+   "value": "5. 12. 2026 – 13. 12. 2026"
+  },
+  {
+   "label": "Důvod",
+   "value": "stavební práce, kontejner na stavební materiál"
+  },
+  {
+   "label": "Kontejner",
+   "value": "2,5 × 1,2 m, objem 3 m³"
+  },
+  {
+   "label": "Šířka chodníku",
+   "value": "2,2 m"
+  },
+  {
+   "label": "Průchod pro chodce",
+   "value": "1,0 m"
+  },
+  {
+   "label": "Označení místa",
+   "value": "přenosná zábrana (Z2)"
+  },
+  {
+   "label": "Vydal",
+   "value": "Magistrát města Pardubic, odbor dopravy"
+  }
+ ],
+ "signs": [
+  {
+   "code": "Z2",
+   "text": null,
+   "change": "nova"
+  }
+ ],
+ "places": [
+  "Na Záboří 48"
+ ],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": {
+  "file": "mmp-15886-1.pdf",
+  "page": 3,
+  "box": [
+   0.105,
+   0.576,
+   0.862,
+   0.861
+  ],
+  "caption": "Umístění kontejneru na chodníku v ulici Na Záboří a volný průchod 1 m"
+ },
+ "parking": null,
+ "visual_plan": "Ukázat výřez situačního plánu z přílohy, na kterém je vidět kontejner, šířka chodníku a zbývající průchod. Doplnit bod na mapě u č. p. 48.",
+ "reviewer_notes": "Jméno a adresa žadatele (soukromá osoba) jsou vynechány. Č. p. 48 je v dokumentu uvedeno jako místo záboru, ale shoduje se s adresou žadatele, proto zvažte, zda ho zveřejnit. Značka Z2 je popsána jako přenosná zábrana; dokument uvádí jen kód a schéma B/17 podle TP 66. Výřez výkresu je odhadnutý, zkontrolujte ho.",
+ "visual": {
+  "map": [
+   {
+    "kind": "address",
+    "label": "Na Záboří 48",
+    "source_text": "Na Záboří 48",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.76465,
+      50.019534
+     ]
+    }
+   }
+  ],
+  "ortho": {
+   "file": "ortofoto.jpg",
+   "width": 1200,
+   "height": 750,
+   "bbox": [
+    15.762410497667185,
+    50.018634,
+    15.766889502332814,
+    50.020434
+   ],
+   "shapes": [
+    {
+     "kind": "point",
+     "xy": [
+      600.0,
+      375.0
+     ]
+    }
+   ],
+   "credit": "Ortofoto © ČÚZK, CC BY 4.0, upraveno (vyznačeno místo)"
+  },
+  "drawing": {
+   "file": "vykres.png",
+   "caption": "Umístění kontejneru na chodníku v ulici Na Záboří a volný průchod 1 m",
+   "annotated": "vykres-popis.png",
+   "marks": [
+    {
+     "x": 0.437,
+     "y": 0.5,
+     "text": "dočasný kontejner na chodníku (2,5 × 1,2 m), 5.–13. 12.",
+     "kind": "nove"
+    },
+    {
+     "x": 0.676,
+     "y": 0.505,
+     "text": "pro chodce má zůstat průchod široký 1 metr",
+     "kind": "nove"
+    },
+    {
+     "x": 0.226,
+     "y": 0.47,
+     "text": "chodník je tu dnes široký 2,2 metru",
+     "kind": "stavajici"
+    },
+    {
+     "x": 0.482,
+     "y": 0.155,
+     "text": "ulice Na Záboří",
+     "kind": "misto"
+    },
+    {
+     "x": 0.61,
+     "y": 0.8,
+     "text": "dům u chodníku (podle popisu č. p. 48)",
+     "kind": "misto"
+    }
+   ],
+   "legend": []
+  },
+  "signs": [
+   {
+    "code": "Z2",
+    "name": "Zábrana pro označení uzavírky",
+    "image": "Z2.jpg",
+    "text": null,
+    "change": "nova"
+   }
+  ],
+  "parking": null,
+  "photo": null,
+  "thumb": "nahled.jpg"
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Termín, místo, důvod, rozměry kontejneru, šířka chodníku i průchodu a značka souhlasí s originálem."
+   },
+   "uplnost": {
+    "score": 5,
+    "reason": "Karta uvádí, co se děje, kde, kdy, koho se to týká i kdo opatření vydal, a proti opatření se odvolat nelze, takže chybějící výzva k akci nevadí."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je srozumitelný, jen nadpis je kostrbatý („přechodně“ uprostřed věty) a ve faktech zůstal kód značky Z2."
+   },
+   "obrazky": {
+    "score": 4,
+    "reason": "Výkres ze situačního plánu úřadu správně ukazuje kontejner a volný průchod, ale očíslované značky částečně zakrývají údaj o objemu kontejneru a název ulice."
+   }
+  },
+  "summary": "Karta věrně a srozumitelně popisuje, že kontejner od 5. do 13. 12. 2026 zúží chodník v ulici Na Záboří, a neobsahuje jméno žadatele. Ke zlepšení je jen pár drobností v nadpisu a na obrázku.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "od",
+    "value": "2026-12-05",
+    "verdict": "v_dokumentu",
+    "evidence": "Platnost úpravy: 5.12.2026 – 13.12.2026"
+   },
+   {
+    "field": "do",
+    "value": "2026-12-13",
+    "verdict": "v_dokumentu",
+    "evidence": "Platnost úpravy: 5.12.2026 – 13.12.2026"
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T10:24:16+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 3,
+   "input": 12,
+   "cache_read": 14909,
+   "cache_write": 34004,
+   "output": 4503,
+   "usd": 0.2677
+  }
+ },
+ "published_at": "2026-11-30T10:24:16+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}
