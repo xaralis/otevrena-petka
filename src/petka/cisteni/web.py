@@ -124,7 +124,9 @@ def street_feed(request: Request, slug: str):
     obvod = request.state.obvod.id
     s = st.streets(obvod).get(slug)
     its = q.items(obvod, q.year_start(_today()), None if s else [slug])
-    its = q.of_street(its, slug, s.geometry, q.geometries(obvod)) if s else its
+    if s:   # a stretch filed under another street is this street's event; its text keeps the other name
+        its = [{**i, "street": s.name, "slug": s.slug} if i.get("filed_under") else i
+               for i in q.of_street(its, slug, s.geometry, q.geometries(obvod))]
     if not its:
         raise HTTPException(404)
     return _feed(request, its, f"Blokové čištění – {s.name if s else its[0]['street']}")

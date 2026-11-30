@@ -550,7 +550,8 @@ def test_street_feed_has_stretches_filed_under_another_street(fixture, monkeypat
                         | {k: far for k in ("josefa ressla od ul. lexova - prava strana komunikace",)})
     r = get("/verejny-prostor/blokove-cisteni/ulice/wolkerova.ics")
     cal = Calendar.from_ical(r.text)
-    assert [str(e["SUMMARY"]) for e in cal.walk("VEVENT")] == ["Blokové čištění: Wolkerova"] * 2 + ["Blokové čištění: Sokolovská"]
+    assert [str(e["SUMMARY"]) for e in cal.walk("VEVENT")] == ["Blokové čištění: Wolkerova"] * 3
+    assert "Sokolovská od ul. kpt. Nálepky" in r.text          # the harmonogram's words in the description
     assert "Wolkerova" in str(cal["X-WR-CALNAME"])
     assert get("/verejny-prostor/blokove-cisteni/kalendar.ics").status_code == 404
 
