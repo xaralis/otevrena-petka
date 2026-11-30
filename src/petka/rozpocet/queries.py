@@ -96,7 +96,8 @@ def group(cur: dict, prev: dict, view: str = "plan", key=names.key, heading=_odd
         off = f"{code} {official}".strip() if official else code
         if with_oddil:
             off += f", oddíl {names.key(par)}"
-        return {"code": p, "par": par, "label": names.PARAGRAF.get(par, official or par or "bez paragrafu"),
+        own = (x[3] if len(x) > 3 else "") or (prev.get(p, ())[3:4] or [""])[0]   # a label of its own (a ukazatel)
+        return {"code": p, "par": par, "label": own or names.PARAGRAF.get(par, official or par or "bez paragrafu"),
                 "official": off, "plan": x[0], "actual": x[1], "plan_label": mil(x[0]), "actual_label": mil(x[1]),
                 "pct": pct(x[1], x[0]), **_change(x[0], prev.get(p, (0,))[0], top)}
 

@@ -80,6 +80,7 @@ def _chapters(year: int | None) -> dict | None:
     file for the year, else estimated from the nearest year that has one; None without any file."""
     data = kapitoly.load(year) if year else None
     out = {"year": year, "estimate": False, "basis": None, "period": data and data.get("period")}
+    rozpis = data
     if data:   # the sociální fond has its own sheet; shown as a kapitola, as in estimated years
         ks = data["kapitoly"] + ([data["fond"]] if data.get("fond") else [])
     else:
@@ -87,8 +88,17 @@ def _chapters(year: int | None) -> dict | None:
         if not have or not year:
             return None
         basis = min(have, key=lambda y: (abs(y - year), -y))
-        ks = kapitoly.estimate(q.year_lines(year), kapitoly.load(basis))
+        rozpis = kapitoly.load(basis)
+        ks = kapitoly.estimate(q.year_lines(year), rozpis)
         out.update(estimate=True, basis=basis)
+    # the ukazatele each paragraf of a kapitola comes from in the rozpis (of the basis year when estimated):
+    # a paragraf can say little there (court costs booked under § 3745 veřejná zeleň in Vnitřní správa)
+    why: dict = {}
+    for k in rozpis["kapitoly"] + ([rozpis["fond"]] if rozpis.get("fond") else []):
+        for u in k["ukazatele"]:
+            for x in u["lines"]:
+                w = why.setdefault(f"{k['orj']}|{x['par'] or ''}", {})
+                w[u["name"]] = w.get(u["name"], 0.0) + abs(x["r"])
     cur: dict = {}
     pairs: dict = {}
     for k in ks:
@@ -110,7 +120,14 @@ def _chapters(year: int | None) -> dict | None:
         for par, v in parts.items():
             off = ("bez paragrafu, v GINIS chybně jako Úroky z vklad. účtu" if par == "odvod"
                    else source.official("paragraf", par) or "") if par else ""
-            cur[f"{k['orj']}|{par}"] = (v["r"], v["a"], off)
+            code = f"{k['orj']}|{par}"
+            us = sorted(why.get(code, {}), key=lambda n: -why[code][n])
+            label = ""
+            if len(us) == 1 and k["orj"] not in ("kp", "16"):    # one ukazatel: its name says more than the paragraf
+                label = us[0][:1].upper() + us[0][1:]
+            elif 1 < len(us) <= 3:
+                off = (off + ", " if off else "") + "v rozpisu: " + ", ".join(us)
+            cur[code] = (v["r"], v["a"], off, label)
             pairs.setdefault(k["orj"], set()).update((par, pol) for pol in v["items"])
     out.update(cur=cur, pairs=pairs, names={k["orj"]: k["name"] for k in ks},
                total=sum(x[0] for x in cur.values()))
