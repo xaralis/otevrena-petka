@@ -13,7 +13,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from ..web.render import tpl
-from . import names, queries as q
+from . import kapitoly, names, queries as q, source
 
 pages = APIRouter(prefix="/finance/rozpocet/nahled/{token}", include_in_schema=False)
 
@@ -132,6 +132,24 @@ def _item(par: str, item: int, ys: list[int]) -> dict | None:
     unit, fmt = ("mil. Kč", q.mil) if max(max(x["r"], x["a"]) for x in rows) >= 2000 else ("tis. Kč", q.tis)
     series, ticks = q.columns(rows, ys, 120, fmt)
     return {"item": item, "series": series, "ticks": ticks, "unit": unit, "fmt": fmt}
+
+
+@pages.get("/kapitoly", response_class=HTMLResponse)
+def chapters(request: Request, token: str, rok: str = ""):
+    """The district's own breakdown (kapitoly → závazné ukazatele), from the ekonomický odbor's
+    Čerpání rozpočtu; only for the years we have a file of (kapitoly.DIR)."""
+    base = _check(token)
+    have = kapitoly.years()
+    year = int(rok) if rok.isdigit() and int(rok) in have else (have[-1] if have else None)
+    data = kapitoly.load(year) if year else None
+    total = sum(k["r"] for k in data["kapitoly"]) if data else 0
+    if data:
+        for k in data["kapitoly"]:
+            k["pct"], k["share"] = q.pct(k["a"], k["r"]), q.share(k["r"], total)
+            k["ukazatele"] = [dict(u, pct=q.pct(u["a"], u["r"])) for u in k["ukazatele"] if u["r"] or u["a"]]
+    return _render(request, "kapitoly.html", _ctx(request, base, "kapitoly", year=year, have=have, data=data,
+                                                   total=total, label=names.PARAGRAF,
+                                                   polozka=lambda c: names.POLOZKA.get(str(c)) or source.official("polozka", c) or str(c)))
 
 
 @pages.get("/oblasti/{par}", response_class=HTMLResponse)

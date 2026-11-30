@@ -1,0 +1,46 @@
+{% extends "rozpocet/_layout.html" %}
+{% block title %}Rozpočet podle kapitol obvodu{% if year %} {{ year }}{% endif %}{% endblock %}
+{% block main %}
+<div id="vyber" style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-bottom:.8rem;scroll-margin-top:1rem">
+  {% if have %}<nav class="switch" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in have %}<a href="{{ base }}/kapitoly?rok={{ y }}#vyber"{% if y == year %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav>{% endif %}
+</div>
+<p class="rz-lead">Takhle je rozpočet členěný v materiálech pro zastupitelstvo: podle kapitol, které si obvod sám určil, a v nich podle závazných ukazatelů. Ukazatel je řádek rozpočtu, který zastupitelstvo schvaluje a který jde změnit jen rozpočtovým opatřením. Hodí se, když chcete vědět, kolik stojí konkrétní akce nebo činnost obvodu. Pro srovnání s jinými obvody a obcemi slouží <a href="{{ base }}/oblasti{% if year %}?rok={{ year }}{% endif %}">oblasti podle státní rozpočtové skladby</a>.</p>
+
+{% if not data %}
+<p class="muted">Rozpis podle kapitol zatím nemáme.</p>
+{% else %}
+<p class="note" style="margin:0 0 2.2rem">Upravený rozpočet na rok {{ year }}: {{ tis(total) }} tis. Kč, skutečnost za období {{ data.period }}. Zdroj: čerpání rozpočtu, které pro zastupitelstvo připravuje ekonomický odbor úřadu.{% if have|length < years|length %} Podle kapitol máme zatím jen rok{{ 'y' if have|length > 1 }} {{ have|join(', ') }}, ostatní roky doplníme.{% endif %}</p>
+
+<div class="rz-colhead" aria-hidden="true"><span></span><span>Rozpočet <span class="rz-unit">tis. Kč</span></span><span>Skutečnost <span class="rz-unit">tis. Kč</span></span><span>Čerpání</span></div>
+{% for k in data.kapitoly %}
+<section class="rz-g">
+  <div class="rz-gh">
+    <div><h2>{{ k.name }}</h2><p class="off">{{ 'kapitola ' ~ k.orj if k.orj != 'kp' else 'převody mezi obvodem, městem a sociálním fondem' }} · {{ k.share if k.share else '<1' }} % rozpočtu</p></div>
+    <p class="rz-num" data-u="rozpočet"><b>{{ tis(k.r) }}</b></p>
+    <p class="rz-num" data-u="skutečnost"><b>{{ tis(k.a) }}</b><span class="rz-mu"> <span class="rz-unit">tis. Kč</span></span></p>
+    <div class="rz-meter-l" style="padding-bottom:.35rem"><div class="rz-meter"><span class="rz-bar"><i style="width:{{ k.pct }}%"></i></span><span>{{ k.pct }} %</span></div></div>
+  </div>
+  <ol class="rz-rows">
+    {% for u in k.ukazatele %}
+    <li class="rz-r">
+      <p>{{ u.name[:1]|upper ~ u.name[1:] }}</p>
+      <p class="rz-num" data-u="rozpočet">{{ tis(u.r) }}</p>
+      <p class="rz-num" data-u="skutečnost">{{ tis(u.a) }}</p>
+      {% if u.lines|length > 1 or (u.lines and u.lines[0].name != u.name) %}
+      <details class="rz-rozpis"><summary>rozpis ({{ u.lines|length }})</summary>
+        <div class="rz-items-wrap"><table class="ledger"><thead><tr><th scope="col">Řádek</th><th scope="col">Účel (§)</th><th scope="col">Druh (položka)</th><th scope="col" class="num-cell">Rozpočet</th><th scope="col" class="num-cell">Skutečnost</th></tr></thead><tbody>
+        {% for x in u.lines if x.r or x.a %}<tr><td>{{ x.name }}</td><td><a href="{{ base }}/oblasti/{{ x.par }}?rok={{ year }}">{{ label.get(x.par, x.par) }}</a> <span class="off">{{ x.par }}</span></td><td>{{ polozka(x.pol) if x.pol else '' }}</td><td class="num-cell">{{ tis(x.r) }}</td><td class="num-cell">{{ tis(x.a) }}</td></tr>{% endfor %}
+        </tbody></table></div>
+      </details>
+      {% elif u.lines %}
+      <p class="rz-rozpis off">{{ label.get(u.lines[0].par, u.lines[0].par) }} ({{ u.lines[0].par }}){% if u.lines[0].pol %}, {{ polozka(u.lines[0].pol) }}{% endif %}</p>
+      {% endif %}
+      <div class="rz-meter"><span class="rz-bar thin"><i style="width:{{ u.pct }}%"></i></span><span style="font-size:.85rem;color:var(--ink-2)">{{ u.pct ~ ' %' if u.r else '–' }}</span></div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}
+<p class="note">Kapitoly a závazné ukazatele si určuje obvod sám a mohou se rok od roku měnit. Jeden ukazatel může spadat pod víc paragrafů státní skladby a jeden paragraf pod víc kapitol, proto se oba pohledy nedají jednoduše převést jeden na druhý. Rozklikávací rozpočet města kapitoly neukazuje, údaje jsou z podkladů ekonomického odboru.</p>
+{% endif %}
+{% endblock %}

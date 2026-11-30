@@ -210,3 +210,47 @@ def test_columns_fill_missing_years_and_round_the_axis():
     assert series[2]["r_h"] == 110 and series[1]["r_h"] == 0 and ticks[-1]["pos"] == 120
     _, ticks = queries.columns([{"year": 2024, "r": 14800.0, "a": 10400.0}], [2024], 220)
     assert [t["label"] for t in ticks] == ["0", "5,0", "10,0", "15,0"]    # the oblast chart, mil. Kč
+
+
+# --- kapitoly obvodu ---------------------------------------------------------------------------
+
+def _uk(name, r, lines=()):
+    return {"name": name, "r": r, "a": 0.0, "lines": [{"name": n, "par": "3631", "pol": 5169, "org": 1, "r": v, "a": 0.0}
+                                                      for n, v in lines]}
+
+
+def test_kapitoly_fold_parts_into_their_total():
+    from petka.rozpocet import kapitoly
+    uks = [_uk("osvětlení a výzdoba", 740.0), _uk("běžné výdaje", 495.0, [("služby", 495.0)]),
+           _uk("kapitálové výdaje", 245.0, [("kapitálové výdaje", 245.0)]), _uk("veřejná služba", 20.0, [("x", 20.0)])]
+    out = kapitoly._nest(uks)
+    assert [u["name"] for u in out] == ["osvětlení a výzdoba", "veřejná služba"]
+    assert [x["name"] for x in out[0]["lines"]] == ["běžné výdaje: služby", "kapitálové výdaje"]
+    data = {"kapitoly": [{"orj": "15", "r": 760.0, "ukazatele": out}]}
+    assert kapitoly.check(data) == []
+    data["kapitoly"][0]["r"] = 800.0
+    assert kapitoly.check(data) == ["kapitola 15: ukazatele 760.0 ≠ 800.0"]
+
+
+def test_kapitoly_without_a_total_stay_apart():
+    from petka.rozpocet import kapitoly
+    uks = [_uk("dopravní hřiště", 1000.0), _uk("chodníkové hry", 460.0, [("služby", 460.0)])]
+    assert len(kapitoly._nest(uks)) == 2
+
+
+def test_kapitoly_page(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from petka.rozpocet import kapitoly, queries
+    from petka.web.app import app
+    kapitoly.save({"year": 2025, "period": "leden-prosinec 2025", "kapitoly": [
+        {"orj": "15", "name": "Životní prostředí", "r": 760.0, "a": 500.0,
+         "ukazatele": kapitoly._nest([_uk("osvětlení a výzdoba (test)", 740.0), _uk("běžné výdaje", 495.0, [("služby", 495.0)]),
+                                      _uk("kapitálové výdaje", 245.0, [("stavby", 245.0)]), _uk("veřejná služba", 20.0, [("x", 20.0)])])}]},
+        tmp_path)
+    monkeypatch.setattr(kapitoly, "DIR", tmp_path)
+    monkeypatch.setattr(queries, "years", lambda unit=None: [{"year": y, "as_of": dt.date(y, 12, 31)} for y in (2024, 2025, 2026)])
+    monkeypatch.setenv("ROZPOCET_NAHLED_TOKEN", "a" * 24)
+    html = TestClient(app).get("/finance/rozpocet/nahled/" + "a" * 24 + "/kapitoly").text
+    assert "Životní prostředí" in html and "Osvětlení a výzdoba (test)" in html and "rozpis (2)" in html
+    assert "Podle kapitol máme zatím jen rok 2025" in html
+    assert "/oblasti/3631?rok=2025" in html

@@ -1,0 +1,167 @@
+"""Rozpočet podle kapitol obvodu: the district's own breakdown next to the state one.
+
+MO V budgets its expenditure in kapitoly (ORJ: 14 vnitřní správa, 15 životní prostředí,
+27 doprava, 33, 34, 98 rezervy, konsolidační převody), and within each in závazné ukazatele,
+the lines the zastupitelstvo approves and only a rozpočtové opatření may change. The city's
+rozklikávací rozpočet (GORDIC) cannot show either (ekonomický odbor ÚMO V, 18. 11. 2026), so
+they come from the monthly "Čerpání rozpočtu" the odbor prepares for the council: an .xls with
+one sheet per kapitola group, each row a ukazatel or a line of its rozpis with §, Pol, ZJ, Uz,
+ORJ, Org, aktuální rozpočet (tis. Kč) and čerpání (Kč).
+
+The sheet has no column that says which row is a ukazatel; the layout does:
+  bold, starting with a number   kapitola ("15 životní prostředí"), or "konsolidační převody"
+  plain, not indented             závazný ukazatel
+  italic or indented              rozpis of the ukazatel above (subtotals and lines)
+A line is a row with a paragraf. `parse` keeps only what the site shows (no internal notes
+from the first columns) and writes data/rozpocet/kapitoly/<rok>.json, which the pages read.
+"""
+
+import json
+import re
+from pathlib import Path
+
+DIR = Path(__file__).resolve().parents[3] / "data" / "rozpocet" / "kapitoly"
+SKIP = re.compile(r"^(str\.?\s*\d+|výdaje|výdaje celkem.*)$", re.I)
+KAPITOLA = re.compile(r"^(\d{1,3})\s+(.+)$")
+
+
+def _clean(s) -> str:
+    s = re.sub(r"\s+", " ", str(s)).strip()
+    return re.sub(r"^[-–]\s*", "", s).strip()
+
+
+def _num(v) -> float:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _par(v) -> str | None:
+    m = re.search(r"\b(\d{4})\b", str(v).replace(".0", ""))
+    return m.group(1) if m else None
+
+
+def _int(v) -> int | None:
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
+def _columns(sheet) -> dict | None:
+    head = [str(c.value).strip() for c in sheet.row(0)]
+    col = {h: i for i, h in enumerate(head) if h in ("Výdaje", "§", "Pol", "Org")}
+    budget = [i for i, h in enumerate(head) if h.startswith("Aktuální rozpočet")]
+    spent = [i for i, h in enumerate(head) if h.startswith("Čerpání rozpočtu")]
+    if len(col) < 4 or not budget or not spent:
+        return None
+    m = re.search(r"(\d{4})\s*$", head[budget[-1]])
+    period = re.sub(r"\s+", " ", head[spent[-1]]).split("období")[-1].strip()
+    return {**col, "r": budget[-1], "a": spent[-1], "year": int(m.group(1)) if m else None, "period": period}
+
+
+def parse(path: str | Path) -> dict:
+    """The expenditure sheets of one "Čerpání rozpočtu" file as kapitoly → ukazatele → lines.
+    Amounts in tis. Kč (čerpání converted from Kč)."""
+    import xlrd
+    book = xlrd.open_workbook(str(path), formatting_info=True)
+    kapitoly, year, period = [], None, ""
+    for sheet in book.sheets():
+        if not sheet.name.lower().startswith("výdaje"):
+            continue
+        c = _columns(sheet)
+        if not c:
+            continue
+        year, period = year or c["year"], period or c["period"]
+        kap = uk = None
+        for r in range(1, sheet.nrows):
+            name = _clean(sheet.cell_value(r, c["Výdaje"]))
+            if not name or SKIP.match(name):
+                continue
+            xf = book.xf_list[sheet.cell_xf_index(r, c["Výdaje"])]
+            font = book.font_list[xf.font_index]
+            par = _par(sheet.cell_value(r, c["§"]))
+            amt = {"r": round(_num(sheet.cell_value(r, c["r"])), 3),
+                   "a": round(_num(sheet.cell_value(r, c["a"])) / 1000, 3)}
+            if font.weight >= 700:
+                m = KAPITOLA.match(name)
+                if m:
+                    kap = {"orj": m.group(1), "name": m.group(2)[:1].upper() + m.group(2)[1:], **amt, "ukazatele": []}
+                elif name.lower().startswith("konsolidační převody"):
+                    kap = {"orj": "kp", "name": "Konsolidační převody", **amt, "ukazatele": []}
+                else:
+                    continue
+                kapitoly.append(kap)
+                uk = None
+                continue
+            if kap is None:
+                continue
+            line = ({"name": name, "par": par, "pol": _int(sheet.cell_value(r, c["Pol"])),
+                     "org": _int(sheet.cell_value(r, c["Org"])), **amt} if par else None)
+            if not font.italic and not xf.alignment.indent_level:
+                uk = {"name": name, **amt, "lines": [line] if line else []}
+                kap["ukazatele"].append(uk)
+            elif uk is not None and line:
+                uk["lines"].append(line)
+    for k in kapitoly:
+        k["ukazatele"] = _nest(k["ukazatele"])
+    kapitoly = [k for k in kapitoly if k["r"] or k["a"] or k["ukazatele"]]
+    return {"year": year, "period": period, "kapitoly": kapitoly}
+
+
+def _nest(ukazatele: list[dict]) -> list[dict]:
+    """Some ukazatele are split into parts that look like ukazatele too (plain, not indented),
+    e.g. "osvětlení a výzdoba" 740 = "běžné výdaje" 495 + "kapitálové výdaje" 245. A row without
+    lines whose amount the rows right after it add up to exactly is their total: fold them in."""
+    out, i = [], 0
+    while i < len(ukazatele):
+        u = ukazatele[i]
+        j, s = i + 1, 0.0
+        if not u["lines"] and u["r"]:
+            while j < len(ukazatele) and s < u["r"] - 0.001:
+                s += ukazatele[j]["r"]
+                j += 1
+        if j > i + 1 and abs(s - u["r"]) < 0.001:
+            for part in ukazatele[i + 1:j]:
+                u["lines"] += [{**x, "name": f"{part['name']}: {x['name']}" if x["name"] != part["name"] else x["name"]}
+                               for x in part["lines"]]
+            out.append(u)
+            i = j
+        else:
+            out.append(u)
+            i += 1
+    return out
+
+
+def check(data: dict, tolerance: float = 0.5) -> list[str]:
+    """Where the parts don't add up to the whole (tis. Kč): a sign the layout was misread."""
+    out = []
+    for k in data["kapitoly"]:
+        s = sum(u["r"] for u in k["ukazatele"])
+        if abs(s - k["r"]) > tolerance:
+            out.append(f"kapitola {k['orj']}: ukazatele {s:.1f} ≠ {k['r']:.1f}")
+        for u in k["ukazatele"]:
+            s = sum(x["r"] for x in u["lines"])
+            if u["lines"] and abs(s - u["r"]) > tolerance:
+                out.append(f"kapitola {k['orj']} / {u['name']}: řádky {s:.1f} ≠ {u['r']:.1f}")
+    return out
+
+
+def save(data: dict, directory: Path | None = None) -> Path:
+    directory = directory or DIR
+    directory.mkdir(parents=True, exist_ok=True)
+    p = directory / f"{data['year']}.json"
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+    return p
+
+
+def years(directory: Path | None = None) -> list[int]:
+    directory = directory or DIR
+    return sorted(int(p.stem) for p in directory.glob("*.json") if p.stem.isdigit())
+
+
+def load(year: int, directory: Path | None = None) -> dict | None:
+    directory = directory or DIR
+    p = directory / f"{year}.json"
+    return json.loads(p.read_text()) if p.exists() else None
