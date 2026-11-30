@@ -111,6 +111,8 @@ def _chapters(year: int | None) -> dict | None:
             shown = [p for p in order if p != "odvod"]
             off = ", ".join(shown[:4]) + (" a další" if len(shown) > 4 else "")
             off = ("paragraf " if len(shown) == 1 else "paragrafy ") + off if shown else "bez paragrafu"
+            if "odvod" in order and not shown:   # the waste-fee transfer: § 6330 in the rozpis, none in the city's data
+                off = "paragraf 6330, v datech města bez paragrafu"
             code = f"{k['orj']}|{name}"
             r, a = cur.get(code, (0.0, 0.0))[:2]
             cur[code] = (r + u["r"], a + u["a"], off, name[:1].upper() + name[1:],
