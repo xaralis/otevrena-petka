@@ -211,8 +211,8 @@ def estimate(lines: list[dict], basis: dict) -> list[dict]:
     sociální fond's spending (not the transfer into it), so the fund is its own kapitola here. In 2025 only 7 of 200 pairs
     sat in more than one kapitola (about 2 % of the budget), so the split is a close guess for
     nearby years, not the zastupitelstvo's figures. lines: [{par, pol, r, a}] in tis. Kč.
-    Each kapitola also gets "parts": its share of each paragraf, by položka, for the breakdown
-    (ukazatele can't be estimated: new ones each year share paragrafy with old ones)."""
+    Each kapitola also gets "parts" (its share of each paragraf, by položka) and "ukazatele" with
+    the basis year's names, split the same way: a guess, as ukazatele change from year to year."""
     groups = basis["kapitoly"] + ([basis["fond"]] if basis.get("fond") else [])
     names = {k["orj"]: k["name"] for k in groups}
     by_pair: dict = {}
@@ -221,19 +221,19 @@ def estimate(lines: list[dict], basis: dict) -> list[dict]:
         for u in k["ukazatele"]:
             for x in u["lines"]:
                 w = abs(x["r"]) or abs(x["a"]) or 0.001
-                by_pair.setdefault((x["par"], x["pol"]), {}).setdefault(k["orj"], 0.0)
-                by_pair[(x["par"], x["pol"])][k["orj"]] += w
-                by_par.setdefault(x["par"], {}).setdefault(k["orj"], 0.0)
-                by_par[x["par"]][k["orj"]] += w
+                for d, key in ((by_pair, (x["par"], x["pol"])), (by_par, x["par"])):
+                    d.setdefault(key, {}).setdefault((k["orj"], u["name"]), 0.0)
+                    d[key][(k["orj"], u["name"])] += w
     out: dict = {}
     for x in lines:
         par = str(x["par"])
-        if par in ("odvod", "6330") and "kp" in names:
-            split = {"kp": 1.0}
+        if par == "odvod":     # the waste-fee transfer: in the rozpis § 6330, položka 5347
+            split = by_pair.get(("6330", 5347)) or {("kp" if "kp" in names else "?", "odvod městu z poplatku za odpad"): 1.0}
         else:
-            split = by_pair.get((par, x["pol"])) or by_par.get(par) or {"?": 1.0}
+            split = (by_pair.get((par, x["pol"])) or by_par.get(par)
+                     or {("kp", "převody vlastním fondům") if par == "6330" and "kp" in names else ("?", ""): 1.0})
         total = sum(split.values())
-        for orj, w in split.items():
+        for (orj, uname), w in split.items():
             k = out.setdefault(orj, {"orj": orj, "name": names.get(orj, "Nezařazeno"), "r": 0.0, "a": 0.0, "ukazatele": []})
             r, a = x["r"] * w / total, x["a"] * w / total
             k["r"] += r
@@ -244,5 +244,13 @@ def estimate(lines: list[dict], basis: dict) -> list[dict]:
             item = part["items"].setdefault(x["pol"], {"r": 0.0, "a": 0.0})
             item["r"] += r
             item["a"] += a
+            # the ukazatel of the basis year (for "?" the paragraf): lines as in a rozpis
+            u = k.setdefault("_u", {}).setdefault(uname or par, {})
+            line = u.setdefault((par, x["pol"]), {"name": "", "par": par, "pol": x["pol"], "r": 0.0, "a": 0.0})
+            line["r"] += r
+            line["a"] += a
+    for k in out.values():
+        k["ukazatele"] = [{"name": n, "r": sum(x["r"] for x in ls.values()), "a": sum(x["a"] for x in ls.values()),
+                           "lines": list(ls.values())} for n, ls in k.pop("_u", {}).items()]
     order = [k["orj"] for k in groups] + ["?"]
     return [out[o] for o in order if o in out and (abs(out[o]["r"]) >= 0.5 or abs(out[o]["a"]) >= 0.5)]

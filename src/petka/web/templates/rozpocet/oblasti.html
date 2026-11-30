@@ -89,7 +89,7 @@
 
 {% endif %}
 {% endif %}
-{% if clen and chapters %}<p class="note">Kapitoly si určuje obvod sám a mohou se rok od roku měnit. V kapitole ukazujeme účely (paragrafy státní skladby), na které jde její rozpočet. Jeden účel může spadat pod víc kapitol, proto se kapitoly s oblastmi nedají jednoduše převést jedny na druhé. Pro srovnání s jinými obvody a obcemi slouží členění <a href="{{ base }}/oblasti?rok={{ year }}">podle oblastí</a>.</p>{% endif %}
+{% if clen and chapters %}<p class="note">Kapitoly si určuje obvod sám a mohou se rok od roku měnit. U každého ukazatele šedě uvádíme paragrafy státní skladby, na které ho úřad účtuje. Jeden ukazatel může spadat pod víc paragrafů a jeden paragraf pod víc kapitol, proto se kapitoly s oblastmi nedají jednoduše převést jedny na druhé. Pro srovnání s jinými obvody a obcemi slouží členění <a href="{{ base }}/oblasti?rok={{ year }}">podle oblastí</a>.</p>{% endif %}
 {% if not clen %}<p class="note">Oblasti jsou oddíly a účely paragrafy státní rozpočtové skladby (vyhláška č. 412/2021 Sb.), stejné pro každou obec v Česku. Oblasti pod 1 % rozpočtu jsou sloučené v Ostatních. Srozumitelné názvy jsme doplnili my, úřední jsou šedě. V materiálech pro zastupitelstvo je rozpočet tříděný jinak, podle <a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly">kapitol obvodu</a> (dokumenty na <a href="https://pardubice.eu/rozpocet-mo5">webu obvodu</a>).</p>
 <p class="note">Odvod a převody městu: obvod posílá městu podíl z vybraného místního poplatku za komunální odpad (konsolidační převod mezi obvodem a městem). Rozklikávací rozpočet města ho chybně vede mezi výdaji veřejné správy jako „Úroky z vklad. účtu“. Ve skutečnosti nejde o výdaj na chod obvodu, ale o odvod části vybraných příjmů.</p>{% endif %}
 {% endblock %}

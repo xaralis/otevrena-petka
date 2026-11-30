@@ -75,12 +75,12 @@ def _clen(request: Request) -> str:
 
 
 def _chapters(year: int | None) -> dict | None:
-    """The year split by kapitola and paragraf, as group() reads it: {"cur": {"<orj>|<par>": (r, a,
-    official)}, "names": {orj: name}, "pairs": {orj: {(par, pol)}}, ...}. From the ekonomický odbor's
-    file for the year, else estimated from the nearest year that has one; None without any file."""
+    """The year split by kapitola and závazný ukazatel, as group() reads it: {"cur": {"<orj>|<ukazatel>":
+    (r, a, paragrafy, name, main paragraf)}, "names": {orj: name}, "pairs": {orj: {(par, pol)}},
+    "by_par": {par: {orj: r}}, ...}. From the ekonomický odbor's file for the year, else estimated
+    from the nearest year that has one (ukazatele named as there); None without any file."""
     data = kapitoly.load(year) if year else None
     out = {"year": year, "estimate": False, "basis": None, "period": data and data.get("period")}
-    rozpis = data
     if data:   # the sociální fond has its own sheet; shown as a kapitola, as in estimated years
         ks = data["kapitoly"] + ([data["fond"]] if data.get("fond") else [])
     else:
@@ -88,48 +88,34 @@ def _chapters(year: int | None) -> dict | None:
         if not have or not year:
             return None
         basis = min(have, key=lambda y: (abs(y - year), -y))
-        rozpis = kapitoly.load(basis)
-        ks = kapitoly.estimate(q.year_lines(year), rozpis)
+        ks = kapitoly.estimate(q.year_lines(year), kapitoly.load(basis))
         out.update(estimate=True, basis=basis)
-    # the ukazatele each paragraf of a kapitola comes from in the rozpis (of the basis year when estimated):
-    # a paragraf can say little there (court costs booked under § 3745 veřejná zeleň in Vnitřní správa)
-    why: dict = {}
-    for k in rozpis["kapitoly"] + ([rozpis["fond"]] if rozpis.get("fond") else []):
-        for u in k["ukazatele"]:
-            for x in u["lines"]:
-                w = why.setdefault(f"{k['orj']}|{x['par'] or ''}", {})
-                w[u["name"]] = w.get(u["name"], 0.0) + abs(x["r"])
     cur: dict = {}
     pairs: dict = {}
+    by_par: dict = {}
     for k in ks:
-        if data:
-            parts = {}
-            for u in k["ukazatele"]:
-                for x in u["lines"]:
-                    v = parts.setdefault(x["par"] or "", {"r": 0.0, "a": 0.0, "items": {}})
-                    v["r"] += x["r"]
-                    v["a"] += x["a"]
-                    v["items"].setdefault(x["pol"], 0)
-            rest = (k["r"] - sum(v["r"] for v in parts.values()), k["a"] - sum(v["a"] for v in parts.values()))
-            if abs(rest[0]) >= 50 or abs(rest[1]) >= 50:   # more than rounding in the file: keep the kapitola's total
-                v = parts.setdefault("", {"r": 0.0, "a": 0.0, "items": {}})
-                v["r"] += rest[0]
-                v["a"] += rest[1]
-        else:
-            parts = k.get("parts", {})
-        for par, v in parts.items():
-            off = ("bez paragrafu, v GINIS chybně jako Úroky z vklad. účtu" if par == "odvod"
-                   else source.official("paragraf", par) or "") if par else ""
-            code = f"{k['orj']}|{par}"
-            us = sorted(why.get(code, {}), key=lambda n: -why[code][n])
-            label = ""
-            if len(us) == 1 and k["orj"] not in ("kp", "16"):    # one ukazatel: its name says more than the paragraf
-                label = us[0][:1].upper() + us[0][1:]
-            elif 1 < len(us) <= 3:
-                off = (off + ", " if off else "") + "v rozpisu: " + ", ".join(us)
-            cur[code] = (v["r"], v["a"], off, label)
-            pairs.setdefault(k["orj"], set()).update((par, pol) for pol in v["items"])
-    out.update(cur=cur, pairs=pairs, names={k["orj"]: k["name"] for k in ks},
+        for u in k["ukazatele"]:
+            pars: dict = {}
+            for x in u["lines"]:
+                par = x["par"] or ""
+                pars[par] = pars.get(par, 0.0) + abs(x["r"]) + abs(x["a"]) / 1000
+                pairs.setdefault(k["orj"], set()).add((par, x["pol"]))
+                by_par.setdefault(par, {}).setdefault(k["orj"], 0.0)
+                by_par[par][k["orj"]] += x["r"]
+            if abs(u["r"]) < 0.5 and abs(u["a"]) < 0.5:
+                continue
+            order = sorted((p for p in pars if p), key=lambda p: -pars[p])
+            name = u["name"]
+            if not name or name.isdigit():    # estimated, unknown to the rozpis: by its paragraf
+                name = names.PARAGRAF.get(name) or source.official("paragraf", name) or name or "bez paragrafu"
+            shown = [p for p in order if p != "odvod"]
+            off = ", ".join(shown[:4]) + (" a další" if len(shown) > 4 else "")
+            off = ("paragraf " if len(shown) == 1 else "paragrafy ") + off if shown else "bez paragrafu"
+            code = f"{k['orj']}|{name}"
+            r, a = cur.get(code, (0.0, 0.0))[:2]
+            cur[code] = (r + u["r"], a + u["a"], off, name[:1].upper() + name[1:],
+                          order[0] if len(order) == 1 else "")   # links to the paragraf only when it has one
+    out.update(cur=cur, pairs=pairs, by_par=by_par, names={k["orj"]: k["name"] for k in ks},
                total=sum(x[0] for x in cur.values()))
     return out
 
@@ -263,8 +249,7 @@ def area(request: Request, token: str, par: str, rok: str = "", polozka: str = "
     in_kap = []        # kapitoly the paragraf falls under this year, biggest first
     if _clen(request) and (ch := _chapters(year)):
         heading = _kap_heading(ch["names"])
-        in_kap = sorted(({"orj": c.split("|")[0], "name": heading(c.split("|")[0])[0], "r": x[0]}
-                         for c, x in ch["cur"].items() if c.split("|")[1] == par and (x[0] or x[1])),
+        in_kap = sorted(({"orj": o, "name": heading(o)[0], "r": r} for o, r in ch["by_par"].get(par, {}).items()),
                         key=lambda x: -x["r"])
     return _render(request, "oblast.html", _ctx(
         request, base, "oblasti", year=year, par=par, label=names.PARAGRAF.get(par, official or par),

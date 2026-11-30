@@ -55,7 +55,7 @@
 {% include "rozpocet/_kapitoly_chybi.html" %}
 {% else %}
 {% set gt = gtotal if clen else v.revised %}{% set noun = 'kapitolu' if clen else 'oblast' %}
-{% if clen %}<p class="rz-lead">Kapitoly obvodu, jak je rozpočet členěný v materiálech pro zastupitelstvo. Klikněte na kapitolu a uvidíte účely, na které jdou její peníze, i jednotlivé faktury.</p>
+{% if clen %}<p class="rz-lead">Kapitoly obvodu, jak je rozpočet členěný v materiálech pro zastupitelstvo. Klikněte na kapitolu a uvidíte její závazné ukazatele.</p>
 {% else %}<p class="rz-lead">Oblasti podle státní rozpočtové skladby, stejné pro každou obec, takže se dají srovnávat s jinými obvody. Klikněte na oblast a uvidíte konkrétní účely i jednotlivé faktury.</p>{% endif %}
 <div style="overflow-x:auto">
 <table class="ledger rz-ov">
