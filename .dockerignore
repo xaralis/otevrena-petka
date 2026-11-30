@@ -6,3 +6,4 @@ data/opendata
 tests
 **/__pycache__
 .git
+deploy

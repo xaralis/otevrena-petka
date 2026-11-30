@@ -1,0 +1,13 @@
+# Jobs of Otevřená Pětka: what runs when and with which command. A kustomize base without a
+# namespace, secrets or hostnames; the cluster (homelab, k8s/apps/otevrena-petka) pulls it as a
+# remote resource pinned to the same commit as the image and supplies the rest:
+#   - image `app-image` (replaced by the overlay's `images:`), ConfigMap `app-env`
+#   - Secrets by name: db (password), app (ANTHROPIC_API_KEY, KUMA_PUSH_URL), sentry (dsn),
+#     ndic (url, user, password; optional), vapid (public-key, private-key)
+#   - PVC `data` (mounted at /data), Service `db` (Postgres on 5432)
+# Every CronJob here has a row in docs/DATA-SOURCES.md, section Joby (tests/test_deploy.py).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cronjobs.yaml
+  - parkovani-obsazenost.yaml
