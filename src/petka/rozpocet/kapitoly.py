@@ -108,32 +108,36 @@ def _columns(sheet) -> dict | None:
     return {**col, "r": budget[-1], "a": spent[-1], "year": int(m.group(1)) if m else None, "period": period}
 
 
-def _leaves(lines: list[dict]) -> list[dict]:
+def _leaves(lines: list[dict], total: float | None = None) -> list[dict]:
     """Lines of a ukazatel without the subtotals: older files give § also to the ukazatel's own row
     and to subtotals ("PHM" 80 over "PHM auto" 30 and "PHM technika" 50). A line is a subtotal when
-    the lines right after it, all deeper in the layout (indent, italic), add up to it exactly, in
-    rozpočet and čerpání both; repeated, so that
-    subtotals of subtotals go too."""
+    the lines right after it (with no row between that has no §), all deeper in the layout (indent,
+    italic, a leading dash), add up to it exactly, in rozpočet and čerpání both; repeated, so that
+    subtotals of subtotals go too. Where the layout doesn't show the depth and the lines still add up
+    to more than the ukazatel (total), the depth is not required, one subtotal at a time."""
     lines = list(lines)
     rows = {x["_r"] for x in lines}
-    while True:
-        drop = None
+
+    def subtotal(deeper: bool):
         for i, x in enumerate(lines):
             if not x["r"]:
                 continue
             r = a = 0.0
             j = i + 1
-            while (j < len(lines) and r < x["r"] - 0.0005 and lines[j]["_d"] > x["_d"]
-                   and set(range(lines[j - 1]["_r"] + 1, lines[j]["_r"])) <= rows):   # no row between without a §
+            while (j < len(lines) and r < x["r"] - 0.0005 and (lines[j]["_d"] > x["_d"] or not deeper)
+                   and set(range(lines[j - 1]["_r"] + 1, lines[j]["_r"])) <= rows):
                 r += lines[j]["r"]
                 a += lines[j]["a"]
                 j += 1
-            if j > i + 1 and abs(r - x["r"]) < 0.0005 and abs(a - x["a"]) < 0.005:
-                drop = i
-                break
-        if drop is None:
-            return [{k: v for k, v in x.items() if k not in ("_d", "_r")} for x in lines]
-        del lines[drop]
+            if j > i + (1 if deeper else 2) and abs(r - x["r"]) < 0.0005 and abs(a - x["a"]) < 0.005:
+                return i
+        return None
+
+    while (i := subtotal(True)) is not None:
+        del lines[i]
+    while total is not None and sum(x["r"] for x in lines) > total + 0.5 and (i := subtotal(False)) is not None:
+        del lines[i]
+    return [{k: v for k, v in x.items() if k not in ("_d", "_r")} for x in lines]
 
 
 def parse(path: str | Path) -> dict:
@@ -182,8 +186,8 @@ def parse(path: str | Path) -> dict:
                 uk["lines"].append(line)
     for k in kapitoly:
         for u in k["ukazatele"]:
-            u["lines"] = _leaves(u["lines"])
-        k["ukazatele"] = _nest(k["ukazatele"])
+            u["lines"] = _leaves(u["lines"], u["r"])
+        k["ukazatele"] = _nest(k["ukazatele"], k["r"])
     kapitoly = [k for k in kapitoly if k["r"] or k["a"] or k["ukazatele"]]
     fond = next((_fund(sh) for sh in sheets if sh.name.lower().startswith("sociální fond")), None)
     return {"year": year, "period": period, "kapitoly": kapitoly, **({"fond": fond} if fond else {})}
@@ -223,36 +227,45 @@ def _fund(sheet) -> dict | None:
     return fund
 
 
-def _nest(ukazatele: list[dict]) -> list[dict]:
+def _nest(ukazatele: list[dict], total: float | None = None) -> list[dict]:
     """Some ukazatele are split into parts that look like ukazatele too (plain, not indented),
     e.g. "osvětlení a výzdoba" 740 = "běžné výdaje" 495 + "kapitálové výdaje" 245. A row without
-    lines whose amount the rows right after it add up to exactly is their total: fold them in."""
-    out, i = [], 0
-    while i < len(ukazatele):
-        u = ukazatele[i]
-        j, s = i + 1, 0.0
-        own = len(u["lines"]) == 1 and u["lines"][0]["name"] == u["name"]   # older files: the row has a § too
-        if (not u["lines"] or own) and u["r"]:
-            while j < len(ukazatele) and s < u["r"] - 0.001:
-                s += ukazatele[j]["r"]
-                j += 1
-        parts = ukazatele[i + 1:j]
-        if own:   # a ukazatel of its own may just happen to equal the next ones (dotace 15 = 10 + 5):
-            # its parts must have its paragraf and add up in čerpání too
-            par = u["lines"][0]["par"]
-            own = (len(parts) > 1 and all(x["par"] == par for p in parts for x in p["lines"]) and all(p["lines"] for p in parts)
-                   and abs(sum(p["a"] for p in parts) - u["a"]) < 0.005)
-        if j > i + 1 and abs(s - u["r"]) < 0.001 and (own or not u["lines"]):
+    lines whose amount the rows right after it add up to exactly is their total: fold them in.
+    In older files the total row has a § too; then the parts must be two or more, add up in
+    čerpání as well and share its paragraf, so that a ukazatel that just happens to equal the next
+    ones stays (dotace 15 = 10 + 5). If the ukazatele still add up to more than the kapitola
+    (total), parts over several paragrafy fold too ("pojištění" = sociální + zdravotní + ostatní)."""
+    def fold(items, same_par):
+        out, i = [], 0
+        while i < len(items):
+            u = items[i]
+            j, s = i + 1, 0.0
+            own = len(u["lines"]) == 1 and u["lines"][0]["name"] == u["name"]
+            if (not u["lines"] or own) and u["r"]:
+                while j < len(items) and s < u["r"] - 0.001:
+                    s += items[j]["r"]
+                    j += 1
+            parts = items[i + 1:j]
             if own:
-                u["lines"] = []
-            for part in ukazatele[i + 1:j]:
-                u["lines"] += [{**x, "name": f"{part['name']}: {x['name']}" if x["name"] != part["name"] else x["name"]}
-                               for x in part["lines"]]
-            out.append(u)
-            i = j
-        else:
-            out.append(u)
-            i += 1
+                par = u["lines"][0]["par"]
+                own = (len(parts) > 1 and all(p["lines"] for p in parts)
+                       and (not same_par or all(x["par"] == par for p in parts for x in p["lines"]))
+                       and abs(sum(p["a"] for p in parts) - u["a"]) < 0.005)
+            if j > i + 1 and abs(s - u["r"]) < 0.001 and (own or not u["lines"]):
+                u = {**u, "lines": [] if own else list(u["lines"])}
+                for part in parts:
+                    u["lines"] += [{**x, "name": f"{part['name']}: {x['name']}" if x["name"] != part["name"] else x["name"]}
+                                   for x in part["lines"]]
+                out.append(u)
+                i = j
+            else:
+                out.append(u)
+                i += 1
+        return out
+
+    out = fold(ukazatele, True)
+    if total is not None and sum(u["r"] for u in out) > total + 0.5:
+        out = fold(out, False)
     return out
 
 
