@@ -1,0 +1,160 @@
+{
+ "notice_id": "mo5-15898",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T17:25:04+00:00",
+ "source": {
+  "title": "Oznámení o zveřejnění návrhu rozpočtu MO Pardubice V na r. 2027, o možnosti nahlédnout do návrhu a o termínu a místu pro podání připomínek k návrhu",
+  "url": "https://pardubice.eu/uredni-deska/obvody?id=15898",
+  "board": "mo5",
+  "mo5": true
+ },
+ "cluster": "rozpocet",
+ "headline": "Návrh rozpočtu Pardubic V na rok 2027: písemné připomínky můžete podat do 15. 12.",
+ "summary": "Městský obvod Pardubice V zveřejnil návrh svého rozpočtu na rok 2027 se dvěma přílohami. V tištěné podobě si ho můžete prohlédnout na úřadě obvodu v Češkově ulici 22. Písemné připomínky tam lze podat do 15. 12. 2026, případně je můžete říct ústně 16. 12. 2026 na jednání zastupitelstva obvodu v sále KD Dukla.",
+ "where": "Úřad městského obvodu Pardubice V, Češkova 22, kancelář č. 206 (1. patro)",
+ "period": {
+  "from": null,
+  "to": "2026-12-15",
+  "text": "Písemné připomínky do 15. 12. 2026, ústně na zastupitelstvu 16. 12. 2026"
+ },
+ "action": {
+  "what": "Podat připomínky k návrhu rozpočtu na rok 2027",
+  "deadline": "2026-12-15",
+  "how": "Písemně na ekonomickém odboru úřadu obvodu, Češkova 22, kancelář č. 206 (1. patro), do 15. 12. 2026. Případně ústně na jednání zastupitelstva obvodu 16. 12. 2026 v sále KD Dukla."
+ },
+ "affects": "Obyvatel městského obvodu Pardubice V, kteří se chtějí vyjádřit k tomu, jak bude obvod v roce 2027 hospodařit.",
+ "facts": [
+  {
+   "label": "Co je zveřejněno",
+   "value": "Návrh rozpočtu obvodu na rok 2027 a dvě přílohy"
+  },
+  {
+   "label": "Kde nahlédnout",
+   "value": "Češkova 22, ekonomický odbor, kancelář č. 206 (1. patro)"
+  },
+  {
+   "label": "Písemné připomínky",
+   "value": "do 15. 12. 2026"
+  },
+  {
+   "label": "Jednání zastupitelstva",
+   "value": "16. 12. 2026, sál KD Dukla"
+  },
+  {
+   "label": "Na internetu",
+   "value": "pardubice.eu/rozpocet-mo5"
+  }
+ ],
+ "signs": [],
+ "places": [
+  "Češkova 22"
+ ],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": null,
+ "parking": null,
+ "visual_plan": "Výrazně ukázat termín 15. 12. a jednání 16. 12. na jednoduché časové ose, doplnit bod na mapě u Češkovy 22. Graf výdajů nelze udělat, protože příloha neobsahuje čísla z rozpočtu.",
+ "reviewer_notes": "1) Oznámení v části o internetu uvádí „návrh rozpočtu na r. 2026“, ačkoli jinde jde o rok 2027. Jde zřejmě o překlep. Ověřte, že na pardubice.eu/rozpocet-mo5 je opravdu návrh na rok 2027. 2) Příloha obsahuje jen oznámení, ne samotný rozpočet, proto výdaje podle kapitol chybí. Po získání návrhu je vhodné je doplnit. 3) Hodina jednání zastupitelstva ani úřední hodiny pro nahlédnutí v oznámení nejsou.",
+ "visual": {
+  "map": [
+   {
+    "kind": "address",
+    "label": "Češkova 22",
+    "source_text": "Češkova 22",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.769221,
+      50.026558
+     ]
+    }
+   }
+  ],
+  "ortho": {
+   "file": "ortofoto.jpg",
+   "width": 1200,
+   "height": 750,
+   "bbox": [
+    15.766981497667185,
+    50.025658,
+    15.771460502332815,
+    50.027458
+   ],
+   "shapes": [
+    {
+     "kind": "point",
+     "xy": [
+      600.0,
+      375.0
+     ]
+    }
+   ],
+   "credit": "Ortofoto © ČÚZK, CC BY 4.0, upraveno (vyznačeno místo)"
+  },
+  "drawing": null,
+  "signs": [],
+  "parking": null,
+  "photo": null,
+  "thumb": "nahled.jpg"
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Rok rozpočtu, místo a číslo kanceláře, lhůta pro písemné připomínky i datum a místo jednání zastupitelstva odpovídají originálu."
+   },
+   "uplnost": {
+    "score": 5,
+    "reason": "Karta uvádí, co je zveřejněno, kde a jak se dá do návrhu nahlédnout, jak a do kdy podat připomínky a kde je návrh na internetu; hodina jednání a úřední hodiny v originálu nejsou."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je srozumitelný a bez úředních obratů, jen věta o tom, koho se to týká, začíná chybně tvarem „Obyvatel“ místo „Obyvatelé“ a zkratka KD Dukla není vysvětlena."
+   },
+   "obrazky": {
+    "score": 3,
+    "reason": "Letecký snímek a mapa správně ukazují budovu úřadu v Češkově ulici, u rozpočtu ale čtenáři pomáhají jen tím, že ukazují, kam zajít."
+   }
+  },
+  "summary": "Karta věrně a srozumitelně shrnuje oznámení o návrhu rozpočtu na rok 2027, všechny údaje sedí s originálem a mají jen drobnou jazykovou chybu.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "do",
+    "value": "2026-12-15",
+    "verdict": "v_dokumentu",
+    "evidence": "„Písemné připomínky k návrhu je možno podat tamtéž v termínu do 15. 12. 2026“"
+   },
+   {
+    "field": "lhuta",
+    "value": "2026-12-15",
+    "verdict": "v_dokumentu",
+    "evidence": "Stejná lhůta pro písemné připomínky; ústní připomínky na zastupitelstvu „dne 16. 12. 2026 v sále KD Dukla“ v originálu také jsou."
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T17:25:18+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 2,
+   "input": 8,
+   "cache_read": 21320,
+   "cache_write": 8621,
+   "output": 3156,
+   "usd": 0.1064
+  }
+ },
+ "published_at": "2026-11-30T17:25:18+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}

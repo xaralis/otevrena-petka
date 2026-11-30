@@ -1,0 +1,139 @@
+{
+ "notice_id": "mo5-15897",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T17:25:37+00:00",
+ "source": {
+  "title": "Příloha č. 2 návrhu rozpočtu MO Pardubice V na r. 2027-Směrnice č. 7-2026-Pravidla hospodaření se SF bez vyzn změn",
+  "url": "https://pardubice.eu/uredni-deska/obvody?id=15897",
+  "board": "mo5",
+  "mo5": true
+ },
+ "cluster": "rozpocet",
+ "headline": "Návrh: pravidla příspěvků ze sociálního fondu pro lidi z úřadu Pardubic V od roku 2027",
+ "summary": "Příloha návrhu rozpočtu obvodu na rok 2027 určuje, na co může jít sociální fond pro zaměstnance úřadu a některé volené zástupce, například na jídlo, volný čas nebo spoření na stáří. Upravuje také placené volno při zdravotních potížích a na rehabilitaci. Jde o text, který má teprve schválit zastupitelstvo obvodu (v dokumentu je předepsané datum 16. 12. 2026), a postupovat se podle něj má od 1. 1. 2027.",
+ "where": "Úřad městského obvodu Pardubice V",
+ "period": {
+  "from": "2027-01-01",
+  "to": null,
+  "text": "Postupovat se podle pravidel má od 1. 1. 2027."
+ },
+ "action": null,
+ "affects": "Zaměstnanců úřadu obvodu Pardubice V, uvolněných členů zastupitelstva a neuvolněného starosty; ne každý z nich má nárok na všechny příspěvky.",
+ "facts": [
+  {
+   "label": "Kolik jde do fondu",
+   "value": "7,5 % ze skutečně vyplacených platů, mezd, náhrad při nemoci a odměny uvolněného zastupitele; u neuvolněného starosty se přidává jeho příspěvek na spoření či pojištění"
+  },
+  {
+   "label": "Záloha v rozpočtu",
+   "value": "385 000 Kč ročně, převádí se čtvrtletně a na konci se dorovná"
+  },
+  {
+   "label": "Jídlo",
+   "value": "200 Kč na odpracovaný den: 55 Kč z fondu, 100 Kč z provozu úřadu, 45 Kč platí zaměstnanec"
+  },
+  {
+   "label": "Volný čas a zdraví",
+   "value": "15 000 Kč pro každého zaměstnance a uvolněného zastupitele"
+  },
+  {
+   "label": "Spoření na stáří a pojištění",
+   "value": "2 000 Kč měsíčně na osobu"
+  },
+  {
+   "label": "Příspěvek na reprezentaci za pololetí",
+   "value": "uvolněný starosta 9 000 Kč, tajemník 5 000 Kč, vedoucí odborů 3 750 Kč, ostatní zaměstnanci 2 750 Kč"
+  },
+  {
+   "label": "Placené volno",
+   "value": "5 dní ročně při zdravotních potížích a nejvýš 3 dny rehabilitačního volna"
+  },
+  {
+   "label": "Co se ruší",
+   "value": "Dosavadní směrnice č. 7/2025, k 31. 12. 2026"
+  }
+ ],
+ "signs": [],
+ "places": [],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": null,
+ "parking": null,
+ "visual_plan": "Jednoduchý přehled příspěvků s částkami a obdobím (den, měsíc, pololetí, rok), případně malý graf rozdělení 200 Kč na jídlo. Mapa není potřeba.",
+ "reviewer_notes": "1) Dokument je příloha č. 2 návrhu rozpočtu, ale text je psaný jako už schválený („byla schválena dne 16. 12. 2026“, číslo usnesení „xxxxxxx“, bez podpisů). K 30. 11. 2026 schválený není, karta ho proto popisuje jako návrh; po jednání ověřit.\n2) Oznámení neuvádí lhůtu ani způsob pro připomínky, proto je `action` prázdné. Ověřit v hlavním oznámení o návrhu rozpočtu, zda a dokdy lze návrh připomínkovat, a karty případně propojit.\n3) Podle názvu jde o verzi bez vyznačených změn. Co se oproti směrnici č. 7/2025 mění, z dokumentu nelze zjistit.\n4) Částka 15 000 Kč nemá v textu výslovně uvedené období; podle jednorázového převodu v dubnu jde zřejmě o roční příspěvek.\n5) Nárok má omezení (např. kratší úvazek, dohody mimo pracovní poměr, mateřská dovolená, u některých příspěvků alespoň 60 odpracovaných dnů). Karta je podrobně nerozepisuje.",
+ "visual": {
+  "map": [],
+  "ortho": null,
+  "drawing": null,
+  "signs": [],
+  "parking": null,
+  "photo": null,
+  "thumb": null
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Všechny částky, procenta, počty dní i data odpovídají originálu a karta správně říká, že jde o návrh, který zastupitelstvo teprve schválí."
+   },
+   "uplnost": {
+    "score": 4,
+    "reason": "Hlavní pravidla fondu jsou na kartě, chybí ale číslo nové směrnice (7/2026) a podmínky nároku jsou jen naznačené, například 60 odpracovaných dní nebo nárok jen při plném úvazku."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je většinou srozumitelný, zůstávají v něm ale úřední pojmy jako „uvolněný člen zastupitelstva“, „neuvolněný starosta“ a „příspěvek na reprezentaci“, které karta nevysvětluje."
+   },
+   "obrazky": {
+    "score": null,
+    "reason": "Jde o vnitřní pravidla úřadu, která se netýkají žádného konkrétního místa, takže obrázek ani mapa by čtenáři nepomohly."
+   }
+  },
+  "summary": "Karta věrně a srozumitelně shrnuje navržená pravidla sociálního fondu úřadu obvodu. Všechny údaje sedí s originálem, chybí jen číslo nové směrnice a podrobnější podmínky nároku.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "od",
+    "value": "2027-01-01",
+    "verdict": "v_dokumentu",
+    "evidence": "Článek 6, bod 1: „Podle této směrnice se postupuje od 1. 1. 2027.“"
+   },
+   {
+    "field": "do",
+    "value": "16. 12. 2026 (předepsané datum schválení, uvedené ve shrnutí)",
+    "verdict": "v_dokumentu",
+    "evidence": "Článek 6, bod 4: „byla schválena … dne 16. 12. 2026 (usnesení č. xxxxxxx/2026 Z)“. Číslo usnesení chybí a podpisy také, jde tedy o předepsaný text."
+   },
+   {
+    "field": "do",
+    "value": "31. 12. 2026 (zrušení směrnice č. 7/2025)",
+    "verdict": "v_dokumentu",
+    "evidence": "Článek 6, bod 3: „Touto směrnicí se k datu 31. 12. 2026 ruší směrnice č. 7/2025“."
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T17:25:57+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 2,
+   "input": 8,
+   "cache_read": 21609,
+   "cache_write": 25859,
+   "output": 4619,
+   "usd": 0.2276
+  }
+ },
+ "published_at": "2026-11-30T17:25:57+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}

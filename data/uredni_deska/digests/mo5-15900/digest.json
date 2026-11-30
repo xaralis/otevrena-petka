@@ -1,0 +1,160 @@
+{
+ "notice_id": "mo5-15900",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T17:24:03+00:00",
+ "source": {
+  "title": "Oznámení o zveřejnění návrhu střednědobého výhledu rozpočtu MO Pardubice V na r. 2026-2030, o možnosti nahlédnout do návrhu a o termínu a místu pro podání připomínek k návrhu",
+  "url": "https://pardubice.eu/uredni-deska/obvody?id=15900",
+  "board": "mo5",
+  "mo5": true
+ },
+ "cluster": "rozpocet",
+ "headline": "Návrh: výhled rozpočtu Pardubic V na roky 2026–2030, písemné připomínky do 15. 12.",
+ "summary": "Městský obvod Pardubice V zveřejnil návrh střednědobého výhledu rozpočtu na roky 2026–2030, tedy plánu hospodaření na několik let dopředu. Do listinné podoby můžete nahlédnout na úřadě obvodu v Češkově ulici 22. Písemné připomínky můžete podat do 15. 12. 2026, případně je říct ústně na jednání zastupitelstva 16. 12. 2026. Samotné oznámení žádné částky neuvádí.",
+ "where": "Úřad městského obvodu Pardubice V, Češkova 22, kancelář č. 206 (1. patro)",
+ "period": {
+  "from": null,
+  "to": "2026-12-15",
+  "text": "Písemné připomínky do 15. 12. 2026, ústní na jednání zastupitelstva 16. 12. 2026"
+ },
+ "action": {
+  "what": "Nahlédnout do návrhu výhledu rozpočtu a podat k němu připomínky",
+  "deadline": "2026-12-15",
+  "how": "Písemně na ekonomickém odboru Úřadu městského obvodu Pardubice V, Češkova 22, kancelář č. 206 (1. patro), do 15. 12. 2026. Případně ústně na jednání zastupitelstva obvodu 16. 12. 2026 v sále KD Dukla."
+ },
+ "affects": "Obyvatele městského obvodu Pardubice V, kteří se chtějí vyjádřit k plánu hospodaření obvodu",
+ "facts": [
+  {
+   "label": "Co se projednává",
+   "value": "Návrh střednědobého výhledu rozpočtu na roky 2026–2030"
+  },
+  {
+   "label": "Kde nahlédnout",
+   "value": "Češkova 22, ekonomický odbor, kancelář č. 206 (1. patro)"
+  },
+  {
+   "label": "Písemné připomínky",
+   "value": "do 15. 12. 2026"
+  },
+  {
+   "label": "Jednání zastupitelstva",
+   "value": "16. 12. 2026, sál KD Dukla"
+  },
+  {
+   "label": "Web",
+   "value": "https://pardubice.eu/rozpocet-mo5"
+  }
+ ],
+ "signs": [],
+ "places": [
+  "Češkova 22"
+ ],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": null,
+ "parking": null,
+ "visual_plan": "Jednoduchá časová osa se dvěma termíny (15. 12. písemné připomínky, 16. 12. jednání zastupitelstva) a adresou k nahlédnutí. Graf nelze udělat, příloha neobsahuje čísla.",
+ "reviewer_notes": "1) Ověřit roky výhledu: oznámení uvádí 2026–2030, ale je vyvěšené 30. 11. 2026, takže rok 2026 už končí. Může jít o chybu (např. mělo být 2027–2031). \n2) Věta o internetu v oznámení mluví o „návrhu rozpočtu na r. 2026“, ne o výhledu. Ověřit, zda je na webu opravdu návrh výhledu; karta proto netvrdí, že je online, a uvádí jen odkaz z oznámení. \n3) Příloha neobsahuje samotný návrh ani žádné částky. \n4) Čas jednání zastupitelstva v oznámení není.",
+ "visual": {
+  "map": [
+   {
+    "kind": "address",
+    "label": "Češkova 22",
+    "source_text": "Češkova 22",
+    "geometry": {
+     "type": "Point",
+     "coordinates": [
+      15.769221,
+      50.026558
+     ]
+    }
+   }
+  ],
+  "ortho": {
+   "file": "ortofoto.jpg",
+   "width": 1200,
+   "height": 750,
+   "bbox": [
+    15.766981497667185,
+    50.025658,
+    15.771460502332815,
+    50.027458
+   ],
+   "shapes": [
+    {
+     "kind": "point",
+     "xy": [
+      600.0,
+      375.0
+     ]
+    }
+   ],
+   "credit": "Ortofoto © ČÚZK, CC BY 4.0, upraveno (vyznačeno místo)"
+  },
+  "drawing": null,
+  "signs": [],
+  "parking": null,
+  "photo": null,
+  "thumb": "nahled.jpg"
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Roky výhledu, adresa a číslo kanceláře, lhůta pro písemné připomínky i datum a místo jednání zastupitelstva odpovídají originálu."
+   },
+   "uplnost": {
+    "score": 5,
+    "reason": "Karta uvádí, o co jde, kde a kdy lze do návrhu nahlédnout, jak a do kdy podat připomínky i odkaz z oznámení; čas jednání v originálu chybí."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je jasný a výhled rozpočtu vysvětluje, jen obraty „listinná podoba“ a zkratka „KD Dukla“ (kulturní dům) zůstaly úřední."
+   },
+   "obrazky": {
+    "score": 3,
+    "reason": "Letecký snímek a mapa správně ukazují budovu úřadu, kde lze do návrhu nahlédnout, u rozpočtu ale čtenáři mnoho nepřidají."
+   }
+  },
+  "summary": "Karta věrně shrnuje oznámení o návrhu výhledu rozpočtu obvodu na roky 2026–2030 a správně uvádí místo pro nahlédnutí i lhůty pro připomínky.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "do",
+    "value": "2026-12-15",
+    "verdict": "v_dokumentu",
+    "evidence": "„Písemné připomínky k návrhu je možno podat tamtéž v termínu do 15. 12. 2026“"
+   },
+   {
+    "field": "lhuta",
+    "value": "2026-12-15",
+    "verdict": "v_dokumentu",
+    "evidence": "Stejná lhůta pro písemné připomínky do 15. 12. 2026; ústně lze připomínky říct na jednání zastupitelstva 16. 12. 2026 v sále KD Dukla."
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T17:24:17+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 2,
+   "input": 8,
+   "cache_read": 12163,
+   "cache_write": 17976,
+   "output": 3192,
+   "usd": 0.157
+  }
+ },
+ "published_at": "2026-11-30T17:24:17+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}

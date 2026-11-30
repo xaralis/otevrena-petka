@@ -1,0 +1,264 @@
+{
+ "notice_id": "mo5-15895",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T17:27:10+00:00",
+ "source": {
+  "title": "Návrh rozpočtu MO Pardubice V na r. 2027",
+  "url": "https://pardubice.eu/uredni-deska/obvody?id=15895",
+  "board": "mo5",
+  "mo5": true
+ },
+ "cluster": "rozpocet",
+ "headline": "Návrh rozpočtu Pardubic V na rok 2027: výdaje 98,1 milionu Kč, v plánu jsou hřiště i opravy",
+ "summary": "Městský obvod Pardubice V zveřejnil návrh rozpočtu na rok 2027. Počítá s příjmy 77,5 milionu Kč a výdaji 98,1 milionu Kč, rozdíl 20,6 milionu Kč pokryjí peníze, které se podle odhadu nevyčerpají v roce 2026. Mezi větší akce patří dětské hřiště za OK Centrem, stavební úpravy v Jiránkově ulici, prodloužení stezky u Chrudimky a úpravy a výsadba před KD Dukla. Jde zatím o návrh: finanční výbor ho 27. 11. 2026 doporučil zastupitelstvu obvodu ke schválení.",
+ "where": "Městský obvod Pardubice V",
+ "period": {
+  "from": null,
+  "to": null,
+  "text": "Návrh rozpočtu na rok 2027"
+ },
+ "action": null,
+ "affects": "Obyvatel městského obvodu Pardubice V",
+ "facts": [
+  {
+   "label": "Příjmy a výdaje",
+   "value": "Příjmy 77,5 mil. Kč, výdaje 98,1 mil. Kč. Rozdíl 20,6 mil. Kč se pokryje z nevyčerpaných peněz z roku 2026."
+  },
+  {
+   "label": "Hřiště",
+   "value": "Za OK Centrem 5 mil. Kč (přechází z roku 2026), mezi Chrudimskou a Dražkovickou 1,6 mil. Kč, ve vnitrobloku Artura Krause × Lexova 0,8 mil. Kč"
+  },
+  {
+   "label": "Stavby a stezky",
+   "value": "Úpravy v Jiránkově ulici 4,3 mil. Kč, prodloužení stezky u Chrudimky 2,5 mil. Kč"
+  },
+  {
+   "label": "Opravy ulic a chodníků",
+   "value": "2,8 mil. Kč na silnice, chodníky, parkoviště, značení a kanalizaci, z toho 1 mil. Kč na opravy po zimě"
+  },
+  {
+   "label": "Zeleň",
+   "value": "11,5 mil. Kč na péči o zeleň, prvky a hřiště. Dalších 2,5 mil. Kč na prostory pro kořeny stromů a výsadbu před KD Dukla."
+  },
+  {
+   "label": "Participativní rozpočet",
+   "value": "1 mil. Kč na projekty navržené občany pro rok 2027. Peníze na projekty z let 2025 a 2026 se převádějí dál."
+  },
+  {
+   "label": "Společenské akce",
+   "value": "Plán akcí za 1,57 mil. Kč, například Slavnost MO Pardubice V za 490 tisíc Kč. Opékání buřtů a ochutnávka svatomartinského vína už nebudou."
+  },
+  {
+   "label": "Rezerva",
+   "value": "Hlavní rezerva rozpočtu je 8,8 mil. Kč."
+  }
+ ],
+ "signs": [],
+ "places": [
+  "dětské hřiště za OK Centrem",
+  "KD Dukla",
+  "Artura Krause × Lexova, poblíž č. p. 2326",
+  "prostor mezi ulicemi Chrudimskou a Dražkovickou",
+  "Jiránkova 2101–2104, 2089–2091",
+  "stezka u Chrudimky"
+ ],
+ "parcels": [],
+ "spending": [
+  {
+   "label": "Úřad a samospráva",
+   "amount": 34161
+  },
+  {
+   "label": "Životní prostředí",
+   "amount": 30590
+  },
+  {
+   "label": "Doprava",
+   "amount": 11561
+  },
+  {
+   "label": "Převody městu a do soc. fondu",
+   "amount": 9228.9
+  },
+  {
+   "label": "Rezervy",
+   "amount": 9094.06
+  },
+  {
+   "label": "Školství, kultura a sport",
+   "amount": 2434.08
+  },
+  {
+   "label": "Knihovna",
+   "amount": 1023.86
+  }
+ ],
+ "budget": [],
+ "drawing": null,
+ "parking": null,
+ "visual_plan": "Graf výdajů podle kapitol doplněný o přehled větších akcí s částkami. Akce s konkrétním místem (hřiště, Jiránkova, stezka u Chrudimky, KD Dukla) se hodí ukázat na mapě.",
+ "reviewer_notes": "1) Dokument neuvádí, jak a do kdy lze návrh připomínkovat, ani termín jednání zastupitelstva, proto je `action` prázdné. U návrhů rozpočtu lze obvykle podat připomínky písemně nebo ústně na zasedání zastupitelstva; ověřte a případně doplňte i s termínem.\n2) Zkratku „DH“ (Artura Krause × Lexova, Chrudimská × Dražkovická) vykládám jako dětské hřiště, dokument ji nerozepisuje.\n3) V komentáři je u péče o zeleň překlep „11 5000 tis. Kč“; podle tabulky jde o 11 500 tis. Kč.\n4) Komentář mluví o zvýšení odměn zastupitelů o 10 % (bez odstupného), tabulka ale u položky ukazuje pokles z 3 262 na 3 008 tis. Kč. Na kartě to neuvádím.\n5) Kapitola 13 Sociální věci má 0 Kč, v grafu je vynechaná. Součet ostatních odpovídá výdajům 98 092,9 tis. Kč.\n6) Rozpočet sociálního fondu úřadu (1 235 tis. Kč) je samostatný a v grafu není.\n7) Částky ve faktech jsou zaokrouhlené (např. hřiště za OK Centrem 4 995 tis. Kč).",
+ "visual": {
+  "map": [
+   {
+    "kind": "address",
+    "label": "Jiránkova 2101; Jiránkova 2102; Jiránkova 2103; Jiránkova 2104; Jiránkova 2089; Jiránkova 2090; Sokolovská 2091",
+    "source_text": "Jiránkova 2101–2104, 2089–2091",
+    "geometry": {
+     "type": "MultiPoint",
+     "coordinates": [
+      [
+       15.755288,
+       50.024984
+      ],
+      [
+       15.75548,
+       50.024991
+      ],
+      [
+       15.755669,
+       50.025002
+      ],
+      [
+       15.755863,
+       50.02501
+      ],
+      [
+       15.755792,
+       50.0255
+      ],
+      [
+       15.755498,
+       50.025501
+      ],
+      [
+       15.755206,
+       50.025504
+      ]
+     ]
+    }
+   }
+  ],
+  "ortho": {
+   "file": "ortofoto.jpg",
+   "width": 1200,
+   "height": 750,
+   "bbox": [
+    15.753294997667185,
+    50.024344,
+    15.757774002332814,
+    50.026144
+   ],
+   "shapes": [
+    {
+     "kind": "point",
+     "xy": [
+      534.0,
+      483.3
+     ]
+    },
+    {
+     "kind": "point",
+     "xy": [
+      585.4,
+      480.4
+     ]
+    },
+    {
+     "kind": "point",
+     "xy": [
+      636.0,
+      475.8
+     ]
+    },
+    {
+     "kind": "point",
+     "xy": [
+      688.0,
+      472.5
+     ]
+    },
+    {
+     "kind": "point",
+     "xy": [
+      669.0,
+      268.3
+     ]
+    },
+    {
+     "kind": "point",
+     "xy": [
+      590.2,
+      267.9
+     ]
+    },
+    {
+     "kind": "point",
+     "xy": [
+      512.0,
+      266.7
+     ]
+    }
+   ],
+   "credit": "Ortofoto © ČÚZK, CC BY 4.0, upraveno (vyznačeno místo)"
+  },
+  "drawing": null,
+  "signs": [],
+  "parking": null,
+  "photo": null,
+  "thumb": "nahled.jpg"
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Všechny částky, příjmy, výdaje, rozdíl, rezerva, jednotlivé akce i datum jednání finančního výboru odpovídají originálu a součet výdajů v grafu dává přesně 98 092,9 tis. Kč."
+   },
+   "uplnost": {
+    "score": 4,
+    "reason": "Karta shrnuje hlavní čísla i větší akce, chybí ale informace, že občané mohou k návrhu podat připomínky; originál ji sice výslovně neuvádí, ale vyplývá ze zákona, podle kterého se návrh zveřejňuje."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je psaný běžnou češtinou, jen místy zůstaly zkratky jako „MO“ nebo „soc. fondu“ a v řádku o tom, koho se karta týká, je gramatická chyba."
+   },
+   "obrazky": {
+    "score": 3,
+    "reason": "Letecký snímek a mapa správně ukazují domy v Jiránkově ulici, jsou ale jen jedním z mnoha míst v rozpočtu a čtenáři k pochopení rozpočtu přidají málo."
+   }
+  },
+  "summary": "Karta věrně a srozumitelně shrnuje návrh rozpočtu obvodu na rok 2027 a všechna čísla sedí s originálem, chybí jen zmínka o tom, že k návrhu lze podat připomínky.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "od",
+    "value": "2026-11-27",
+    "verdict": "v_dokumentu",
+    "evidence": "Na první a poslední straně originálu stojí, že finanční výbor návrh projednal 27. 11. 2026 a doporučil ho zastupitelstvu obvodu k přijetí."
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T17:27:44+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 2,
+   "input": 14,
+   "cache_read": 60803,
+   "cache_write": 65030,
+   "output": 7225,
+   "usd": 0.5127
+  }
+ },
+ "published_at": "2026-11-30T17:27:44+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}

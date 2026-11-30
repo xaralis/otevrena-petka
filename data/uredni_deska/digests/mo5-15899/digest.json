@@ -1,0 +1,120 @@
+{
+ "notice_id": "mo5-15899",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-11-30T17:24:37+00:00",
+ "source": {
+  "title": "Návrh střednědobého výhledu rozpočtu MO Pardubice V na r. 2026-2030",
+  "url": "https://pardubice.eu/uredni-deska/obvody?id=15899",
+  "board": "mo5",
+  "mo5": true
+ },
+ "cluster": "rozpocet",
+ "headline": "Návrh: obvod Pardubice V počítá do roku 2030 s hospodařením bez úvěrů",
+ "summary": "Městský obvod Pardubice V zveřejnil návrh výhledu rozpočtu na roky 2026–2030, tedy orientační plán příjmů a výdajů na několik let dopředu. Na rok 2027 počítá s příjmy 78,8 milionu Kč a výdaji 105,9 milionu Kč; rozdíl 27,1 milionu Kč mají pokrýt nevyčerpané peníze z předchozího roku. Obvod neeviduje žádné úvěry ani půjčky. Finanční výbor zastupitelstva návrh 27. 11. 2026 doporučil zastupitelstvu přijmout.",
+ "where": "Městský obvod Pardubice V",
+ "period": {
+  "from": null,
+  "to": null,
+  "text": "výhled na roky 2026–2030"
+ },
+ "action": null,
+ "affects": "Obyvatel městského obvodu Pardubice V",
+ "facts": [
+  {
+   "label": "Stav",
+   "value": "Návrh, schvaluje ho zastupitelstvo obvodu. Finanční výbor ho 27. 11. 2026 doporučil přijmout."
+  },
+  {
+   "label": "Rok 2027",
+   "value": "příjmy 78,8 mil. Kč, výdaje 105,9 mil. Kč (bez sociálního fondu)"
+  },
+  {
+   "label": "Výdaje v dalších letech",
+   "value": "2028: 108,1 mil. Kč, 2029: 109,5 mil. Kč, 2030: 110,8 mil. Kč"
+  },
+  {
+   "label": "Největší výdaje 2027",
+   "value": "vnitřní správa (chod úřadu aj.) 34,2 mil. Kč, životní prostředí 31,1 mil. Kč, doprava 19,7 mil. Kč"
+  },
+  {
+   "label": "Doprava",
+   "value": "z 29,0 mil. Kč v roce 2026 na 19,7 mil. Kč v roce 2027; na rok 2027 se ještě počítá s doplněním další akce nebo akcí"
+  },
+  {
+   "label": "Hlavní příjem",
+   "value": "podíl na DPH: 65,4 mil. Kč v roce 2027 (o 6,8 % víc než v roce 2026), pak zhruba o 2 % ročně víc"
+  },
+  {
+   "label": "Peníze z minulých let",
+   "value": "27,1 mil. Kč v roce 2027, v letech 2028–2030 po 26 mil. Kč"
+  },
+  {
+   "label": "Úvěry a půjčky",
+   "value": "žádné přijaté ani poskytnuté"
+  }
+ ],
+ "signs": [],
+ "places": [],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": null,
+ "parking": null,
+ "visual_plan": "Sloupcový graf let 2026–2030 s příjmy, penězi z minulých let a výdaji, případně doplněný o výdaje na vnitřní správu, životní prostředí a dopravu. Mapa ani výkres nedávají smysl.",
+ "reviewer_notes": "1) Dokument neuvádí lhůtu ani způsob pro připomínky, ani termín zasedání zastupitelstva, proto je action prázdné. Podle zákona č. 250/2000 Sb. mohou občané návrh výhledu obvykle připomínkovat písemně do zasedání nebo ústně na něm; před zveřejněním ověřte a případně doplňte termín. 2) Komentář mluví o „schváleném rozpočtu na r. 2027“, ač výhled je teprve návrh a schválení rozpočtu 2027 z dokumentu neplyne. Ověřte. 3) Údaje za rok 2026 jsou aktuální rozpočet k datu sestavení výhledu, ne skutečnost. 4) Částky v kartě nezahrnují samostatný sociální fond (v roce 2027 výdaje 2,41 mil. Kč). Celkové výdaje obsahují i rezervy a převody městu a do sociálního fondu. 5) Pole spending je prázdné, protože jde o víceletý výhled, ne o rozpočet.",
+ "visual": {
+  "map": [],
+  "ortho": null,
+  "drawing": null,
+  "signs": [],
+  "parking": null,
+  "photo": null,
+  "thumb": null
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [],
+  "marks": {
+   "presnost": {
+    "score": 5,
+    "reason": "Všechny částky, procenta i datum jednání finančního výboru odpovídají tabulkám a textu originálu a jsou správně zaokrouhlené."
+   },
+   "uplnost": {
+    "score": 5,
+    "reason": "Karta uvádí, o co jde, na jaké roky výhled platí, hlavní příjmy a výdaje, stav projednání i to, že rozhodne zastupitelstvo; lhůtu pro připomínky ani termín zasedání originál neuvádí."
+   },
+   "srozumitelnost": {
+    "score": 5,
+    "reason": "Text je napsaný běžnou češtinou, odborný pojem výhled rozpočtu vysvětluje a nepoužívá paragrafy ani úřední zkratky kromě běžně známé DPH."
+   },
+   "obrazky": {
+    "score": null,
+    "reason": "Jde o víceletý rozpočtový výhled bez konkrétního místa, obrázek ani mapa by nepomohly."
+   }
+  },
+  "summary": "Karta věrně a srozumitelně shrnuje návrh výhledu rozpočtu obvodu na roky 2026–2030 a všechny uvedené částky i data sedí s originálem.",
+  "blockers": [],
+  "dates": [],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-11-30T17:24:51+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 2,
+   "input": 8,
+   "cache_read": 21501,
+   "cache_write": 23377,
+   "output": 3951,
+   "usd": 0.1993
+  }
+ },
+ "published_at": "2026-11-30T17:24:51+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}
