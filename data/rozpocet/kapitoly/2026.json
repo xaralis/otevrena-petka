@@ -1,0 +1,581 @@
+{
+ "year": 2026,
+ "period": "leden-červenec 2026",
+ "source": "rozboru hospodaření k 31. 7. 2026",
+ "kapitoly": [
+  {
+   "orj": "14",
+   "name": "Vnitřní správa",
+   "r": 33225.0,
+   "a": 14014.954,
+   "ukazatele": [
+    {
+     "name": "platy zaměstnanců a náhrady mezd v době nemoci",
+     "r": 15616.0,
+     "a": 7547.203,
+     "lines": []
+    },
+    {
+     "name": "odměny členové zastupitelstva a náhrady v době nemoci",
+     "r": 3262.0,
+     "a": 1335.628,
+     "lines": []
+    },
+    {
+     "name": "odměny a dary za práci v komisích a výborech",
+     "r": 240.0,
+     "a": 99.564,
+     "lines": []
+    },
+    {
+     "name": "dohody",
+     "r": 140.0,
+     "a": 15.473,
+     "lines": []
+    },
+    {
+     "name": "sociální a zdravotní pojištění, ostatní pojištění zaměstnanců a zastupitelů (vč. dohod, komisí a výborů)",
+     "r": 6161.0,
+     "a": 2931.382,
+     "lines": []
+    },
+    {
+     "name": "provoz ÚMO V",
+     "r": 2643.0,
+     "a": 1427.823,
+     "lines": []
+    },
+    {
+     "name": "pohoštění",
+     "r": 178.0,
+     "a": 55.369,
+     "lines": []
+    },
+    {
+     "name": "dlouhod. hmot. majetek, technické zhodnocení DHM (nad 40 tis. Kč)",
+     "r": 100.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "výpočetní technika",
+     "r": 158.0,
+     "a": 49.06,
+     "lines": []
+    },
+    {
+     "name": "participativní rozpočet",
+     "r": 369.0,
+     "a": 368.397,
+     "lines": []
+    },
+    {
+     "name": "participativní rozpočet 2025",
+     "r": 1000.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "administrace participativního rozpočtu 2026",
+     "r": 65.0,
+     "a": 18.138,
+     "lines": []
+    },
+    {
+     "name": "participativní rozpočet 2026",
+     "r": 1000.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "zpravodaj MO",
+     "r": 300.0,
+     "a": 104.832,
+     "lines": []
+    },
+    {
+     "name": "DHM vč. technického zhodnocení - tržnice",
+     "r": 10.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "provozní výdaje DHM a DDHM a pořízení DDHM - tržnice",
+     "r": 10.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "pověřenec GDPR",
+     "r": 84.0,
+     "a": 49.0,
+     "lines": []
+    },
+    {
+     "name": "bezpečnostní kamery",
+     "r": 90.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "náklady v souvislosti se soudními řízeními",
+     "r": 300.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "propagační předměty a aktivity",
+     "r": 250.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "platby daní (DPH)",
+     "r": 28.0,
+     "a": 13.085,
+     "lines": []
+    },
+    {
+     "name": "vrácení příjmů z předchozích let",
+     "r": 10.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "dary",
+     "r": 5.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "výdaje na parlamentní volby",
+     "r": 6.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "výdaje na komunální volby",
+     "r": 1200.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "15",
+   "name": "Životní prostředí",
+   "r": 30812.7,
+   "a": 9033.414,
+   "ukazatele": [
+    {
+     "name": "péče o zeleň, prvky a hřiště",
+     "r": 11550.0,
+     "a": 3800.207,
+     "lines": []
+    },
+    {
+     "name": "odpady",
+     "r": 2000.0,
+     "a": 715.266,
+     "lines": []
+    },
+    {
+     "name": "investice",
+     "r": 1200.0,
+     "a": 362.575,
+     "lines": []
+    },
+    {
+     "name": "SDÚ - platy zaměstnanců a náhrady mezd v době nemoci",
+     "r": 3812.7,
+     "a": 1436.986,
+     "lines": []
+    },
+    {
+     "name": "SDÚ -soc. a zdrav. pojištění, ostatní povinné pojistné",
+     "r": 1310.0,
+     "a": 500.083,
+     "lines": []
+    },
+    {
+     "name": "SDÚ – provoz",
+     "r": 370.0,
+     "a": 128.037,
+     "lines": []
+    },
+    {
+     "name": "povinný příspěvek na produkty spoření na stáří",
+     "r": 60.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "osvětlení a výzdoba",
+     "r": 350.0,
+     "a": 9.81,
+     "lines": []
+    },
+    {
+     "name": "veřejná služba",
+     "r": 20.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "edukativní prvky",
+     "r": 300.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "dopravní hřiště Městské policie",
+     "r": 1000.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "dětské hřiště Višňovka S. K. Neumanna u čp. 2506",
+     "r": 2090.0,
+     "a": 2080.45,
+     "lines": []
+    },
+    {
+     "name": "dětské hřiště za OK Centrem",
+     "r": 5000.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "prokořenitelné prostory před KD Dukla a výsadba",
+     "r": 1750.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "27",
+   "name": "Doprava",
+   "r": 30522.0,
+   "a": 3954.58,
+   "ukazatele": [
+    {
+     "name": "opravy a údržba komunikací (vč. dopr. značení a kanalizace)",
+     "r": 3500.0,
+     "a": 1423.377,
+     "lines": []
+    },
+    {
+     "name": "PD a studie",
+     "r": 2378.0,
+     "a": 641.185,
+     "lines": []
+    },
+    {
+     "name": "investice",
+     "r": 120.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "provoz osvětlení kaple Dražkovice",
+     "r": 41.0,
+     "a": 2.7,
+     "lines": []
+    },
+    {
+     "name": "provoz přípojky náměstí Dukelských hrdinů",
+     "r": 15.0,
+     "a": 2.0,
+     "lines": []
+    },
+    {
+     "name": "vraky",
+     "r": 20.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy chodníku ul. Lexova – západ a revitalizace – stavební úpravy parkových částí nám. Dukelských hrdinů",
+     "r": 1888.0,
+     "a": 1885.318,
+     "lines": []
+    },
+    {
+     "name": "chodníky ul. Wolkerova",
+     "r": 9000.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "informační cedule",
+     "r": 100.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy ul. U Krematoria",
+     "r": 7500.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "křižovatka ul. Devotyho-Železničního pluku",
+     "r": 3400.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy vnitroblok K Blahobytu č.p. 2482-2484",
+     "r": 2560.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "33",
+   "name": "Školství, mládež, tělovýchova a kultura",
+   "r": 2543.78,
+   "a": 1301.793,
+   "ukazatele": [
+    {
+     "name": "příspěvky",
+     "r": 182.5,
+     "a": 181.736,
+     "lines": []
+    },
+    {
+     "name": "příspěvky na provoz příspěvkovým organizacím města",
+     "r": 39.72,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "MŠ Kamarád, Teplého – příspěvek na provoz",
+     "r": 37.0,
+     "a": 37.0,
+     "lines": []
+    },
+    {
+     "name": "MŠ Jesničánky, Raisova – příspěvek na provoz",
+     "r": 27.4,
+     "a": 27.4,
+     "lines": []
+    },
+    {
+     "name": "MŠ Benešovo náměstí – příspěvek na provoz",
+     "r": 28.38,
+     "a": 28.38,
+     "lines": []
+    },
+    {
+     "name": "MŠ Motýlek, J. Ressla – příspěvek na provoz",
+     "r": 31.5,
+     "a": 31.5,
+     "lines": []
+    },
+    {
+     "name": "Středisko volného času ALFA Pardubice - příspěvek na provoz",
+     "r": 28.0,
+     "a": 28.0,
+     "lines": []
+    },
+    {
+     "name": "MŠ Sluníčko, Gorkého – příspěvek na provoz",
+     "r": 43.0,
+     "a": 43.0,
+     "lines": []
+    },
+    {
+     "name": "ZŠ J. Ressla – příspěvek na provoz",
+     "r": 15.0,
+     "a": 15.0,
+     "lines": []
+    },
+    {
+     "name": "DDM Alfa, Družby – příspěvek na provoz (akce pro MO)",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "Středisko volného času ALFA Pardubice – příspěvek na provoz (akce pro MO)",
+     "r": 128.72,
+     "a": 127.4,
+     "lines": []
+    },
+    {
+     "name": "VČD Pardubice – příspěvek na provoz (akce pro MO)",
+     "r": 1.4,
+     "a": 1.4,
+     "lines": []
+    },
+    {
+     "name": "dary",
+     "r": 3.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "páteční a promenádní koncerty",
+     "r": 130.0,
+     "a": 33.5,
+     "lines": []
+    },
+    {
+     "name": "životní jubilea občanů",
+     "r": 168.0,
+     "a": 5.802,
+     "lines": []
+    },
+    {
+     "name": "drobné akce pro občany",
+     "r": 80.0,
+     "a": 21.118,
+     "lines": []
+    },
+    {
+     "name": "společenské akce MO",
+     "r": 1550.16,
+     "a": 720.557,
+     "lines": []
+    },
+    {
+     "name": "vybavení pro akce",
+     "r": 50.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "34",
+   "name": "Knihovna",
+   "r": 574.1,
+   "a": 243.974,
+   "ukazatele": [
+    {
+     "name": "knihovna vč. akcí",
+     "r": 474.1,
+     "a": 243.974,
+     "lines": []
+    },
+    {
+     "name": "webové stránky knihovny",
+     "r": 100.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "98",
+   "name": "Rezervy",
+   "r": 7308.0,
+   "a": 0,
+   "ukazatele": [
+    {
+     "name": "rezerva rady MO",
+     "r": 37.5,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva starosty",
+     "r": 20.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva místostarosty",
+     "r": 10.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva rozpočtu",
+     "r": 7040.5,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva na krizová opatření",
+     "r": 200.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "kp",
+   "name": "Konsolidační převody",
+   "r": 9274.6,
+   "a": 6770.538,
+   "ukazatele": [
+    {
+     "name": "převod podílu z výběru MP KO z rozpočtu MO do rozp. města",
+     "r": 8026.0,
+     "a": 5618.203,
+     "lines": []
+    },
+    {
+     "name": "příděl do sociálního fondu",
+     "r": 385.0,
+     "a": 288.75,
+     "lines": []
+    },
+    {
+     "name": "doplnění záloh. přídělu do sociálního fondu za r. 2025 dle směrnice",
+     "r": 863.6,
+     "a": 863.585,
+     "lines": []
+    }
+   ]
+  }
+ ],
+ "fond": {
+  "orj": "16",
+  "name": "Sociální fond",
+  "r": 2437.0,
+  "a": 747.318,
+  "ukazatele": [
+   {
+    "name": "příspěvek na stravování",
+    "r": 355.9,
+    "a": 159.555,
+    "lines": []
+   },
+   {
+    "name": "příspěvek na reprezentaci",
+    "r": 129.5,
+    "a": 64.75,
+    "lines": []
+   },
+   {
+    "name": "volnočasové aktivity a ozdravný program",
+    "r": 300.0,
+    "a": 300.0,
+    "lines": []
+   },
+   {
+    "name": "stabilizační program",
+    "r": 456.0,
+    "a": 220.0,
+    "lines": []
+   },
+   {
+    "name": "bankovní a jiné poplatky",
+    "r": 5.0,
+    "a": 3.013,
+    "lines": []
+   },
+   {
+    "name": "rezerva",
+    "r": 1190.6,
+    "a": 0,
+    "lines": []
+   }
+  ]
+ }
+}

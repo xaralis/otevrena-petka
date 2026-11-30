@@ -1,0 +1,815 @@
+{
+ "year": 2023,
+ "period": "leden-prosinec 2023",
+ "source": "rozboru hospodaření k 31. 12. 2023",
+ "kapitoly": [
+  {
+   "orj": "14",
+   "name": "Vnitřní správa",
+   "r": 23392.8,
+   "a": 22249.571,
+   "ukazatele": [
+    {
+     "name": "platy zaměstnanců a náhrady mezd v době nemoci",
+     "r": 12072.5,
+     "a": 12071.728,
+     "lines": []
+    },
+    {
+     "name": "odměny členové zastupitelstva a náhrady v době nemoci",
+     "r": 2183.0,
+     "a": 2017.394,
+     "lines": []
+    },
+    {
+     "name": "odměny a dary za práci v komisích a výborech",
+     "r": 260.0,
+     "a": 168.7,
+     "lines": []
+    },
+    {
+     "name": "dohody",
+     "r": 140.0,
+     "a": 40.103,
+     "lines": []
+    },
+    {
+     "name": "sociální a zdravotní pojištění, ostatní pojištění zaměstnanců a zastupitelů (vč. dohod, komisí a výborů)",
+     "r": 4779.1,
+     "a": 4595.211,
+     "lines": []
+    },
+    {
+     "name": "provoz ÚMO V",
+     "r": 2076.0,
+     "a": 1810.782,
+     "lines": []
+    },
+    {
+     "name": "dlouhod. hmot. majetek, technické zhodnocení DHM (nad 40 tis. Kč)",
+     "r": 28.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "pohoštění",
+     "r": 144.2,
+     "a": 110.342,
+     "lines": []
+    },
+    {
+     "name": "výpočetní technika (provoz)",
+     "r": 140.0,
+     "a": 33.542,
+     "lines": []
+    },
+    {
+     "name": "zpravodaj MO",
+     "r": 220.0,
+     "a": 172.48,
+     "lines": []
+    },
+    {
+     "name": "DHM vč. technického zhodnocení - tržnice",
+     "r": 10.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "provozní výdaje DHM a DDHM a pořízení DDHM - tržnice",
+     "r": 10.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "bezpečnostní kamery",
+     "r": 54.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "pověřenec GDPR",
+     "r": 80.0,
+     "a": 78.75,
+     "lines": []
+    },
+    {
+     "name": "výdaje na prezidentské volby",
+     "r": 846.0,
+     "a": 842.001,
+     "lines": []
+    },
+    {
+     "name": "výdaje na komunální a senátní volby",
+     "r": 5.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "platby daní (DPH)",
+     "r": 30.0,
+     "a": 13.501,
+     "lines": []
+    },
+    {
+     "name": "vrácení příjmů z předchozích let",
+     "r": 10.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "propagační předměty a aktivity",
+     "r": 300.0,
+     "a": 295.037,
+     "lines": []
+    },
+    {
+     "name": "dary",
+     "r": 5.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "15",
+   "name": "Životní prostředí",
+   "r": 28529.084,
+   "a": 11944.956,
+   "ukazatele": [
+    {
+     "name": "péče o zeleň, prvky a hřiště",
+     "r": 8326.5,
+     "a": 6784.099,
+     "lines": []
+    },
+    {
+     "name": "odpady",
+     "r": 1600.0,
+     "a": 1305.58,
+     "lines": []
+    },
+    {
+     "name": "investice",
+     "r": 2500.0,
+     "a": 571.433,
+     "lines": []
+    },
+    {
+     "name": "edukativní prvky",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "naučná stezka Karanténa",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "revitalizace - stavební úpravy parkových části náměstí Dukelských hrdinů",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "relaxační zóna Stará plovárna",
+     "r": 10000.0,
+     "a": 49.8,
+     "lines": []
+    },
+    {
+     "name": "dopravní hřiště Městské policie",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "dětské hřiště Bobr",
+     "r": 2450.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "osvětlení a výzdoba",
+     "r": 400.0,
+     "a": 253.997,
+     "lines": []
+    },
+    {
+     "name": "veřejná služba",
+     "r": 20.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "SDÚ -platy zaměstnanců a náhrady mezd v době nemoci",
+     "r": 2126.555,
+     "a": 2024.711,
+     "lines": []
+    },
+    {
+     "name": "SDÚ -soc. a zdrav. pojištění, ostatní povinné pojistné",
+     "r": 736.029,
+     "a": 689.174,
+     "lines": []
+    },
+    {
+     "name": "SDÚ – provoz",
+     "r": 370.0,
+     "a": 266.162,
+     "lines": []
+    },
+    {
+     "name": "SDÚ - DHM",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "27",
+   "name": "Doprava",
+   "r": 38408.0,
+   "a": 16854.008,
+   "ukazatele": [
+    {
+     "name": "opravy a údržba komunikací (vč. dopr. značení a kanalizace)",
+     "r": 3400.0,
+     "a": 2726.819,
+     "lines": []
+    },
+    {
+     "name": "opravy - PD",
+     "r": 50.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rekonstrukce, investice - PD",
+     "r": 1930.0,
+     "a": 746.57,
+     "lines": []
+    },
+    {
+     "name": "provoz osvětlení kaple Dražkovice",
+     "r": 14.0,
+     "a": 7.807,
+     "lines": []
+    },
+    {
+     "name": "provoz přípojky náměstí Dukelských hrdinů",
+     "r": 14.0,
+     "a": 5.048,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy vnitrobloku Wolkerova",
+     "r": 3600.0,
+     "a": 2721.064,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy komunikace a chodníku Na Záboří",
+     "r": 1900.0,
+     "a": 1670.085,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy komunikace Dražkovice sever 2. etapa",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy parkovacích ploch ul. Jiránkova u BD 2206– 2208 Pardubice",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy parkovacích ploch ul. Jiránkova u BD 2246– 2248, Pardubice",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy vnitrobloku ul. Jiránkova č.p. 2206-2208 a č.p. 2246-2248",
+     "r": 4400.0,
+     "a": 3358.99,
+     "lines": []
+    },
+    {
+     "name": "rekonstrukce parkovacích ploch ul. Jiránkova 2209-2211",
+     "r": 2500.0,
+     "a": 1683.811,
+     "lines": []
+    },
+    {
+     "name": "rekonstrukce komunikace Dražkovice u MŠ",
+     "r": 4500.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rekonstrukce chodníku Raisova - severní strana",
+     "r": 1260.0,
+     "a": 1256.219,
+     "lines": []
+    },
+    {
+     "name": "rekonstrukce chodníku Široká - severní strana",
+     "r": 1220.0,
+     "a": 1216.55,
+     "lines": []
+    },
+    {
+     "name": "stavební úpravy vnitrobloku Pichlova - S. K. Neumanna - K Višňovce",
+     "r": 9060.0,
+     "a": 1460.7,
+     "lines": []
+    },
+    {
+     "name": "zpevnění komunikace lesopark",
+     "r": 3300.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "územní studie Dukly",
+     "r": 1000.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "vraky",
+     "r": 20.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "investice",
+     "r": 240.0,
+     "a": 0.345,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "33",
+   "name": "Školství, mládež, tělovýchova a kultura",
+   "r": 1868.0,
+   "a": 1666.389,
+   "ukazatele": [
+    {
+     "name": "příspěvky",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "dary",
+     "r": 3.0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "páteční a promenádní koncerty",
+     "r": 90.0,
+     "a": 77.9,
+     "lines": []
+    },
+    {
+     "name": "drobné akce pro občany",
+     "r": 80.0,
+     "a": 76.28,
+     "lines": []
+    },
+    {
+     "name": "společenské akce MO",
+     "r": 1145.0,
+     "a": 1059.345,
+     "lines": []
+    },
+    {
+     "name": "pořízení stanu pro akce",
+     "r": 50.0,
+     "a": 45.133,
+     "lines": []
+    },
+    {
+     "name": "životní jubilea občanů - dárky věcné a peněžní",
+     "r": 180.0,
+     "a": 89.679,
+     "lines": []
+    },
+    {
+     "name": "dotace xxxxxxxxx na kondiční cvičení pro ženy",
+     "r": 20.0,
+     "a": 20.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ a MŠ A. Krause – Den dětí v Herolandu v běžných výdajích v kapitole 33",
+     "r": 9.75,
+     "a": 9.75,
+     "lines": []
+    },
+    {
+     "name": "dotace Salesiánský klub mládeže – Křesťanský festival“ v běžných výdajích v kapitole 33",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace Atletika Bez Bariér – Podpora sportovní přípravy handicapovaných sportovců",
+     "r": 20.0,
+     "a": 20.0,
+     "lines": []
+    },
+    {
+     "name": "dotace Atletika Bez Bariér – Velká cena Pardubic v atletice handicapovaných sportovců",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace Atletika Bez Bariér – Školní atletický parapohár",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Benešovo nám. – Velikonoce na zámku",
+     "r": 5.2,
+     "a": 5.2,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Benešovo nám. - Zahradní slavnost",
+     "r": 8.0,
+     "a": 8.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Benešovo nám. - Výlet dětí",
+     "r": 7.0,
+     "a": 7.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ Benešovo nám. – Vyřazení žáků 9. tříd",
+     "r": 2.0,
+     "a": 2.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ Benešovo nám. – Dětský den",
+     "r": 2.5,
+     "a": 2.5,
+     "lines": []
+    },
+    {
+     "name": "dotace Hvězda Pardubice – Pardubický atletický mítink",
+     "r": 8.0,
+     "a": 8.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Jesničánky – Zpátky do minulosti",
+     "r": 16.2,
+     "a": 16.2,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Jesničánky – Kniha je můj kamarád",
+     "r": 2.8,
+     "a": 2.8,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Jesničánky – Hrajeme si na indiány",
+     "r": 2.5,
+     "a": 2.5,
+     "lines": []
+    },
+    {
+     "name": "dotace DDM ALFA – Krajské finále sportovních her mateřských škol",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace DDM ALFA – Semifinále sportovních her mateřských škol",
+     "r": 8.0,
+     "a": 8.0,
+     "lines": []
+    },
+    {
+     "name": "dotace DDM ALFA – Přírodovědná poznávací soutěž",
+     "r": 9.0,
+     "a": 9.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Motýlek – Olympiáda sokolíka Pepíka",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Motýlek – Cesta kolem světa – Mezinárodní den dětí a rozloučení s našimi předškoláky",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ Resslova – Rozloučení s žáky 9. tříd",
+     "r": 3.0,
+     "a": 3.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ Resslova – Veselé odpoledne",
+     "r": 2.5,
+     "a": 2.5,
+     "lines": []
+    },
+    {
+     "name": "dotace Petr Kubálek – Pálení vatry 30. 4. 2023",
+     "r": 3.5,
+     "a": 3.5,
+     "lines": []
+    },
+    {
+     "name": "dotace Petr Kubálek – Pálení vatry 27. 4. 2023",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace Šumák – Víkendové akce",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace SKP-CENTRUM – Safari",
+     "r": 11.299,
+     "a": 9.351,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Dražkovice – Nebojím se úrazu",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Kamarád – Tvořivá dílna",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Kamarád – Pasování předškoláků na školáky",
+     "r": 4.5,
+     "a": 4.5,
+     "lines": []
+    },
+    {
+     "name": "dotace SK Dražkovice – Dětský den",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace Atletika Bez Bariér – Pardubice Bez Bariér",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Jesničánky – Valila se brambora",
+     "r": 3.0,
+     "a": 3.0,
+     "lines": []
+    },
+    {
+     "name": "dotace GameCon – GameCon 2023",
+     "r": 10.0,
+     "a": 10.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ a MŠ A. Krause – Zážitkový program",
+     "r": 9.8,
+     "a": 9.8,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Kamarád – Podzimní dílna s rodiči",
+     "r": 3.0,
+     "a": 3.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Benešovo nám. – Svatomartinské slavnosti",
+     "r": 7.0,
+     "a": 7.0,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Motýlek – Jen si vzpomeňte na hravé časy",
+     "r": 2.0,
+     "a": 2.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ Benešovo náměstí – Mikulášská besídka",
+     "r": 2.0,
+     "a": 2.0,
+     "lines": []
+    },
+    {
+     "name": "dotace ZŠ Benešovo náměstí – Vánoční sportovní den",
+     "r": 2.0,
+     "a": 2.0,
+     "lines": []
+    },
+    {
+     "name": "dotace Hvězda Pardubice – Mikulášský běh",
+     "r": 6.0,
+     "a": 6.0,
+     "lines": []
+    },
+    {
+     "name": "dotace Šumák – Víkendové akce",
+     "r": 4.0,
+     "a": 4.0,
+     "lines": []
+    },
+    {
+     "name": "dotace DDM Delta – Strašidelná noc",
+     "r": 2.0,
+     "a": 2.0,
+     "lines": []
+    },
+    {
+     "name": "dotace SDH Dražkovice – Mikulášská besídka",
+     "r": 5.0,
+     "a": 5.0,
+     "lines": []
+    },
+    {
+     "name": "dotace SKP- CENTRUM – Prosinec - Vánoce v azylovém domě",
+     "r": 4.451,
+     "a": 4.451,
+     "lines": []
+    },
+    {
+     "name": "dotace MŠ Jesničánky – Adventní čas",
+     "r": 4.0,
+     "a": 4.0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "34",
+   "name": "Knihovna",
+   "r": 565.0,
+   "a": 375.965,
+   "ukazatele": [
+    {
+     "name": "knihovna",
+     "r": 565.0,
+     "a": 375.965,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "98",
+   "name": "Rezervy",
+   "r": 9524.9,
+   "a": 0,
+   "ukazatele": [
+    {
+     "name": "rezerva rady MO",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva starosty",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva místostarosty",
+     "r": 0,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva rozpočtu",
+     "r": 9324.9,
+     "a": 0,
+     "lines": []
+    },
+    {
+     "name": "rezerva na krizová opatření",
+     "r": 200.0,
+     "a": 0,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "orj": "kp",
+   "name": "Konsolidační převody",
+   "r": 10009.6,
+   "a": 10009.63,
+   "ukazatele": [
+    {
+     "name": "převod podílu z výběru MP KO z rozpočtu MO do rozp. města",
+     "r": 7807.5,
+     "a": 7807.492,
+     "lines": []
+    },
+    {
+     "name": "převod z rozpočtu MO do rozpočtu města na naučnou stezku Karanténa",
+     "r": 300.0,
+     "a": 300.0,
+     "lines": []
+    },
+    {
+     "name": "převod z rozpočtu MO do rozpočtu města na dopravní hřiště městské policie",
+     "r": 1000.0,
+     "a": 1000.0,
+     "lines": []
+    },
+    {
+     "name": "příděl do sociálního fondu",
+     "r": 385.0,
+     "a": 385.0,
+     "lines": []
+    },
+    {
+     "name": "doplnění záloh. přídělu do sociálního fondu za r. 2022 dle směrnice",
+     "r": 517.1,
+     "a": 517.138,
+     "lines": []
+    }
+   ]
+  }
+ ],
+ "fond": {
+  "orj": "16",
+  "name": "Sociální fond",
+  "r": 1373.6,
+  "a": 681.778,
+  "ukazatele": [
+   {
+    "name": "příspěvek na stravování",
+    "r": 320.6,
+    "a": 225.045,
+    "lines": []
+   },
+   {
+    "name": "příspěvek na reprezentaci",
+    "r": 121.5,
+    "a": 121.5,
+    "lines": []
+   },
+   {
+    "name": "volnočasové aktivity a ozdravný program",
+    "r": 100.0,
+    "a": 95.0,
+    "lines": []
+   },
+   {
+    "name": "stabilizační program",
+    "r": 288.0,
+    "a": 238.8,
+    "lines": []
+   },
+   {
+    "name": "bankovní poplatky",
+    "r": 4.0,
+    "a": 1.433,
+    "lines": []
+   },
+   {
+    "name": "rezerva",
+    "r": 539.5,
+    "a": 0,
+    "lines": []
+   }
+  ]
+ }
+}
