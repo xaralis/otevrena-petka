@@ -6,6 +6,7 @@ and every page says noindex. No link on the site leads here.
 """
 
 import datetime as dt
+from urllib.parse import quote
 import hmac
 import os
 
@@ -74,7 +75,7 @@ def _clen(request: Request) -> str:
     return "kapitoly" if request.query_params.get("clen") == "kapitoly" else ""
 
 
-def _chapters(year: int | None) -> dict | None:
+def _chapters(year: int | None, by_paragraf: bool = False) -> dict | None:
     """The year split by kapitola and závazný ukazatel, as group() reads it: {"cur": {"<orj>|<ukazatel>":
     (r, a, paragrafy, name, main paragraf)}, "names": {orj: name}, "pairs": {orj: {(par, pol)}},
     "by_par": {par: {orj: r}}, ...}. From the ekonomický odbor's file for the year, else estimated
@@ -95,28 +96,41 @@ def _chapters(year: int | None) -> dict | None:
     by_par: dict = {}
     for k in ks:
         for u in k["ukazatele"]:
-            pars: dict = {}
             for x in u["lines"]:
                 par = x["par"] or ""
-                pars[par] = pars.get(par, 0.0) + abs(x["r"]) + abs(x["a"]) / 1000
                 pairs.setdefault(k["orj"], set()).add((par, x["pol"]))
                 by_par.setdefault(par, {}).setdefault(k["orj"], 0.0)
                 by_par[par][k["orj"]] += x["r"]
+                if data:
+                    v = k.setdefault("parts", {}).setdefault(par, {"r": 0.0, "a": 0.0})
+                    v["r"] += x["r"]
+                    v["a"] += x["a"]
+        if out["estimate"] or by_paragraf:
+            # ukazatele change every year (actions, buildings), so a year without a rozpis shows
+            # the kapitola by paragraf; its ukazatele come with the ekonomický odbor's file
+            for par, v in k.get("parts", {}).items():
+                if abs(v["r"]) < 0.5 and abs(v["a"]) < 0.5:
+                    continue
+                shown = "6330" if par == "odvod" else par
+                label = ("Odvod městu z poplatku za odpad" if par == "odvod"
+                         else names.PARAGRAF.get(par) or source.official("paragraf", par) or par or "bez paragrafu")
+                off = f"paragraf {shown} {source.official('paragraf', shown) or ''}".strip() if shown else ""
+                cur[f"{k['orj']}|§{par}"] = (v["r"], v["a"], off, label, f"/oblasti/{par}?" if par.isdigit() else "")
+            continue
+        for u in k["ukazatele"]:
             if abs(u["r"]) < 0.5 and abs(u["a"]) < 0.5:
                 continue
+            pars: dict = {}
+            for x in u["lines"]:
+                pars[x["par"] or ""] = pars.get(x["par"] or "", 0.0) + abs(x["r"]) + abs(x["a"]) / 1000
             order = sorted((p for p in pars if p), key=lambda p: -pars[p])
-            name = u["name"]
-            if not name or name.isdigit():    # estimated, unknown to the rozpis: by its paragraf
-                name = names.PARAGRAF.get(name) or source.official("paragraf", name) or name or "bez paragrafu"
-            shown = [p for p in order if p != "odvod"]
-            off = ", ".join(shown[:4]) + (" a další" if len(shown) > 4 else "")
-            off = ("paragraf " if len(shown) == 1 else "paragrafy ") + off if shown else "bez paragrafu"
-            if "odvod" in order and not shown:   # the waste-fee transfer: § 6330 in the rozpis, none in the city's data
-                off = "paragraf 6330, v datech města bez paragrafu"
+            name = u["name"] or "bez názvu"
+            off = ", ".join(order[:4]) + (" a další" if len(order) > 4 else "")
+            off = ("paragraf " if len(order) == 1 else "paragrafy ") + off if order else "bez paragrafu"
             code = f"{k['orj']}|{name}"
             r, a = cur.get(code, (0.0, 0.0))[:2]
             cur[code] = (r + u["r"], a + u["a"], off, name[:1].upper() + name[1:],
-                          order[0] if len(order) == 1 else "")   # links to the paragraf only when it has one
+                         f"/kapitoly/{k['orj']}?ukazatel={quote(name)}&")
     out.update(cur=cur, pairs=pairs, by_par=by_par, names={k["orj"]: k["name"] for k in ks},
                total=sum(x[0] for x in cur.values()))
     return out
@@ -149,6 +163,8 @@ def _groups(clen: str, year: int, view: str, ys: list[int]) -> dict:
     if not ch:
         return {"groups": [], "axis": None, "trends": [], "chapters": None, "total": 0}
     pv = _chapters(year - 1) if (year - 1) in ys else None
+    if view == "zmena" and pv and pv["estimate"] != ch["estimate"]:   # compare like with like: by paragraf
+        ch, pv = _chapters(year, by_paragraf=True), _chapters(year - 1, by_paragraf=True)
     heading = _kap_heading(ch["names"])
     groups, axis = q.group(ch["cur"], pv["cur"] if pv else {}, view, key=_kap_key, heading=heading, merge=False)
     trends = []
@@ -228,6 +244,41 @@ def chapters(token: str, rok: str = ""):
     """Old address of the kapitoly view; it is now a choice on Přehled and Oblasti."""
     _check(token)
     return RedirectResponse(f"/finance/rozpocet/nahled/{token}/oblasti?clen=kapitoly" + (f"&rok={rok}" if rok.isdigit() else ""))
+
+
+@pages.get("/kapitoly/{orj}", response_class=HTMLResponse)
+def indicator(request: Request, token: str, orj: str, ukazatel: str = "", rok: str = ""):
+    """A závazný ukazatel of a kapitola: the years we have its rozpis for, its lines and invoices.
+    The city's data has no ukazatel (only paragraf and položka), so it comes from the files only."""
+    base = _check(token)
+    ys = [y["year"] for y in q.years()]
+    found = {}
+    for y in kapitoly.years():
+        d = kapitoly.load(y)
+        for k in d["kapitoly"] + ([d["fond"]] if d.get("fond") else []):
+            if k["orj"] != orj:
+                continue
+            us = [u for u in k["ukazatele"] if u["name"] == ukazatel]
+            if us:
+                found[y] = {"k": k, "r": sum(u["r"] for u in us), "a": sum(u["a"] for u in us),
+                            "lines": [x for u in us for x in u["lines"]]}
+    if not found:
+        raise HTTPException(404)
+    year = int(rok) if rok.isdigit() and int(rok) in found else max(found)
+    f = found[year]
+    unit, fmt = ("mil. Kč", q.mil) if max(max(v["r"], v["a"]) for v in found.values()) >= 2000 else ("tis. Kč", q.tis)
+    series, ticks = q.columns([{"year": y, "r": v["r"], "a": v["a"]} for y, v in found.items()], sorted(found), 220, fmt)
+    pairs = sorted({(x["par"], x["pol"]) for x in f["lines"] if x["par"]}, key=lambda x: (x[0], x[1] or 0))
+    inv, n, s = q.invoices(year, pairs=pairs, limit=12)
+    lines = sorted(f["lines"], key=lambda x: -abs(x["r"]))
+    for x in lines:
+        x["pol_label"] = (names.POLOZKA.get(str(x["pol"])) or source.official("polozka", x["pol"]) or "") if x["pol"] else ""
+    name = ukazatel[:1].upper() + ukazatel[1:]
+    return _render(request, "ukazatel.html", _ctx(
+        request, base, "oblasti", year=year, orj=orj, name=name, ukazatel=ukazatel, kapitola=f["k"]["name"],
+        u_years=sorted(found), r=f["r"], a=f["a"], k_share=q.pct(f["r"], f["k"]["r"]), series=series, ticks=ticks,
+        unit=unit, fmt=fmt, lines=lines, invoices=inv, inv_n=n, inv_sum=s, describe=q.describe, kinds=names.ITEM_KIND,
+        period=kapitoly.load(year).get("period"), label=names.PARAGRAF))
 
 
 @pages.get("/oblasti/{par}", response_class=HTMLResponse)

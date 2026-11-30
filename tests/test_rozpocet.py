@@ -255,7 +255,7 @@ def test_kapitoly_are_a_choice_kept_in_links(monkeypatch, tmp_path):
     c = TestClient(app)
     html = c.get(base + "/oblasti?rok=2025&clen=kapitoly").text
     assert 'id="g-15"' in html and "Životní prostředí" in html and "čerpání rozpočtu" in html
-    assert "/oblasti/3631?rok=2025&amp;clen=kapitoly" in html            # proklik keeps the choice
+    assert "/kapitoly/15?ukazatel=" in html and "rok=2025&amp;clen=kapitoly" in html   # rows open their ukazatel
     assert "?rok=2024&amp;clen=kapitoly" in html                          # so does the year switch
     assert base + "/faktury?clen=kapitoly" in html                    # and the tabs
     assert "pohled=vyvoj&amp;clen=kapitoly" in html                   # same views as oblasti
@@ -273,6 +273,9 @@ def test_kapitoly_are_a_choice_kept_in_links(monkeypatch, tmp_path):
     monkeypatch.setattr(queries, "totals", lambda unit=None: {})
     monkeypatch.setattr(queries, "invoice_top", lambda year, unit=None, n=5: [])
     inv = c.get(base + "/faktury?rok=2025&kapitola=15&clen=kapitoly").text
+    page = c.get(base + "/kapitoly/15?ukazatel=" + "osvětlení a výzdoba (test)" + "&rok=2025&clen=kapitoly")
+    assert page.status_code == 200 and "Osvětlení a výzdoba (test)" in page.text and "Životní prostředí" in page.text
+    assert c.get(base + "/kapitoly/15?ukazatel=nic").status_code == 404
     assert seen["pairs"] == [("3631", 5169)] and "ze všech kapitol" in inv   # invoices of the kapitola
     r = c.get(base + "/kapitoly?rok=2025", follow_redirects=False)
     assert r.status_code == 307 and r.headers["location"].endswith("/oblasti?clen=kapitoly&rok=2025")

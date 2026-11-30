@@ -91,8 +91,8 @@ def group(cur: dict, prev: dict, view: str = "plan", key=names.key, heading=_odd
 
     def row(p, with_oddil):
         x = cur.get(p) or prev.get(p) and (0, 0, *prev[p][2:]) or (0, 0, "")
-        if len(x) > 4:    # a row with its own name and paragraf (a ukazatel of a kapitola)
-            return {"code": p, "par": x[4], "label": x[3], "official": x[2], "plan": x[0], "actual": x[1],
+        if len(x) > 4:    # a row with its own name and page (a kapitola's ukazatel or paragraf)
+            return {"code": p, "link": x[4], "label": x[3], "official": x[2], "plan": x[0], "actual": x[1],
                     "plan_label": mil(x[0]), "actual_label": mil(x[1]), "pct": pct(x[1], x[0]),
                     **_change(x[0], prev.get(p, (0,))[0], top)}
         official = x[2] if len(x) > 2 and x[2] else prev.get(p, (0, 0, ""))[2]
@@ -101,7 +101,8 @@ def group(cur: dict, prev: dict, view: str = "plan", key=names.key, heading=_odd
         off = f"{code} {official}".strip() if official else code
         if with_oddil:
             off += f", oddíl {names.key(par)}"
-        return {"code": p, "par": par, "label": names.PARAGRAF.get(par, official or par or "bez paragrafu"),
+        return {"code": p, "par": par, "link": f"/oblasti/{par}?" if len(par) == 4 and par.isdigit() else "",
+                "label": names.PARAGRAF.get(par, official or par or "bez paragrafu"),
                 "official": off, "plan": x[0], "actual": x[1], "plan_label": mil(x[0]), "actual_label": mil(x[1]),
                 "pct": pct(x[1], x[0]), **_change(x[0], prev.get(p, (0,))[0], top)}
 

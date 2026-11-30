@@ -70,7 +70,7 @@
 </table>
 </div>
 <p class="note rz-ov-legend">Pruh je celý rozpočet {{ mil(gt) }} mil. Kč. Orámovaný úsek je rozpočet {{ 'kapitoly' if clen else 'oblasti' }}, tmavá část to, co se z něj {{ "zatím " if running }}vyčerpalo.</p>
-<p class="note">{% if clen %}{% if chapters.estimate %}<b>Odhad.</b> Rozpis podle kapitol od úřadu za rok {{ year }} zatím nemáme. Kapitoly jsme dopočítali z rozklikávacího rozpočtu podle rozpisu roku {{ chapters.basis }}, takže se od skutečných čísel kapitol mohou mírně lišit. {% else %}Podle čerpání rozpočtu od ekonomického odboru úřadu, skutečnost za období {{ chapters.period }}. {% endif %}{% endif %}Podíl na rozpočtu: jaká část z celkového upraveného rozpočtu {{ mil(gt) }} mil. Kč připadá na {{ noun }}. Čerpání: kolik z peněz určených pro {{ noun }} obvod {{ "zatím " if running }}vyčerpal.</p>
+<p class="note">{% if clen %}{% if chapters.estimate %}<b>Odhad.</b> Rozpis podle kapitol za rok {{ year }} nemáme. Kapitoly jsme dopočítali z rozklikávacího rozpočtu podle rozpisu roku {{ chapters.basis }}, takže se od skutečných čísel kapitol mohou mírně lišit. {% else %}Podle čerpání rozpočtu od ekonomického odboru úřadu, skutečnost za období {{ chapters.period }}. {% endif %}{% endif %}Podíl na rozpočtu: jaká část z celkového upraveného rozpočtu {{ mil(gt) }} mil. Kč připadá na {{ noun }}. Čerpání: kolik z peněz určených pro {{ noun }} obvod {{ "zatím " if running }}vyčerpal.</p>
 {% endif %}
 
 {% if from_city %}{% set c = from_city %}

@@ -60,7 +60,7 @@
   <ol class="rz-rows">
     {% for r in g.rows %}
     <li class="rz-r ch t-{{ r.tone }}">
-      <p>{% if r.par|length == 4 %}<a href="{{ base }}/oblasti/{{ r.par }}?rok={{ year }}{{ cq }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %}</p>
+      <p>{% if r.link %}<a href="{{ base }}{{ r.link }}rok={{ year }}{{ cq }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %}</p>
       {{ dumbbell(r) }}
       <p class="rz-d">{{ r.d_label }}</p>
     </li>
@@ -76,7 +76,7 @@
   <ol class="rz-rows">
     {% for r in g.rows %}
     <li class="rz-r">
-      <p>{% if r.par|length == 4 %}<a href="{{ base }}/oblasti/{{ r.par }}?rok={{ year }}{{ cq }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %} <span class="off">({{ r.official }})</span></p>
+      <p>{% if r.link %}<a href="{{ base }}{{ r.link }}rok={{ year }}{{ cq }}">{{ r.label }}</a>{% else %}<b>{{ r.label }}</b>{% endif %} <span class="off">({{ r.official }})</span></p>
       <p class="rz-num" data-u="rozpočet">{{ r.plan_label }}</p>
       <p class="rz-num" data-u="skutečnost{{ zatim }}">{{ r.actual_label }}</p>
       <div class="rz-meter"><span class="rz-bar thin{{ ' zatim' if running }}"><i style="width:{{ r.pct }}%"></i></span><span style="font-size:.85rem;color:var(--ink-2)">{{ r.pct ~ ' %' if r.plan else '–' }}</span></div>
