@@ -340,7 +340,7 @@ def test_trends_share_of_spending_without_transfers():
     assert [round(p["as"], 2) for p in t[0]["points"]] == [0.3, 0.5]
     assert t[0]["points"][0]["a_h"] == 100 and t[0]["top"] == "30,0"   # 2025 is running: off the scale
     assert t[0]["points"][1]["a_h"] == 100 and t[0]["points"][0]["r_h"] == 0
-    by_year[2024]["98|rez"] = by_year[2025]["98|rez"] = (5.0, 0.0)
+    by_year[2024]["98|rez"] = by_year[2025]["98|rez"] = (5.0, 0.5)
     groups.append({"key": "98", "name": "Rezervy", "official": ""})
     assert "98" not in [g["key"] for g in q.trends(groups, by_year, 2025, key=k, share=True, transfers=("kp",))]
     groups.pop()

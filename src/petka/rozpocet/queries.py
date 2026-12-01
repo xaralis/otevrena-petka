@@ -152,10 +152,10 @@ def trends(groups: list[dict], by_year: dict[int, dict], year: int, key=names.ke
         if share:
             # only spent: the plan's base holds rezervy and unpaid investice, so its share would mean
             # something else. The running year (paid till summer, investice come late) stays off the scale.
-            if not any(p["as"] for p in pts):
-                continue
             closed = [p for p in pts if p["year"] < max(by_year)] or pts
-            top = max([p["as"] for p in closed] + [0.001])
+            top = max([p["as"] for p in closed] + [0.0])
+            if top < 0.01:   # rezervy and the like: never 1 % of spending, own scale would blow them up
+                continue
         else:
             top = max([max(p["r"], p["a"]) for p in pts] + [1])
         for p in pts:
