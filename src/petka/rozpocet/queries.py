@@ -131,8 +131,8 @@ def trends(groups: list[dict], by_year: dict[int, dict], year: int, key=names.ke
            transfers: tuple = ("odvod",)) -> list[dict]:
     """Each group of `groups` (the selected year's) over all years: plan and spent per year,
     on the group's own scale (small multiples). Ostatní sums whatever is not a named group.
-    With `share`, the bars are the group's share of all výdaje of that year (plan of plan,
-    spent of spent), so a group growing faster than the rest shows. `transfers` (odvod městu,
+    With `share`, the bars are the group's share of the year's skutečné výdaje, so a group growing
+    faster than the rest shows. `transfers` (odvod městu,
     převody, sociální fond) are left out of the base and of the groups then: money moved, not spent."""
     named = {g["key"] for g in groups if g["key"] != "ostatni"}
     skip = set(transfers) if share else set()
@@ -149,11 +149,19 @@ def trends(groups: list[dict], by_year: dict[int, dict], year: int, key=names.ke
             r, a = sum(x[0] for p, x in d.items() if pick(p)), sum(x[1] for p, x in d.items() if pick(p))
             tr, ta = totals[y]
             pts.append({"year": y, "r": r, "a": a, "rs": r / tr if tr else 0.0, "as": a / ta if ta else 0.0})
-        vr, va = ("rs", "as") if share else ("r", "a")
-        top = max([max(p[vr], p[va]) for p in pts] + [0.001 if share else 1])
+        if share:
+            # only spent: the plan's base holds rezervy and unpaid investice, so its share would mean
+            # something else. The running year (paid till summer, investice come late) stays off the scale.
+            if not any(p["as"] for p in pts):
+                continue
+            closed = [p for p in pts if p["year"] < max(by_year)] or pts
+            top = max([p["as"] for p in closed] + [0.001])
+        else:
+            top = max([max(p["r"], p["a"]) for p in pts] + [1])
         for p in pts:
-            p.update(r_h=round(p[vr] / top * 100), a_h=round(p[va] / top * 100), now=p["year"] == year,
-                     title=(f"{p['year']}: rozpočet {pc1(p['rs'])} %, skutečnost {pc1(p['as'])} % všech výdajů" if share
+            p.update(r_h=0 if share else round(p["r"] / top * 100),
+                     a_h=min(100, round((p["as"] if share else p["a"]) / top * 100)), now=p["year"] == year,
+                     title=(f"{p['year']}: {pc1(p['as'])} % skutečných výdajů" if share
                             else f"{p['year']}: rozpočet {mil(p['r'])}, skutečnost {mil(p['a'])} mil. Kč"))
         first = next((p for p in pts if p["a"]), pts[0])
         out.append({"key": g["key"], "name": g["name"], "official": g["official"], "points": pts,

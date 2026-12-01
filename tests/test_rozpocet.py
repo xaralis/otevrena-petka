@@ -338,6 +338,11 @@ def test_trends_share_of_spending_without_transfers():
     t = q.trends(groups, by_year, 2025, key=k, share=True, transfers=("kp",))
     assert [g["key"] for g in t] == ["14", "15"]
     assert [round(p["as"], 2) for p in t[0]["points"]] == [0.3, 0.5]
-    assert t[0]["points"][1]["a_h"] == 100 and t[0]["top"] == "50,0"
-    plain = q.trends(groups, by_year, 2025, key=k)
+    assert t[0]["points"][0]["a_h"] == 100 and t[0]["top"] == "30,0"   # 2025 is running: off the scale
+    assert t[0]["points"][1]["a_h"] == 100 and t[0]["points"][0]["r_h"] == 0
+    by_year[2024]["98|rez"] = by_year[2025]["98|rez"] = (5.0, 0.0)
+    groups.append({"key": "98", "name": "Rezervy", "official": ""})
+    assert "98" not in [g["key"] for g in q.trends(groups, by_year, 2025, key=k, share=True, transfers=("kp",))]
+    groups.pop()
+    plain = q.trends(groups, {y: {c: v for c, v in d.items() if not c.startswith("98")} for y, d in by_year.items()}, 2025, key=k)
     assert len(plain) == 3 and plain[0]["top"] == "0,1"
