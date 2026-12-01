@@ -151,13 +151,13 @@ def _kap_heading(names_: dict):
     return heading
 
 
-def _groups(clen: str, year: int, view: str, ys: list[int]) -> dict:
+def _groups(clen: str, year: int, view: str, ys: list[int], share: bool = False) -> dict:
     """Groups of the year for either breakdown, with the trend over the years for view "vyvoj".
     Both views go through queries.group; only the grouping differs (oddíl / kapitola)."""
     if not clen:
         cur, prev = q.by_paragraph(year), (q.by_paragraph(year - 1) if (year - 1) in ys else {})
         groups, axis = q.group(cur, prev, view)
-        trends = q.trends(groups, {y: q.by_paragraph(y) for y in ys}, year) if view == "vyvoj" else []
+        trends = q.trends(groups, {y: q.by_paragraph(y) for y in ys}, year, share=share) if view == "vyvoj" else []
         return {"groups": groups, "axis": axis, "trends": trends, "chapters": None,
                 "total": sum(g["plan"] for g in groups)}
     ch = _chapters(year)
@@ -170,7 +170,8 @@ def _groups(clen: str, year: int, view: str, ys: list[int]) -> dict:
     groups, axis = q.group(ch["cur"], pv["cur"] if pv else {}, view, key=_kap_key, heading=heading, merge=False)
     trends = []
     if view == "vyvoj":
-        trends = q.trends(groups, {y: (_chapters(y) or {}).get("cur", {}) for y in ys}, year, key=_kap_key)
+        trends = q.trends(groups, {y: (_chapters(y) or {}).get("cur", {}) for y in ys}, year, key=_kap_key, share=share,
+                           transfers=("kp", "16"))
     return {"groups": groups, "axis": axis, "trends": trends, "chapters": ch, "total": ch["total"]}
 
 
@@ -218,15 +219,16 @@ def overview(request: Request, token: str, rok: str = ""):
 
 
 @pages.get("/oblasti", response_class=HTMLResponse)
-def areas(request: Request, token: str, rok: str = "", pohled: str = ""):
+def areas(request: Request, token: str, rok: str = "", pohled: str = "", mira: str = ""):
     base = _check(token)
     ys = [y["year"] for y in q.years()]
     year = _year(rok, ys)
     view = pohled if pohled in ("zmena", "vyvoj") else "plan"
     if view == "zmena" and (year - 1) not in ys:
         view = "plan"
-    g = _groups(_clen(request), year, view, ys)
-    return _render(request, "oblasti.html", _ctx(request, base, "oblasti", year=year, view=view, **g))
+    share = view == "vyvoj" and mira == "podil"
+    g = _groups(_clen(request), year, view, ys, share=share)
+    return _render(request, "oblasti.html", _ctx(request, base, "oblasti", year=year, view=view, share=share, pc1=q.pc1, **g))
 
 
 def _item(par: str, item: int, ys: list[int]) -> dict | None:

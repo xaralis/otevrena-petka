@@ -327,3 +327,17 @@ def test_ukazatel_key_strips_pdf_suffix_date_and_uses_aliases():
     assert kapitoly.key("33", "příspěvky a dary") == kapitoly.key("33", "příspěvky")
     assert kapitoly.key("14", "výpočetní technika (provoz)") == "výpočetní technika"
     assert kapitoly.key("15", "příspěvky a dary") == "příspěvky a dary"
+
+
+def test_trends_share_of_spending_without_transfers():
+    from petka.rozpocet import queries as q
+    by_year = {2024: {"14|a": (40.0, 30.0), "15|b": (60.0, 70.0), "kp|c": (100.0, 100.0)},
+               2025: {"14|a": (50.0, 50.0), "15|b": (50.0, 50.0), "kp|c": (10.0, 10.0)}}
+    groups = [{"key": k, "name": k, "official": ""} for k in ("14", "15", "kp")]
+    k = lambda c: c.split("|")[0]
+    t = q.trends(groups, by_year, 2025, key=k, share=True, transfers=("kp",))
+    assert [g["key"] for g in t] == ["14", "15"]
+    assert [round(p["as"], 2) for p in t[0]["points"]] == [0.3, 0.5]
+    assert t[0]["points"][1]["a_h"] == 100 and t[0]["top"] == "50,0"
+    plain = q.trends(groups, by_year, 2025, key=k)
+    assert len(plain) == 3 and plain[0]["top"] == "0,1"

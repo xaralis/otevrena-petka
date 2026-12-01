@@ -122,25 +122,43 @@ def group(cur: dict, prev: dict, view: str = "plan", key=names.key, heading=_odd
     return groups, axis
 
 
-def trends(groups: list[dict], by_year: dict[int, dict], year: int, key=names.key) -> list[dict]:
+def pc1(v: float) -> str:
+    """0.1234 -> '12,3'"""
+    return f"{v * 100:.1f}".replace(".", ",")
+
+
+def trends(groups: list[dict], by_year: dict[int, dict], year: int, key=names.key, share: bool = False,
+           transfers: tuple = ("odvod",)) -> list[dict]:
     """Each group of `groups` (the selected year's) over all years: plan and spent per year,
-    on the group's own scale (small multiples). Ostatní sums whatever is not a named group."""
+    on the group's own scale (small multiples). Ostatní sums whatever is not a named group.
+    With `share`, the bars are the group's share of all výdaje of that year (plan of plan,
+    spent of spent), so a group growing faster than the rest shows. `transfers` (odvod městu,
+    převody, sociální fond) are left out of the base and of the groups then: money moved, not spent."""
     named = {g["key"] for g in groups if g["key"] != "ostatni"}
+    skip = set(transfers) if share else set()
+    totals = {y: (sum(x[0] for p, x in d.items() if key(p) not in skip),
+                  sum(x[1] for p, x in d.items() if key(p) not in skip)) for y, d in by_year.items()}
     out = []
     for g in groups:
-        pick = (lambda p: key(p) not in named) if g["key"] == "ostatni" else (lambda p, k=g["key"]: key(p) == k)
+        if g["key"] in skip:
+            continue
+        pick = (lambda p: key(p) not in named and key(p) not in skip) if g["key"] == "ostatni" else (lambda p, k=g["key"]: key(p) == k)
         pts = []
         for y in sorted(by_year):
             d = by_year[y]
-            pts.append({"year": y, "r": sum(x[0] for p, x in d.items() if pick(p)),
-                        "a": sum(x[1] for p, x in d.items() if pick(p))})
-        top = max([max(p["r"], p["a"]) for p in pts] + [1])
+            r, a = sum(x[0] for p, x in d.items() if pick(p)), sum(x[1] for p, x in d.items() if pick(p))
+            tr, ta = totals[y]
+            pts.append({"year": y, "r": r, "a": a, "rs": r / tr if tr else 0.0, "as": a / ta if ta else 0.0})
+        vr, va = ("rs", "as") if share else ("r", "a")
+        top = max([max(p[vr], p[va]) for p in pts] + [0.001 if share else 1])
         for p in pts:
-            p.update(r_h=round(p["r"] / top * 100), a_h=round(p["a"] / top * 100), now=p["year"] == year,
-                     title=f"{p['year']}: rozpočet {mil(p['r'])}, skutečnost {mil(p['a'])} mil. Kč")
+            p.update(r_h=round(p[vr] / top * 100), a_h=round(p[va] / top * 100), now=p["year"] == year,
+                     title=(f"{p['year']}: rozpočet {pc1(p['rs'])} %, skutečnost {pc1(p['as'])} % všech výdajů" if share
+                            else f"{p['year']}: rozpočet {mil(p['r'])}, skutečnost {mil(p['a'])} mil. Kč"))
         first = next((p for p in pts if p["a"]), pts[0])
-        out.append({"key": g["key"], "name": g["name"], "official": g["official"], "points": pts, "top": mil(top),
-                    "first": first, "last_closed": next((p for p in reversed(pts) if p["year"] < max(by_year)), pts[-1])})
+        out.append({"key": g["key"], "name": g["name"], "official": g["official"], "points": pts,
+                    "top": pc1(top) if share else mil(top), "first": first,
+                    "last_closed": next((p for p in reversed(pts) if p["year"] < max(by_year)), pts[-1])})
     return out
 
 

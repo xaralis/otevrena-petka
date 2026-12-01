@@ -15,7 +15,7 @@
 {% include "rozpocet/_kapitoly_chybi.html" %}
 {% else %}
 {% if clen %}{% include "rozpocet/_kapitoly.html" %}{% endif %}
-<p class="note" style="margin:0 0 2.2rem">{% if view == 'vyvoj' %}Každá {{ 'kapitola' if clen else 'oblast' }} od roku {{ years[0] }}: obrys je upravený rozpočet, výplň skutečnost. Každý graf má vlastní měřítko, maximum je napsané vlevo nahoře.{% elif view == 'zmena' %}Upravený rozpočet na rok {{ year }} proti rozpočtu na rok {{ year - 1 }}, osa v mil. Kč. Seřazeno od největšího nárůstu po největší pokles. Částky uvidíte po najetí na čáru. Účely pod 50 tis. Kč v obou letech vynecháváme.{% else %}Upravený rozpočet na rok {{ year }}: {{ mil(total) }} mil. Kč. {{ status(year) }}{% endif %}</p>
+<p class="note" style="margin:0 0 2.2rem">{% if view == 'vyvoj' and share %}Každá {{ 'kapitola' if clen else 'oblast' }} od roku {{ years[0] }} jako podíl na výdajích obvodu v daném roce, bez {{ 'převodů mezi obvodem, městem a sociálním fondem a bez sociálního fondu' if clen else 'odvodu městu z poplatku za odpad' }}: obrys je podíl na upraveném rozpočtu, výplň podíl na skutečnosti. Když podíl roste, {{ 'kapitola' if clen else 'oblast' }} přibírá rychleji než zbytek rozpočtu. Každý graf má vlastní měřítko, maximum je napsané vlevo nahoře.{% elif view == 'vyvoj' %}Každá {{ 'kapitola' if clen else 'oblast' }} od roku {{ years[0] }}: obrys je upravený rozpočet, výplň skutečnost. Každý graf má vlastní měřítko, maximum je napsané vlevo nahoře.{% elif view == 'zmena' %}Upravený rozpočet na rok {{ year }} proti rozpočtu na rok {{ year - 1 }}, osa v mil. Kč. Seřazeno od největšího nárůstu po největší pokles. Částky uvidíte po najetí na čáru. Účely pod 50 tis. Kč v obou letech vynecháváme.{% else %}Upravený rozpočet na rok {{ year }}: {{ mil(total) }} mil. Kč. {{ status(year) }}{% endif %}</p>
 
 {% if view == 'zmena' %}
 <div class="rz-scale">
@@ -30,18 +30,26 @@
 {%- endmacro %}
 
 {% if view == 'vyvoj' %}
+<nav class="switch" aria-label="Míra" style="margin:0 0 1rem;--sw:11rem">
+  <a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=vyvoj{{ cq }}#vyber"{% if not share %} aria-current="page"{% endif %}>V korunách</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=vyvoj&amp;mira=podil{{ cq }}#vyber"{% if share %} aria-current="page"{% endif %}>Podíl na výdajích</a>
+</nav>
 <p class="rz-legend"><span><i class="k-plan"></i>upravený rozpočet</span><span><i class="k-spent"></i>skutečnost</span><span><i class="k-now"></i>{{ years[-1] }}: zatím</span></p>
 <ol class="rz-trends">
 {% for t in trends %}
   <li id="g-{{ t.key }}" style="scroll-margin-top:1rem">
     <div><h3>{{ t.name }}</h3><p class="off">{{ t.official }}</p></div>
     <div class="rz-spark" role="img" aria-label="{{ t.name }}: {% for p in t.points %}{{ p.title }}{{ '; ' if not loop.last }}{% endfor %}">
-      <span class="rz-spark-top">max. {{ t.top }} mil. Kč</span>
-      {% for p in t.points %}<div class="rz-spark-col rz-tip" data-tip="{{ p.year }}: rozpočet {{ mil(p.r) }} · skutečnost {{ mil(p.a) }} mil. Kč"><i class="r" style="height:{{ p.r_h }}%"></i><i class="a{{ ' now' if p.year == years[-1] and running }}" style="height:{{ p.a_h }}%"></i></div>{% endfor %}
+      <span class="rz-spark-top">max. {{ t.top }} {{ '%' if share else 'mil. Kč' }}</span>
+      {% for p in t.points %}<div class="rz-spark-col rz-tip" data-tip="{% if share %}{{ p.year }}: rozpočet {{ pc1(p.rs) }} %, skutečnost {{ pc1(p['as']) }} %{% else %}{{ p.year }}: rozpočet {{ mil(p.r) }}, skutečnost {{ mil(p.a) }} mil. Kč{% endif %}"><i class="r" style="height:{{ p.r_h }}%"></i><i class="a{{ ' now' if p.year == years[-1] and running }}" style="height:{{ p.a_h }}%"></i></div>{% endfor %}
       <span class="rz-spark-y">{{ years[0] }}</span><span class="rz-spark-y end">{{ years[-1] }}</span>
     </div>
+    {% if share %}
+    <p class="rz-num"><small>podíl {{ t.first.year }}</small><b>{{ pc1(t.first['as']) }}</b> <span class="rz-unit">%</span></p>
+    <p class="rz-num"><small>podíl {{ t.last_closed.year }}</small><b>{{ pc1(t.last_closed['as']) }}</b> <span class="rz-unit">%</span></p>
+    {% else %}
     <p class="rz-num"><small>skutečnost {{ t.first.year }}</small><b>{{ mil(t.first.a) }}</b> <span class="rz-unit">mil. Kč</span></p>
     <p class="rz-num"><small>skutečnost {{ t.last_closed.year }}</small><b>{{ mil(t.last_closed.a) }}</b> <span class="rz-unit">mil. Kč</span></p>
+    {% endif %}
   </li>
 {% endfor %}
 </ol>
