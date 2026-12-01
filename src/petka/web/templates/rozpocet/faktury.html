@@ -2,42 +2,42 @@
 {% from "_portal.html" import search_box %}
 {% block title %}Faktury {{ year }}{% endblock %}
 {% block band_extra %}
-{% call search_box("fq", base ~ "/faktury", "Hledat ve fakturách", "Co hledáte? Třeba chodník, Lexova nebo seč", hledat, name="hledat") %}<input type="hidden" name="rok" value="{{ year }}">{% endcall %}
+{% call search_box("fq", base ~ "/faktury", "Hledat ve fakturách", "Co hledáte? Třeba chodník, Lexova nebo seč", hledat, name="hledat") %}<input type="hidden" name="rok" value="{{ year }}">{% if not clen %}<input type="hidden" name="clen" value="odvetvi">{% endif %}{% endcall %}
 {% endblock %}
 {% block main %}
 <form class="sentence" action="{{ base }}/faktury" method="get" aria-label="Filtry">
-  {% if hledat %}<input type="hidden" name="hledat" value="{{ hledat }}">{% endif %}
+  {% if hledat %}<input type="hidden" name="hledat" value="{{ hledat }}">{% endif %}{% if not clen %}<input type="hidden" name="clen" value="odvetvi">{% endif %}
   <p>
     <span class="seg"><span class="w">Faktury z roku</span><span class="m">Rok</span>
     <select name="rok" aria-label="Rok">{% for y in years|reverse %}<option{% if y == year %} selected{% endif %}>{{ y }}</option>{% endfor %}</select></span>
-    <span class="seg"><span class="m">Oblast</span>
-    <select name="oblast" aria-label="Oblast"><option value="">ze všech oblastí</option>{% for k, n in oblasti %}<option value="{{ k }}"{% if k == oblast %} selected{% endif %}>{{ n|lower }}</option>{% endfor %}</select><span class="w">,</span></span>
+    <span class="seg"><span class="m">{{ 'Kapitola' if clen else 'Odvětví' }}</span>
+    <select name="{{ 'kapitola' if clen else 'oblast' }}" aria-label="{{ 'Kapitola' if clen else 'Odvětví' }}"><option value="">{{ 'ze všech kapitol' if clen else 'ze všech odvětví' }}</option>{% for k, n in oblasti %}<option value="{{ k }}"{% if k == oblast %} selected{% endif %}>{{ n|lower }}</option>{% endfor %}</select><span class="w">,</span></span>
     <span class="seg"><span class="w">seřazené</span><span class="m">Řadit</span>
-    <select name="razeni" aria-label="Řazení"><option value="castka">podle částky</option><option value="oblast"{% if razeni == 'oblast' %} selected{% endif %}>podle oblasti</option></select></span>
+    <select name="razeni" aria-label="Řazení"><option value="castka">podle částky</option><option value="oblast"{% if razeni == 'oblast' %} selected{% endif %}>podle {{ 'účelu' if clen else 'odvětví' }}</option></select></span>
   </p>
-  <div class="sentence-go"><button type="submit">Zobrazit</button>{% if oblast or razeni == 'oblast' or hledat %}<a href="{{ base }}/faktury?rok={{ year }}">Zrušit výběr</a>{% endif %}</div>
+  <div class="sentence-go"><button type="submit">Zobrazit</button>{% if oblast or razeni == 'oblast' or hledat %}<a href="{{ base }}/faktury?rok={{ year }}{{ cq }}">Zrušit výběr</a>{% endif %}</div>
 </form>
 
 <div class="rz-two" style="margin-top:2rem">
   <div>
     {% if hledat or oblast %}
-    <p style="margin:0 0 1.2rem;font-size:1.15rem;font-weight:600">{{ n }} faktur za {{ mil(s) }} mil. Kč{% if hledat %} odpovídá „{{ hledat }}“{% endif %}</p>
+    <p style="margin:0 0 1.2rem;font-size:1.15rem;font-weight:600">{{ n }} {{ 'faktura' if n == 1 else ('faktury' if 1 < n < 5 else 'faktur') }} za {{ mil(s) }} mil. Kč{% if hledat %} odpovídá „{{ hledat }}“{% endif %}</p>
     {% else %}
-    <p style="margin:0 0 .3rem;font-size:1.15rem;font-weight:600">{{ 'Letos zatím' if year == years[-1] else 'V roce ' ~ year }} {{ all_n }} faktur za {{ mil(all_s) }} mil. Kč</p>
+    <p style="margin:0 0 .3rem;font-size:1.15rem;font-weight:600">{{ all_n }} {{ 'faktura' if all_n == 1 else ('faktury' if 1 < all_n < 5 else 'faktur') }} za {{ mil(all_s) }} mil. Kč {{ 'letos zatím' if year == years[-1] else 'v roce ' ~ year }}</p>
     <p class="rz-lead" style="margin-bottom:1.2rem">Fakturou obvod platí {{ 'necelou polovinu' if share < 50 else 'víc než polovinu' }} svých výdajů ({{ share }} %). Zbytek jsou mzdy, odvody, příspěvky a převody městu.</p>
     {% endif %}
     {% if rows %}
-    <ol class="rz-inv">{% for f in rows %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a> · {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
-    {% set qs = 'rok=' ~ year ~ ('&oblast=' ~ oblast if oblast else '') ~ ('&razeni=oblast' if razeni == 'oblast' else '') ~ ('&hledat=' ~ hledat|urlencode if hledat else '') %}
+    <ol class="rz-inv">{% for f in rows %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a>, {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
+    {% set qs = 'rok=' ~ year ~ (('&kapitola=' if clen else '&oblast=') ~ oblast if oblast else '') ~ ('&razeni=oblast' if razeni == 'oblast' else '') ~ ('&hledat=' ~ hledat|urlencode if hledat else '') ~ cq %}
     <div class="pager"><span class="muted">{{ (page - 1) * 20 + 1 }}–{{ [page * 20, n]|min }} z {{ n }}</span><span style="display:flex;gap:1rem">{% if page > 1 %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page - 1 }}">← Předchozí</a>{% endif %}{% if page < pages %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page + 1 }}">Další →</a>{% endif %}</span></div>
-    {% else %}<div class="empty">Nic jsme nenašli. Zkuste jiné slovo nebo všechny oblasti.</div>{% endif %}
+    {% else %}<div class="empty">Nic jsme nenašli. Zkuste jiné slovo nebo {{ 'všechny kapitoly' if clen else 'všechna odvětví' }}.</div>{% endif %}
     {% if year == years[-1] %}<p class="note">Stav k {{ as_of[year]|d }}.</p>{% endif %}
   </div>
   <aside>
     <h3 class="side-h">{{ 'Letos nejnákladnější' if year == years[-1] else 'Nejnákladnější v roce ' ~ year }}</h3>
-    <ul class="rz-top">{% for t in top %}<li><a href="{{ base }}/oblasti/{{ t.paragraph }}?rok={{ year }}">{{ label.get(t.paragraph|string, t.name) }}</a><span style="white-space:nowrap"><b>{{ mil(t.s) }}</b> <span class="rz-unit">mil. Kč</span></span></li>{% endfor %}</ul>
+    <ul class="rz-top">{% for t in top %}<li><a href="{{ base }}/oblasti/{{ t.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(t.paragraph|string, t.name) }}</a><span style="white-space:nowrap"><b>{{ mil(t.s) }}</b> <span class="rz-unit">mil. Kč</span></span></li>{% endfor %}</ul>
     <h3 class="side-h" style="margin-top:1.6rem">Zkratky v popisech</h3>
-    <dl class="rz-abbr"><dt>DH</dt><dd>dětské hřiště</dd><dt>VDZ</dt><dd>vodorovné dopravní značení</dd><dt>PD</dt><dd>projektová dokumentace</dd><dt>TDI</dt><dd>technický dozor investora</dd><dt>MO V</dt><dd>městský obvod Pardubice V</dd></dl>
+    <dl class="rz-abbr"><dt>DH</dt><dd>dětské hřiště</dd><dt>VDZ</dt><dd>vodorovné dopravní značení</dd><dt>PD</dt><dd>projektová dokumentace</dd><dt>TDI</dt><dd>technický dozor investora</dd><dt>MO V</dt><dd>městský obvod Pardubice V</dd><dt>DDHM</dt><dd>drobný dlouhodobý hmotný majetek</dd><dt>TZ</dt><dd>technické zhodnocení</dd><dt>MmP</dt><dd>Magistrát města Pardubic</dd></dl>
     <h3 class="side-h" style="margin-top:1.6rem">Smlouvy</h3>
     <p style="margin:0;color:var(--ink-2)">Smlouvy nad 50 tisíc Kč obvod zveřejňuje v <a href="https://smlouvy.gov.cz/">registru smluv</a>. Propojit je s fakturami chceme v připravované sekci Smlouvy.</p>
   </aside>

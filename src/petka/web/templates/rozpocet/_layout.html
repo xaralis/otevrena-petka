@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 {% block before_hero %}<div class="rz-note-preview"><div class="wrap">Náhled k připomínkám, zatím neveřejný. Odkaz prosím dál nesdílejte.</div></div>{% endblock %}
+{% set cq1 = "" if clen else "?clen=odvetvi" %}{% set yq = ('?rok=' ~ year ~ cq) if year else cq1 %}
 {% block hero %}
 {% from "_portal.html" import band %}
-{% set h1 %}{% block h1 %}Kolik obvod utrácí a za co?{% endblock %}{% endset %}
-{% set lead %}{% block lead %}Peníze Pětky od roku {{ years[0] }}: kolik zastupitelé naplánovali, kolik se opravdu utratilo a za co.{% endblock %}{% endset %}
+{% set h1 %}{% block h1 %}{% if tab == 'oblasti' %}{{ 'Kapitoly rozpočtu' if clen else 'Za co obvod platí' }}{% elif tab == 'faktury' %}Faktury obvodu{% elif tab == 'jak' %}Jak rozpočet vzniká{% else %}Kolik obvod utrácí a za co?{% endif %}{% endblock %}{% endset %}
+{% set lead %}{% block lead %}Peníze Pětky od roku {{ years[0] }}: jaký rozpočet zastupitelé schválili, kolik se z něj skutečně vyčerpalo a za co.{% endblock %}{% endset %}
 {% set extra %}{% block band_extra %}{% endblock %}{% endset %}
-{% call band(h1|trim, lead|trim, tabs=[('Přehled', base, tab == 'prehled'), ('Oblasti', base ~ '/oblasti', tab == 'oblasti'), ('Faktury', base ~ '/faktury', tab == 'faktury'), ('Jak rozpočet vzniká', base ~ '/jak-vznika', tab == 'jak')], label='Rozpočet') %}{{ extra }}{% endcall %}
+{% call band(h1|trim, lead|trim, tabs=[('Přehled', base ~ yq, tab == 'prehled'), ('Kapitoly' if clen else 'Odvětví', base ~ '/oblasti' ~ yq, tab == 'oblasti'), ('Faktury', base ~ '/faktury' ~ yq, tab == 'faktury'), ('Jak rozpočet vzniká', base ~ '/jak-vznika' ~ cq1, tab == 'jak')], label='Rozpočet') %}{{ extra }}{% endcall %}
 {% endblock %}

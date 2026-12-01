@@ -1,5 +1,10 @@
 {% macro year_switch(url, current, extra='') -%}
-<nav class="switch" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in years %}<a href="{{ url }}?rok={{ y }}{{ extra }}#vyber"{% if y == current %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav>
+<nav class="switch switch-years" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in years %}<a href="{{ url }}?rok={{ y }}{{ extra }}{{ cq }}#vyber"{% if y == current %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav><script>(function(n){var c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft+c.offsetWidth-n.clientWidth+8})(document.currentScript.previousElementSibling)</script>
+{%- endmacro %}
+{# Oblasti (state classification, comparable with other districts) or the district's own kapitoly.
+   Kapitoly are the default; ?clen=odvetvi travels through every link of the section. #}
+{% macro clen_switch(url, year, anchor='', extra='') -%}
+<nav class="switch" aria-label="Členění výdajů" style="margin:0;--sw:13rem"><a href="{{ url }}?rok={{ year }}{{ extra }}{{ anchor }}"{% if clen %} aria-current="page"{% endif %}>Podle kapitol obvodu</a><a href="{{ url }}?rok={{ year }}{{ extra }}&amp;clen=odvetvi{{ anchor }}"{% if not clen %} aria-current="page"{% endif %}>Podle odvětví</a></nav>
 {%- endmacro %}
 {% macro status(year) -%}
 {% if year == years[-1] and as_of[year] and as_of[year].year == year %}Stav ke dni {{ as_of[year]|d }}. Rok ještě běží, čísla budou růst.{% else %}Rok {{ year }} je uzavřený, čísla jsou konečná.{% endif %}
@@ -12,9 +17,16 @@
   <div class="rz-plot" style="height:{{ h }}px;gap:0 10px">
     {% for k in ticks %}<i style="bottom:{{ k.pos }}px"></i>{% endfor %}
     {% for m in (marks if size != 'small' else []) %}<div class="rz-mark" aria-hidden="true" style="left:calc((100% + 10px) * {{ m.a }} / {{ m.n }} - 10px * {{ m.fa }});width:calc((100% + 10px) * {{ m.b - m.a }} / {{ m.n }} - 10px * {{ m.fb - m.fa }})"><b>{{ m.label }}</b></div>{% endfor %}
-    {% for s in series %}<div class="rz-col rz-tip" style="height:{{ s.r_h }}px" data-tip="{{ s.year }}: plán {{ fmt(s.r) }}, utraceno {{ fmt(s.a) }} {{ unit }}"><div class="{{ 'now' if s.year == years[-1] and as_of[s.year] and as_of[s.year].year == s.year else '' }}" style="height:{{ s.a_h }}px">{% if s.a %}<b{% if s.a_h < 24 %} class="low"{% endif %}>{{ s.label }}</b>{% endif %}</div>{% if s.r %}<span>{{ fmt(s.r) }}</span>{% endif %}</div>{% endfor %}
+    {% for s in series %}<div class="rz-col rz-tip" style="height:{{ s.r_h }}px" data-tip="{{ s.year }}: rozpočet {{ fmt(s.r) }}, skutečnost {{ fmt(s.a) }} {{ unit }}"><div class="{{ 'now' if s.year == years[-1] and as_of[s.year] and as_of[s.year].year == s.year else '' }}" style="height:{{ s.a_h }}px">{% if s.a %}<b{% if s.a_h < 24 %} class="low"{% endif %}>{{ s.label }}</b>{% endif %}</div>{% if s.r %}<span>{{ fmt(s.r) }}</span>{% endif %}</div>{% endfor %}
   </div>
   <div></div>
   <div class="rz-years" style="gap:0 10px">{% for s in series %}<span>{{ s.year }}</span>{% endfor %}</div>
 </div>
+{%- endmacro %}
+
+{# Above the data when the numbers are not for the whole year: kapitoly from the last podklad
+   (period shorter than leden-prosinec) or the running year. Plain grey, not a warning. #}
+{% macro partial_period(period) -%}{{ 'y' if period and not period.startswith('leden-prosinec') else '' }}{%- endmacro %}
+{% macro data_banner(year, source='', period='') -%}
+<div class="rz-banner" role="note">{% if period and not period.startswith('leden-prosinec') %}<b>{% if source and ' k ' in source %}Stav k {{ source.rsplit(' k ', 1)[1] }}.{% else %}Stav podle posledního podkladu.{% endif %}</b> Kapitoly za rok {{ year }} jsou podle {{ source or 'posledního podkladu ekonomického odboru' }}. Skutečnost je jen za období {{ period }}, čerpání proto vychází nižší, než bude na konci roku.{% else %}<b>Rok {{ year }} ještě běží.</b> Čísla jsou ke dni {{ as_of[year]|d }}, skutečnost do konce roku poroste.{% endif %}</div>
 {%- endmacro %}
