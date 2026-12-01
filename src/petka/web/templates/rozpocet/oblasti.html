@@ -1,5 +1,5 @@
 {% extends "rozpocet/_layout.html" %}
-{% from "rozpocet/_macros.html" import year_switch, clen_switch, status with context %}
+{% from "rozpocet/_macros.html" import year_switch, clen_switch, status, data_banner, partial_period with context %}
 {% block title %}{{ 'Kapitoly' if clen else 'Výdaje podle odvětví' }} rozpočtu {{ year }}{% endblock %}
 {% block main %}
 <div id="vyber" style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-bottom:.8rem;scroll-margin-top:1rem">
@@ -17,10 +17,7 @@
 {% if clen and not chapters %}
 {% include "rozpocet/_kapitoly_chybi.html" %}
 {% else %}
-{% set partial = clen and chapters and chapters.period and not chapters.period.startswith('leden-prosinec') %}
-{% if partial or (running and view != 'vyvoj') %}
-<div class="rz-banner" role="note"><b>{% if partial %}Čísla k poslední změně, kterou máme{% else %}Rok {{ year }} ještě běží{% endif %}</b>
-<p>{% if partial %}Kapitoly za rok {{ year }} jsou podle {{ chapters.source or 'posledního podkladu ekonomického odboru' }}. Skutečnost je proto jen za období {{ chapters.period }}, ne za celý rok, a čerpání vychází nižší.{% else %}Čísla jsou ke dni {{ as_of[year]|d }}. Skutečnost do konce roku poroste, nízké čerpání je proto zatím běžné.{% endif %}</p></div>
+{% if (clen and chapters and partial_period(chapters.period)) or (running and view != 'vyvoj') %}{{ data_banner(year, chapters.source if clen and chapters else '', chapters.period if clen and chapters else '') }}
 {% else %}<div style="height:1.4rem"></div>{% endif %}
 
 {% if view == 'zmena' %}

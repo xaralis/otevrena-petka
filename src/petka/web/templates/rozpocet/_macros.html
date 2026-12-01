@@ -23,3 +23,10 @@
   <div class="rz-years" style="gap:0 10px">{% for s in series %}<span>{{ s.year }}</span>{% endfor %}</div>
 </div>
 {%- endmacro %}
+
+{# Above the data when the numbers are not for the whole year: kapitoly from the last podklad
+   (period shorter than leden-prosinec) or the running year. Plain grey, not a warning. #}
+{% macro partial_period(period) -%}{{ 'y' if period and not period.startswith('leden-prosinec') else '' }}{%- endmacro %}
+{% macro data_banner(year, source='', period='') -%}
+<div class="rz-banner" role="note">{% if period and not period.startswith('leden-prosinec') %}<b>Čísla k poslední změně, kterou máme.</b> Kapitoly za rok {{ year }} jsou podle {{ source or 'posledního podkladu ekonomického odboru' }}. Skutečnost je jen za období {{ period }}, čerpání proto vychází nižší, než bude na konci roku.{% else %}<b>Rok {{ year }} ještě běží.</b> Čísla jsou ke dni {{ as_of[year]|d }}, skutečnost do konce roku poroste.{% endif %}</div>
+{%- endmacro %}

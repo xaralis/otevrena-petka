@@ -1,5 +1,5 @@
 {% extends "rozpocet/_layout.html" %}
-{% from "rozpocet/_macros.html" import columns with context %}
+{% from "rozpocet/_macros.html" import columns, data_banner, partial_period with context %}
 {% block title %}{{ name }} – rozpočet {{ year }}{% endblock %}
 {% block h1 %}{{ name }}{% endblock %}
 {% block lead %}Závazný ukazatel kapitoly {{ kapitola }} ve schváleném rozpočtu obvodu.{% endblock %}
@@ -8,6 +8,7 @@
 <div id="vyber" style="margin-bottom:1.6rem;scroll-margin-top:1rem">
   <nav class="switch switch-years" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in u_years %}<a href="{{ base }}/kapitoly/{{ orj }}?ukazatel={{ ukazatel|urlencode }}&amp;rok={{ y }}{{ cq }}#vyber"{% if y == year %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav><script>(function(n){var c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft+c.offsetWidth-n.clientWidth+8})(document.currentScript.previousElementSibling)</script>
 </div>
+{% if partial_period(period) %}{{ data_banner(year, source, period) }}{% endif %}
 <div class="rz-two">
   <div>
     <h2 style="margin-top:0">Kolik to stálo rok od roku</h2>

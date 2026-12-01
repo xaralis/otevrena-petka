@@ -1,5 +1,5 @@
 {% extends "rozpocet/_layout.html" %}
-{% from "rozpocet/_macros.html" import year_switch, clen_switch, status with context %}
+{% from "rozpocet/_macros.html" import year_switch, clen_switch, status, data_banner, partial_period with context %}
 {% block title %}Rozpočet {{ year }}{% endblock %}
 {% block main %}
 {% set v = t.vydaje %}{% set p = t.prijmy %}{% set f = t.financovani %}
@@ -64,6 +64,7 @@
 {% if clen and not chapters %}
 {% include "rozpocet/_kapitoly_chybi.html" %}
 {% else %}
+{% if clen and partial_period(chapters.period) %}{{ data_banner(year, chapters.source, chapters.period) }}{% endif %}
 {% set gt = gtotal if clen else v.revised %}{% set noun = 'kapitolu' if clen else 'odvětví' %}
 {% if clen %}<p class="rz-lead">Kapitoly obvodu, jak je rozpočet členěný v materiálech pro zastupitelstvo. Klikněte na kapitolu a uvidíte její závazné ukazatele.</p>
 {% else %}<p class="rz-lead">Odvětví podle státní rozpočtové skladby, stejná pro každou obec, takže se dají srovnávat s jinými obvody. Klikněte na odvětví a uvidíte konkrétní účely i jednotlivé faktury.</p>{% endif %}

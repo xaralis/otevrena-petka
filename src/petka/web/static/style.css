@@ -2010,6 +2010,4 @@ table.pk-lots, table.pk-areas { table-layout: fixed; }
 .ledger.rz-ov td a:hover, .rz-r a:hover, .rz-items td a:hover, .rz-top a:hover, .rz-inv a:hover, .rz-crumb a:hover, .facts a:hover { text-decoration-thickness: 2px; }
 .ledger.rz-ov td { vertical-align: middle; }
 /* Rozpočet: what date the numbers are from, visible above the data but not alarming. */
-.rz-banner { margin: 1.2rem 0 2rem; padding: .8rem 1rem; background: var(--grey); border-left: 4px solid var(--ink); border-radius: 2px; }
-.rz-banner b { display: block; margin-bottom: .2rem; }
-.rz-banner p { margin: 0; color: var(--ink-2); }
+.rz-banner { margin: 1.2rem 0 2rem; padding: .8rem 1rem; background: var(--grey); border-radius: 2px; }
