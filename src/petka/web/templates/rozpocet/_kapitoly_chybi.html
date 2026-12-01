@@ -1,2 +1,2 @@
 <p class="rz-lead">Rozpis podle kapitol obvodu za rok {{ year }} nemáme{% if kap_years %}, máme ho jen za rok {{ kap_years|join(', ') }}{% endif %}.</p>
-<p>{% if kap_years %}<a href="{{ request.url.path }}?rok={{ kap_years[-1] }}&amp;clen=kapitoly">Zobrazit rok {{ kap_years[-1] }} podle kapitol</a><br>{% endif %}<a href="{{ request.url.path }}?rok={{ year }}">Rok {{ year }} podle oblastí</a></p>
+<p>{% if kap_years %}<a href="{{ request.url.path }}?rok={{ kap_years[-1] }}">Zobrazit rok {{ kap_years[-1] }} podle kapitol</a><br>{% endif %}<a href="{{ request.url.path }}?rok={{ year }}&amp;clen=odvetvi">Rok {{ year }} podle odvětví</a></p>

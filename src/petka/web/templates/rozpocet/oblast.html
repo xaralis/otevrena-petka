@@ -4,7 +4,7 @@
 {% block h1 %}{{ label }}{% endblock %}
 {% block lead %}{{ about or ('Paragraf ' ~ par ~ ' ' ~ official ~ ' rozpočtové skladby.') }}{% endblock %}
 {% block main %}
-<nav class="rz-crumb" aria-label="Kde jsem" style="margin:0 0 1rem;font-size:.95rem">{% if clen and in_kap %}<a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly">Kapitoly {{ year }}</a> › <a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly#g-{{ in_kap[0].orj }}">{{ in_kap[0].name }}</a>{% else %}<a href="{{ base }}/oblasti?rok={{ year }}">Oblasti {{ year }}</a> › <a href="{{ base }}/oblasti?rok={{ year }}#g-{{ oddil_code }}">{{ oddil[0] }}</a>{% endif %} › {{ label }}</nav>
+<nav class="rz-crumb" aria-label="Kde jsem" style="margin:0 0 1rem;font-size:.95rem">{% if clen and in_kap %}<a href="{{ base }}/oblasti?rok={{ year }}">Kapitoly {{ year }}</a> › <a href="{{ base }}/oblasti?rok={{ year }}#g-{{ in_kap[0].orj }}">{{ in_kap[0].name }}</a>{% else %}<a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=odvetvi">Odvětví {{ year }}</a> › <a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=odvetvi#g-{{ oddil_code }}">{{ oddil[0] }}</a>{% endif %} › {{ label }}</nav>
 <div id="vyber" style="margin-bottom:1.6rem;scroll-margin-top:1rem">{{ year_switch(base ~ '/oblasti/' ~ par, year) }}</div>
 <div class="rz-two">
   <div>
@@ -31,7 +31,7 @@
     {% if invoices %}
     <p class="rz-lead">{{ 'Zatím' if year == years[-1] else 'Celkem' }} {{ inv_n }} {{ 'faktura' if inv_n == 1 else ('faktury' if 1 < inv_n < 5 else 'faktur') }} za {{ mil(inv_sum) }} mil. Kč. Dodavatele rozklikávací rozpočet města neuvádí. Část výdajů se neplatí fakturou (mzdy, odvody, příspěvky), proto je součet faktur nižší než skutečnost.</p>
     <ol class="rz-inv">{% for f in invoices %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta">{{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
-    <p class="note">{% if clen and in_kap %}<a href="{{ base }}/faktury?rok={{ year }}&amp;kapitola={{ in_kap[0].orj }}&amp;clen=kapitoly">Všechny faktury v kapitole {{ in_kap[0].name }}</a>{% else %}<a href="{{ base }}/faktury?rok={{ year }}&amp;oblast={{ par[:2] }}{{ cq }}">Všechny faktury v oblasti {{ oddil[0] }}</a> <span class="muted small">(celá oblast, ne jen tento účel)</span>{% endif %}</p>
+    <p class="note">{% if clen and in_kap %}<a href="{{ base }}/faktury?rok={{ year }}&amp;kapitola={{ in_kap[0].orj }}">Všechny faktury v kapitole {{ in_kap[0].name }}</a>{% else %}<a href="{{ base }}/faktury?rok={{ year }}&amp;oblast={{ par[:2] }}{{ cq }}">Všechny faktury v odvětví {{ oddil[0] }}</a> <span class="muted small">(celé odvětví, ne jen tento účel)</span>{% endif %}</p>
     {% else %}<p class="muted">Žádné faktury.</p>{% endif %}
   </div>
   <aside>
@@ -45,7 +45,7 @@
       <dt>V účetnictví</dt>
       <dd>paragraf {{ par }}, {{ official }}</dd>
       {% if clen %}<dt>{{ 'Kapitoly' if in_kap|length > 1 else 'Kapitola' }} obvodu</dt>
-      <dd>{% for x in in_kap %}<a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly#g-{{ x.orj }}">{{ x.name }}</a>{% if in_kap|length > 1 %} ({{ mil(x.r) }} mil. Kč){% endif %}{{ ', ' if not loop.last }}{% endfor %}{% if not in_kap %}v roce {{ year }} v žádné{% endif %}</dd>{% endif %}
+      <dd>{% for x in in_kap %}<a href="{{ base }}/oblasti?rok={{ year }}#g-{{ x.orj }}">{{ x.name }}</a>{% if in_kap|length > 1 %} ({{ mil(x.r) }} mil. Kč){% endif %}{{ ', ' if not loop.last }}{% endfor %}{% if not in_kap %}v roce {{ year }} v žádné{% endif %}</dd>{% endif %}
     </dl>
   </aside>
 </div>

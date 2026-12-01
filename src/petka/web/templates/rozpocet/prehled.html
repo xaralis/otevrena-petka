@@ -64,12 +64,12 @@
 {% if clen and not chapters %}
 {% include "rozpocet/_kapitoly_chybi.html" %}
 {% else %}
-{% set gt = gtotal if clen else v.revised %}{% set noun = 'kapitolu' if clen else 'oblast' %}
+{% set gt = gtotal if clen else v.revised %}{% set noun = 'kapitolu' if clen else 'odvětví' %}
 {% if clen %}<p class="rz-lead">Kapitoly obvodu, jak je rozpočet členěný v materiálech pro zastupitelstvo. Klikněte na kapitolu a uvidíte její závazné ukazatele.</p>
-{% else %}<p class="rz-lead">Oblasti podle státní rozpočtové skladby, stejné pro každou obec, takže se dají srovnávat s jinými obvody. Klikněte na oblast a uvidíte konkrétní účely i jednotlivé faktury.</p>{% endif %}
+{% else %}<p class="rz-lead">Odvětví podle státní rozpočtové skladby, stejná pro každou obec, takže se dají srovnávat s jinými obvody. Klikněte na odvětví a uvidíte konkrétní účely i jednotlivé faktury.</p>{% endif %}
 <div style="overflow-x:auto">
 <table class="ledger rz-ov">
-  <thead><tr><th scope="col">{{ 'Kapitola' if clen else 'Oblast' }}</th><th scope="col" class="num-cell nowrap">Rozpočet <span class="rz-unit">mil. Kč</span></th><th scope="col" class="nowrap" style="width:30%">Podíl na rozpočtu</th><th scope="col" class="num-cell nowrap">Skutečnost <span class="rz-unit">mil. Kč</span></th><th scope="col" class="nowrap">Čerpání</th></tr></thead>
+  <thead><tr><th scope="col">{{ 'Kapitola' if clen else 'Odvětví' }}</th><th scope="col" class="num-cell nowrap">Rozpočet <span class="rz-unit">mil. Kč</span></th><th scope="col" class="nowrap" style="width:30%">Podíl na rozpočtu</th><th scope="col" class="num-cell nowrap">Skutečnost <span class="rz-unit">mil. Kč</span></th><th scope="col" class="nowrap">Čerpání</th></tr></thead>
   <tbody>
   {% for g in groups %}
     <tr><td><a href="{{ base }}/oblasti?rok={{ year }}{{ cq }}#g-{{ g.key }}" style="font-weight:600">{{ g.name }}</a></td><td class="num-cell rz-ov-plan">{{ g.plan_label }}</td>
@@ -79,7 +79,7 @@
   </tbody>
 </table>
 </div>
-<p class="note rz-ov-legend">Pruh je celý rozpočet {{ mil(gt) }} mil. Kč{% if clen and (gt - v.revised)|abs >= 50 %}, o {{ mil((gt - v.revised)|abs) }} mil. Kč {{ "víc" if gt > v.revised else "míň" }} než nahoře, protože kapitoly obsahují i sociální fond s vlastním účtem{% endif %}. Orámovaný úsek je rozpočet {{ 'kapitoly' if clen else 'oblasti' }}, tmavá část to, co se z něj {{ "zatím " if running }}vyčerpalo.</p>
+<p class="note rz-ov-legend">Pruh je celý rozpočet {{ mil(gt) }} mil. Kč{% if clen and (gt - v.revised)|abs >= 50 %}, o {{ mil((gt - v.revised)|abs) }} mil. Kč {{ "víc" if gt > v.revised else "míň" }} než nahoře, protože kapitoly obsahují i sociální fond s vlastním účtem{% endif %}. Orámovaný úsek je rozpočet {{ 'kapitoly' if clen else 'odvětví' }}, tmavá část to, co se z něj {{ "zatím " if running }}vyčerpalo.</p>
 <p class="note">{% if clen %}{% if chapters.estimate %}<b>Odhad.</b> Rozpis podle kapitol za rok {{ year }} nemáme. Kapitoly jsme dopočítali z rozklikávacího rozpočtu podle rozpisu roku {{ chapters.basis }}, takže se od skutečných čísel kapitol mohou mírně lišit. {% else %}Podle {{ chapters.source or 'čerpání rozpočtu od ekonomického odboru úřadu' }}, skutečnost za období {{ chapters.period }}. {% endif %}{% endif %}Podíl na rozpočtu: jaká část z celkového upraveného rozpočtu {{ mil(gt) }} mil. Kč připadá na {{ noun }}. Čerpání: kolik z peněz určených pro {{ noun }} obvod {{ "zatím " if running }}vyčerpal.</p>
 {% endif %}
 

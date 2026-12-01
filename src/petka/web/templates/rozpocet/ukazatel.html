@@ -4,7 +4,7 @@
 {% block h1 %}{{ name }}{% endblock %}
 {% block lead %}Závazný ukazatel kapitoly {{ kapitola }} ve schváleném rozpočtu obvodu.{% endblock %}
 {% block main %}
-<nav class="rz-crumb" aria-label="Kde jsem" style="margin:0 0 1rem;font-size:.95rem"><a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly">Kapitoly {{ year }}</a> › <a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly#g-{{ orj }}">{{ kapitola }}</a> › {{ name }}</nav>
+<nav class="rz-crumb" aria-label="Kde jsem" style="margin:0 0 1rem;font-size:.95rem"><a href="{{ base }}/oblasti?rok={{ year }}">Kapitoly {{ year }}</a> › <a href="{{ base }}/oblasti?rok={{ year }}#g-{{ orj }}">{{ kapitola }}</a> › {{ name }}</nav>
 <div id="vyber" style="margin-bottom:1.6rem;scroll-margin-top:1rem">
   <nav class="switch switch-years" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in u_years %}<a href="{{ base }}/kapitoly/{{ orj }}?ukazatel={{ ukazatel|urlencode }}&amp;rok={{ y }}{{ cq }}#vyber"{% if y == year %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav><script>(function(n){var c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft+c.offsetWidth-n.clientWidth+8})(document.currentScript.previousElementSibling)</script>
 </div>
@@ -45,7 +45,7 @@
     <div style="height:1.4rem"></div>
     <dl class="facts">
       <dt>Kapitola obvodu</dt>
-      <dd><a href="{{ base }}/oblasti?rok={{ year }}&amp;clen=kapitoly#g-{{ orj }}">{{ kapitola }}</a></dd>
+      <dd><a href="{{ base }}/oblasti?rok={{ year }}#g-{{ orj }}">{{ kapitola }}</a></dd>
     </dl>
   </aside>
 </div>

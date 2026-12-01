@@ -2,9 +2,9 @@
 <nav class="switch switch-years" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in years %}<a href="{{ url }}?rok={{ y }}{{ extra }}{{ cq }}#vyber"{% if y == current %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav><script>(function(n){var c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft+c.offsetWidth-n.clientWidth+8})(document.currentScript.previousElementSibling)</script>
 {%- endmacro %}
 {# Oblasti (state classification, comparable with other districts) or the district's own kapitoly.
-   The choice travels in ?clen=kapitoly through every link of the section. #}
+   Kapitoly are the default; ?clen=odvetvi travels through every link of the section. #}
 {% macro clen_switch(url, year, anchor='', extra='') -%}
-<nav class="switch" aria-label="Členění výdajů" style="margin:0;--sw:8rem"><a href="{{ url }}?rok={{ year }}{{ extra }}{{ anchor }}"{% if not clen %} aria-current="page"{% endif %}>Oblasti</a><a href="{{ url }}?rok={{ year }}{{ extra }}&amp;clen=kapitoly{{ anchor }}"{% if clen %} aria-current="page"{% endif %}>Kapitoly obvodu</a></nav>
+<nav class="switch" aria-label="Členění výdajů" style="margin:0;--sw:13rem"><a href="{{ url }}?rok={{ year }}{{ extra }}{{ anchor }}"{% if clen %} aria-current="page"{% endif %}>Podle kapitol obvodu</a><a href="{{ url }}?rok={{ year }}{{ extra }}&amp;clen=odvetvi{{ anchor }}"{% if not clen %} aria-current="page"{% endif %}>Podle odvětví</a></nav>
 {%- endmacro %}
 {% macro status(year) -%}
 {% if year == years[-1] and as_of[year] and as_of[year].year == year %}Stav ke dni {{ as_of[year]|d }}. Rok ještě běží, čísla budou růst.{% else %}Rok {{ year }} je uzavřený, čísla jsou konečná.{% endif %}

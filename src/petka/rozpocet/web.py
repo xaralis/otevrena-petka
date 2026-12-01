@@ -70,9 +70,9 @@ def _year(rok: str, ys: list[int]) -> int:
 
 
 def _clen(request: Request) -> str:
-    """The breakdown of expenditure the visitor chose: "" = oblasti (state classification),
-    "kapitoly" = the district's own kapitoly. Every link in the section keeps it (cq)."""
-    return "kapitoly" if request.query_params.get("clen") == "kapitoly" else ""
+    """The breakdown of expenditure the visitor chose: "kapitoly" = the district's own kapitoly
+    (default), "" = odvětví of the state classification (?clen=odvetvi, kept by every link as cq)."""
+    return "" if request.query_params.get("clen") in ("odvetvi", "oblasti") else "kapitoly"
 
 
 def _chapters(year: int | None, by_paragraf: bool = False) -> dict | None:
@@ -183,7 +183,7 @@ def _ctx(request: Request, base: str, tab: str, **kw) -> dict:
     running = bool(year and year == ys[-1] and as_of[year] and as_of[year].year == year)
     return {"base": base, "tab": tab, "years": ys, "as_of": as_of, "today": dt.date.today(),
             "mil": q.mil, "tis": q.tis, "marks": _marks([s["year"] for s in kw.get("series") or []]), "running": running,
-            "zatim": " zatím" if running else "", "clen": clen, "cq": "&clen=kapitoly" if clen else "",
+            "zatim": " zatím" if running else "", "clen": clen, "cq": "" if clen else "&clen=odvetvi",
             "kap_years": kapitoly.years(), "label": names.PARAGRAF, **kw}
 
 
@@ -246,7 +246,7 @@ def _item(par: str, item: int, ys: list[int]) -> dict | None:
 def chapters(token: str, rok: str = ""):
     """Old address of the kapitoly view; it is now a choice on Přehled and Oblasti."""
     _check(token)
-    return RedirectResponse(f"/finance/rozpocet/nahled/{token}/oblasti?clen=kapitoly" + (f"&rok={rok}" if rok.isdigit() else ""))
+    return RedirectResponse(f"/finance/rozpocet/nahled/{token}/oblasti" + (f"?rok={rok}" if rok.isdigit() else ""))
 
 
 @pages.get("/kapitoly/{orj}", response_class=HTMLResponse)

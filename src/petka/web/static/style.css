@@ -2003,3 +2003,8 @@ table.pk-lots, table.pk-areas { table-layout: fixed; }
   .switch.switch-years a { flex: 0 0 auto; min-width: 4.2rem; }
   .rz-crumb a { white-space: normal; }
 }
+
+/* Rozpočet: every link in tables and lists looks like a link elsewhere on the portal (red, underlined). */
+.ledger.rz-ov td a, .rz-r a, .rz-items td a, .rz-top a, .rz-inv a, .rz-crumb a, .facts a {
+  color: var(--red-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-skip-ink: none; }
+.ledger.rz-ov td a:hover, .rz-r a:hover, .rz-items td a:hover, .rz-top a:hover, .rz-inv a:hover, .rz-crumb a:hover, .facts a:hover { text-decoration-thickness: 2px; }
