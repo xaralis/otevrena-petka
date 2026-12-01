@@ -257,7 +257,9 @@ def test_kapitoly_are_a_choice_kept_in_links(monkeypatch, tmp_path):
     assert 'id="g-15"' in html and "Životní prostředí" in html and "čerpání rozpočtu" in html
     assert "/kapitoly/15?ukazatel=" in html and "rok=2025&amp;clen=kapitoly" in html   # rows open their ukazatel
     assert "?rok=2024&amp;clen=kapitoly" in html                          # so does the year switch
-    assert base + "/faktury?clen=kapitoly" in html                    # and the tabs
+    assert base + "/faktury?rok=2025&amp;clen=kapitoly" in html       # and the tabs, with the year
+    assert "Kapitoly rozpočtu" in html and 'id="jak-cist"' in html       # heading says where, help below the data
+    assert "·" not in html
     assert "pohled=vyvoj&amp;clen=kapitoly" in html                   # same views as oblasti
     for view in ("zmena", "vyvoj"):
         page = c.get(base + f"/oblasti?rok=2025&pohled={view}&clen=kapitoly")

@@ -25,7 +25,8 @@ def tis(v: float) -> str:
 
 
 def pct(a: float, r: float) -> int:
-    return min(100, round(a / r * 100)) if r else 0
+    """Čerpání in %, not capped: odvod městu can run over its budget (bars cap at 100 in the templates)."""
+    return round(a / r * 100) if r and r > 0 else 0
 
 
 def share(part: float, total: float) -> int:

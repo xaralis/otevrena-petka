@@ -1996,3 +1996,10 @@ table.pk-lots, table.pk-areas { table-layout: fixed; }
   .rz-rozpis .ledger td:nth-child(5)::before { content: "skutečnost "; color: var(--muted); font-size: .8rem; }
   .rz-rozpis .ledger td.num-cell { text-align: left; }
 }
+
+/* Years on phones: one row that scrolls sideways inside itself, not a 3×3 block above the data. */
+@media (max-width: 600px) {
+  .switch.switch-years { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .switch.switch-years a { flex: 0 0 auto; min-width: 4.2rem; }
+  .rz-crumb a { white-space: normal; }
+}

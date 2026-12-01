@@ -21,13 +21,13 @@
 <div class="rz-two" style="margin-top:2rem">
   <div>
     {% if hledat or oblast %}
-    <p style="margin:0 0 1.2rem;font-size:1.15rem;font-weight:600">{{ n }} faktur za {{ mil(s) }} mil. Kč{% if hledat %} odpovídá „{{ hledat }}“{% endif %}</p>
+    <p style="margin:0 0 1.2rem;font-size:1.15rem;font-weight:600">{{ n }} {{ 'faktura' if n == 1 else ('faktury' if 1 < n < 5 else 'faktur') }} za {{ mil(s) }} mil. Kč{% if hledat %} odpovídá „{{ hledat }}“{% endif %}</p>
     {% else %}
-    <p style="margin:0 0 .3rem;font-size:1.15rem;font-weight:600">{{ 'Letos zatím' if year == years[-1] else 'V roce ' ~ year }} {{ all_n }} faktur za {{ mil(all_s) }} mil. Kč</p>
+    <p style="margin:0 0 .3rem;font-size:1.15rem;font-weight:600">{{ all_n }} {{ 'faktura' if all_n == 1 else ('faktury' if 1 < all_n < 5 else 'faktur') }} za {{ mil(all_s) }} mil. Kč {{ 'letos zatím' if year == years[-1] else 'v roce ' ~ year }}</p>
     <p class="rz-lead" style="margin-bottom:1.2rem">Fakturou obvod platí {{ 'necelou polovinu' if share < 50 else 'víc než polovinu' }} svých výdajů ({{ share }} %). Zbytek jsou mzdy, odvody, příspěvky a převody městu.</p>
     {% endif %}
     {% if rows %}
-    <ol class="rz-inv">{% for f in rows %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a> · {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
+    <ol class="rz-inv">{% for f in rows %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a>, {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
     {% set qs = 'rok=' ~ year ~ (('&kapitola=' if clen else '&oblast=') ~ oblast if oblast else '') ~ ('&razeni=oblast' if razeni == 'oblast' else '') ~ ('&hledat=' ~ hledat|urlencode if hledat else '') ~ cq %}
     <div class="pager"><span class="muted">{{ (page - 1) * 20 + 1 }}–{{ [page * 20, n]|min }} z {{ n }}</span><span style="display:flex;gap:1rem">{% if page > 1 %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page - 1 }}">← Předchozí</a>{% endif %}{% if page < pages %}<a href="{{ base }}/faktury?{{ qs }}&amp;strana={{ page + 1 }}">Další →</a>{% endif %}</span></div>
     {% else %}<div class="empty">Nic jsme nenašli. Zkuste jiné slovo nebo {{ 'všechny kapitoly' if clen else 'všechny oblasti' }}.</div>{% endif %}
@@ -37,7 +37,7 @@
     <h3 class="side-h">{{ 'Letos nejnákladnější' if year == years[-1] else 'Nejnákladnější v roce ' ~ year }}</h3>
     <ul class="rz-top">{% for t in top %}<li><a href="{{ base }}/oblasti/{{ t.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(t.paragraph|string, t.name) }}</a><span style="white-space:nowrap"><b>{{ mil(t.s) }}</b> <span class="rz-unit">mil. Kč</span></span></li>{% endfor %}</ul>
     <h3 class="side-h" style="margin-top:1.6rem">Zkratky v popisech</h3>
-    <dl class="rz-abbr"><dt>DH</dt><dd>dětské hřiště</dd><dt>VDZ</dt><dd>vodorovné dopravní značení</dd><dt>PD</dt><dd>projektová dokumentace</dd><dt>TDI</dt><dd>technický dozor investora</dd><dt>MO V</dt><dd>městský obvod Pardubice V</dd></dl>
+    <dl class="rz-abbr"><dt>DH</dt><dd>dětské hřiště</dd><dt>VDZ</dt><dd>vodorovné dopravní značení</dd><dt>PD</dt><dd>projektová dokumentace</dd><dt>TDI</dt><dd>technický dozor investora</dd><dt>MO V</dt><dd>městský obvod Pardubice V</dd><dt>DDHM</dt><dd>drobný dlouhodobý hmotný majetek</dd><dt>TZ</dt><dd>technické zhodnocení</dd><dt>MmP</dt><dd>Magistrát města Pardubic</dd></dl>
     <h3 class="side-h" style="margin-top:1.6rem">Smlouvy</h3>
     <p style="margin:0;color:var(--ink-2)">Smlouvy nad 50 tisíc Kč obvod zveřejňuje v <a href="https://smlouvy.gov.cz/">registru smluv</a>. Propojit je s fakturami chceme v připravované sekci Smlouvy.</p>
   </aside>
