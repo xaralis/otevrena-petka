@@ -1,6 +1,8 @@
 {
  "notice_id": "mmp-15893",
- "members": [],
+ "members": [
+  "mo5-15914"
+ ],
  "status": "published",
  "prompt_version": "deska-v7",
  "model": "cli:claude-sonnet-5-5",
