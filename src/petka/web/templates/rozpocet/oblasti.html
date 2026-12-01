@@ -54,7 +54,7 @@
 </ol>
 {% else %}
 {% if view == 'plan' %}
-<div class="rz-colhead" aria-hidden="true"><span></span><span>Rozpočet <span class="rz-unit">mil. Kč</span></span><span>Skutečnost{% if clen and chapters and chapters.period and not chapters.period.startswith('leden-prosinec') %} <span class="rz-unit">{{ chapters.period }}</span>{% elif running %}<span class="rz-unit"> zatím</span>{% endif %} <span class="rz-unit">mil. Kč</span></span><span>Čerpání</span></div>
+<div class="rz-colhead" aria-hidden="true"><span></span><span>Rozpočet <span class="rz-unit">mil. Kč</span></span><span>Skutečnost <span class="rz-unit">mil. Kč</span>{% if clen and chapters and chapters.period and not chapters.period.startswith('leden-prosinec') %}<br><span class="rz-unit">{{ chapters.period.rsplit(' ', 1)[0] }}</span>{% elif running %}<br><span class="rz-unit">zatím</span>{% endif %}</span><span>Čerpání</span></div>
 {% endif %}
 {% for g in groups %}
 <section class="rz-g" id="g-{{ g.key }}" style="scroll-margin-top:1rem">

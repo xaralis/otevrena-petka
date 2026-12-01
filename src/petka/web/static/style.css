@@ -986,7 +986,7 @@ body > footer { flex-shrink: 0; }
 }
 
 /* rozpočet: one column head over the oblasti list (labels with the unit, never wrapping) */
-.rz-colhead { display: grid; grid-template-columns: minmax(0, 1fr) 7rem 7rem minmax(8rem, 14rem); gap: .2rem 1.2rem; font-size: .85rem; font-weight: 650; padding: 0 0 .4rem; margin-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.rz-colhead { align-items: end; display: grid; grid-template-columns: minmax(0, 1fr) 7rem 7rem minmax(8rem, 14rem); gap: .2rem 1.2rem; font-size: .85rem; font-weight: 650; padding: 0 0 .4rem; margin-bottom: 1rem; border-bottom: 1px solid var(--rule); }
 .rz-colhead span { white-space: nowrap; }
 .rz-colhead span:nth-child(2), .rz-colhead span:nth-child(3) { text-align: right; }
 .rz-colhead .rz-unit, i.rz-unit { font-style: normal; }
