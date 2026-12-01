@@ -824,7 +824,8 @@ body > footer { flex-shrink: 0; }
 .rz-r:nth-child(odd) { background: var(--grey); }
 .rz-r > :first-child { padding-left: .8rem; margin: 0; }
 .rz-r > :last-child { padding-right: .8rem; }
-.rz-r a { color: var(--ink); font-weight: 600; }
+.rz-r a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.rz-r a:hover { text-decoration: underline; }
 .rz-gh.ch, .rz-r.ch, .rz-scale { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) 6rem; }
 .rz-gh.ch { align-items: center; padding-bottom: .5rem; }
 .rz-scale { display: grid; gap: 0 1.2rem; align-items: end; margin-bottom: 1.6rem; }
@@ -1977,3 +1978,36 @@ table.pk-lots, table.pk-areas { table-layout: fixed; }
 .rz-chart-small .rz-col span, .rz-chart-small .rz-col b, .rz-chart-small .rz-years { font-size: .75rem; }
 .rz-chart-small .rz-axis { font-size: .72rem; }
 .ledger.rz-items tr.part-open > td { padding-top: 1rem; }
+
+/* rozpočet: kapitoly obvodu, the rozpis of a závazný ukazatel under its row */
+.rz-r > .rz-rozpis { grid-column: 1 / -1; order: 2; margin: 0 .8rem; font-size: .9rem; }
+.rz-rozpis summary { cursor: pointer; color: var(--ink-2); font-size: .88rem; }
+.rz-rozpis .ledger { margin: .5rem 0 .3rem; font-size: .88rem; background: #fff; }
+.rz-rozpis .ledger td .off { color: var(--muted); font-size: .8rem; }
+@media (max-width: 600px) {
+  .rz-r > .rz-rozpis { flex: 0 0 100%; margin: 0; padding: 0 .6rem; box-sizing: border-box; min-width: 0; }
+  .rz-rozpis .ledger thead { display: none; }
+  .rz-rozpis .ledger, .rz-rozpis .ledger tbody { display: block; width: 100%; }
+  .rz-rozpis .ledger tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .8rem; padding: .5rem; }
+  .rz-rozpis .ledger td { padding: 0; text-align: left; }
+  .rz-rozpis .ledger td:nth-child(-n+3) { grid-column: 1 / -1; }
+  .rz-rozpis .ledger td:nth-child(3) { color: var(--muted); }
+  .rz-rozpis .ledger td:nth-child(4)::before { content: "rozpočet "; color: var(--muted); font-size: .8rem; }
+  .rz-rozpis .ledger td:nth-child(5)::before { content: "skutečnost "; color: var(--muted); font-size: .8rem; }
+  .rz-rozpis .ledger td.num-cell { text-align: left; }
+}
+
+/* Years on phones: one row that scrolls sideways inside itself, not a 3×3 block above the data. */
+@media (max-width: 600px) {
+  .switch.switch-years { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .switch.switch-years a { flex: 0 0 auto; min-width: 4.2rem; }
+  .rz-crumb a { white-space: normal; }
+}
+
+/* Rozpočet: every link in tables and lists looks like a link elsewhere on the portal (red, underlined). */
+.ledger.rz-ov td a, .rz-r a, .rz-items td a, .rz-top a, .rz-inv a, .rz-crumb a, .facts a {
+  color: var(--red-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-skip-ink: none; }
+.ledger.rz-ov td a:hover, .rz-r a:hover, .rz-items td a:hover, .rz-top a:hover, .rz-inv a:hover, .rz-crumb a:hover, .facts a:hover { text-decoration-thickness: 2px; }
+.ledger.rz-ov td { vertical-align: middle; }
+/* Rozpočet: what date the numbers are from, visible above the data but not alarming. */
+.rz-banner { margin: 1.2rem 0 2rem; padding: .8rem 1rem; background: var(--grey); border-radius: 2px; }

@@ -25,7 +25,8 @@ def tis(v: float) -> str:
 
 
 def pct(a: float, r: float) -> int:
-    return min(100, round(a / r * 100)) if r else 0
+    """Čerpání in %, not capped: odvod městu can run over its budget (bars cap at 100 in the templates)."""
+    return round(a / r * 100) if r and r > 0 else 0
 
 
 def share(part: float, total: float) -> int:
@@ -61,10 +62,17 @@ def columns(rows: list[dict], years: list[int], height: int, fmt=mil) -> tuple[l
     return series, ticks
 
 
-def group(cur: dict, prev: dict, view: str = "plan") -> tuple[list[dict], dict]:
-    """Oblasti for one year. cur/prev: {paragraf: (plán, utraceno, úřední název)} in tis. Kč.
-    view "plan" sorts by plan, "zmena" by the change against prev and also lists paragrafy that
-    had a plan last year only. Returns (groups, axis) – axis is for the dumbbells."""
+def _oddil(k: str) -> tuple[str, str]:
+    return names.oddil(k)[0], (f"oddíl {k} {names.oddil(k)[1]}" if k != "odvod" else names.oddil(k)[1])
+
+
+def group(cur: dict, prev: dict, view: str = "plan", key=names.key, heading=_oddil,
+          merge: bool = True) -> tuple[list[dict], dict]:
+    """Groups of one year. cur/prev: {code: (rozpočet, skutečnost, úřední název)} in tis. Kč, a code
+    being a paragraf, or "<kapitola>|<paragraf>" for the kapitoly view. key(code) names the group
+    (an oddíl, or a kapitola), heading(key) gives its (name, official). view "plan" sorts by plan,
+    "zmena" by the change against prev and also lists codes that had a plan last year only.
+    merge puts groups under 1 % into "Ostatní". Returns (groups, axis), axis for the dumbbells."""
     total = sum(x[0] for x in cur.values())
     codes = [p for p in {**prev, **cur} if (cur.get(p, (0, 0))[0] or cur.get(p, (0, 0))[1]
                                             or (view == "zmena" and prev.get(p, (0,))[0]))]
@@ -72,9 +80,9 @@ def group(cur: dict, prev: dict, view: str = "plan") -> tuple[list[dict], dict]:
         codes = [p for p in codes if max(cur.get(p, (0,))[0], prev.get(p, (0,))[0]) >= 50]
     by: dict[str, list[str]] = {}
     for p in codes:
-        by.setdefault(names.key(p), []).append(p)
+        by.setdefault(key(p), []).append(p)
     plan = lambda d, ps: sum(d.get(p, (0,))[0] for p in ps)
-    big = [(k, ps) for k, ps in by.items() if total and plan(cur, ps) >= total * SMALL]
+    big = [(k, ps) for k, ps in by.items() if not merge or (total and plan(cur, ps) >= total * SMALL)]
     small = [(k, ps) for k, ps in by.items() if (k, ps) not in big]
     top = max([plan(cur, ps) for _, ps in big] + [plan(prev, ps) for _, ps in big] + [1])
     step = 10000 if top > 30000 else 5000 if top > 12000 else 2000
@@ -83,52 +91,83 @@ def group(cur: dict, prev: dict, view: str = "plan") -> tuple[list[dict], dict]:
                                   for v in range(0, int(top) + 1, step)]}
 
     def row(p, with_oddil):
-        x = cur.get(p, (0, 0, "")); official = x[2] if len(x) > 2 and x[2] else prev.get(p, (0, 0, ""))[2]
-        code = "" if p == "odvod" else p
+        x = cur.get(p) or prev.get(p) and (0, 0, *prev[p][2:]) or (0, 0, "")
+        if len(x) > 4:    # a row with its own name and page (a kapitola's ukazatel or paragraf)
+            return {"code": p, "link": x[4], "label": x[3], "official": x[2], "plan": x[0], "actual": x[1],
+                    "plan_label": mil(x[0]), "actual_label": mil(x[1]), "pct": pct(x[1], x[0]),
+                    **_change(x[0], prev.get(p, (0,))[0], top)}
+        official = x[2] if len(x) > 2 and x[2] else prev.get(p, (0, 0, ""))[2]
+        par = p.split("|")[-1]
+        code = "" if par in ("odvod", "") else par
         off = f"{code} {official}".strip() if official else code
         if with_oddil:
-            off += f", oddíl {names.key(p)}"
-        return {"code": p, "label": names.PARAGRAF.get(p, official or p), "official": off,
-                "plan": x[0], "actual": x[1], "plan_label": mil(x[0]), "actual_label": mil(x[1]),
+            off += f", oddíl {names.key(par)}"
+        return {"code": p, "par": par, "link": f"/oblasti/{par}?" if len(par) == 4 and par.isdigit() else "",
+                "label": names.PARAGRAF.get(par, official or par or "bez paragrafu"),
+                "official": off, "plan": x[0], "actual": x[1], "plan_label": mil(x[0]), "actual_label": mil(x[1]),
                 "pct": pct(x[1], x[0]), **_change(x[0], prev.get(p, (0,))[0], top)}
 
-    def mk(name, official, ps, with_oddil=False):
+    def mk(k, name, official, ps, with_oddil=False):
         rows = [row(p, with_oddil) for p in ps]
         rows.sort(key=lambda r: -r["plan"] if view == "plan" else -r["d"])
         r, a = plan(cur, ps), sum(cur.get(p, (0, 0))[1] for p in ps)
-        return {"name": name, "official": official, "plan": r, "actual": a, "plan_label": mil(r),
+        return {"key": k, "name": name, "official": official, "plan": r, "actual": a, "plan_label": mil(r),
                 "actual_label": mil(a), "pct": pct(a, r), "share": share(r, total), "rows": rows,
                 **_change(r, plan(prev, ps), top)}
 
-    groups = [mk(names.oddil(k)[0], f"oddíl {k} {names.oddil(k)[1]}" if k != "odvod" else names.oddil(k)[1], ps)
-              for k, ps in big]
+    groups = [mk(k, *heading(k), ps) for k, ps in big]
     groups.sort(key=lambda g: -g["plan"] if view == "plan" else -g["d"])
     if small:
-        groups.append(mk("Ostatní", "oddíly pod 1 % rozpočtu: " + ", ".join(sorted(k for k, _ in small)),
+        groups.append(mk("ostatni", "Ostatní", "oddíly pod 1 % rozpočtu: " + ", ".join(sorted(k for k, _ in small)),
                          [p for _, ps in small for p in ps], with_oddil=True))
     return groups, axis
 
 
-def trends(groups: list[dict], by_year: dict[int, dict], year: int) -> list[dict]:
-    """Each oblast of `groups` (the selected year's) over all years: plan and spent per year,
-    on the oblast's own scale (small multiples). Ostatní sums whatever is not a named oblast."""
-    named = {names.key(r["code"]) for g in groups if g["name"] != "Ostatní" for r in g["rows"]}
+def pc1(v: float) -> str:
+    """0.1234 -> '12,3'"""
+    return f"{v * 100:.1f}".replace(".", ",")
+
+
+def trends(groups: list[dict], by_year: dict[int, dict], year: int, key=names.key, share: bool = False,
+           transfers: tuple = ("odvod",)) -> list[dict]:
+    """Each group of `groups` (the selected year's) over all years: plan and spent per year,
+    on the group's own scale (small multiples). Ostatní sums whatever is not a named group.
+    With `share`, the bars are the group's share of the year's skutečné výdaje, so a group growing
+    faster than the rest shows. `transfers` (odvod městu,
+    převody, sociální fond) are left out of the base and of the groups then: money moved, not spent."""
+    named = {g["key"] for g in groups if g["key"] != "ostatni"}
+    skip = set(transfers) if share else set()
+    totals = {y: (sum(x[0] for p, x in d.items() if key(p) not in skip),
+                  sum(x[1] for p, x in d.items() if key(p) not in skip)) for y, d in by_year.items()}
     out = []
     for g in groups:
-        keys = {names.key(r["code"]) for r in g["rows"]}
-        pick = (lambda p: names.key(p) not in named) if g["name"] == "Ostatní" else (lambda p: names.key(p) in keys)
+        if g["key"] in skip:
+            continue
+        pick = (lambda p: key(p) not in named and key(p) not in skip) if g["key"] == "ostatni" else (lambda p, k=g["key"]: key(p) == k)
         pts = []
         for y in sorted(by_year):
             d = by_year[y]
-            pts.append({"year": y, "r": sum(x[0] for p, x in d.items() if pick(p)),
-                        "a": sum(x[1] for p, x in d.items() if pick(p))})
-        top = max([max(p["r"], p["a"]) for p in pts] + [1])
+            r, a = sum(x[0] for p, x in d.items() if pick(p)), sum(x[1] for p, x in d.items() if pick(p))
+            tr, ta = totals[y]
+            pts.append({"year": y, "r": r, "a": a, "rs": r / tr if tr else 0.0, "as": a / ta if ta else 0.0})
+        if share:
+            # only spent: the plan's base holds rezervy and unpaid investice, so its share would mean
+            # something else. The running year (paid till summer, investice come late) stays off the scale.
+            closed = [p for p in pts if p["year"] < max(by_year)] or pts
+            top = max([p["as"] for p in closed] + [0.0])
+            if top < 0.01:   # rezervy and the like: never 1 % of spending, own scale would blow them up
+                continue
+        else:
+            top = max([max(p["r"], p["a"]) for p in pts] + [1])
         for p in pts:
-            p.update(r_h=round(p["r"] / top * 100), a_h=round(p["a"] / top * 100), now=p["year"] == year,
-                     title=f"{p['year']}: rozpočet {mil(p['r'])}, skutečnost {mil(p['a'])} mil. Kč")
+            p.update(r_h=0 if share else round(p["r"] / top * 100),
+                     a_h=min(100, round((p["as"] if share else p["a"]) / top * 100)), now=p["year"] == year,
+                     title=(f"{p['year']}: {pc1(p['as'])} % skutečných výdajů" if share
+                            else f"{p['year']}: rozpočet {mil(p['r'])}, skutečnost {mil(p['a'])} mil. Kč"))
         first = next((p for p in pts if p["a"]), pts[0])
-        out.append({"name": g["name"], "official": g["official"], "points": pts, "top": mil(top),
-                    "first": first, "last_closed": next((p for p in reversed(pts) if p["year"] < max(by_year)), pts[-1])})
+        out.append({"key": g["key"], "name": g["name"], "official": g["official"], "points": pts,
+                    "top": pc1(top) if share else mil(top), "first": first,
+                    "last_closed": next((p for p in reversed(pts) if p["year"] < max(by_year)), pts[-1])})
     return out
 
 
@@ -153,7 +192,7 @@ def by_paragraph(year: int, unit: str = UNIT) -> dict:
     out: dict = {}
     for x in rows:
         c = _code(x["paragraph"], x["paragraph_name"])
-        name = "bez paragrafu, v GINIS chybně jako Úroky z vklad. účtu" if c == "odvod" else (source.official("paragraf", c) or x["paragraph_name"])
+        name = "bez paragrafu, v GINIS nepřesně jako Úroky z vklad. účtu" if c == "odvod" else (source.official("paragraf", c) or x["paragraph_name"])
         r, a, n = out.get(c, (0, 0, name))
         out[c] = (r + float(x["r"]), a + float(x["a"]), n)
     return out
@@ -167,6 +206,16 @@ def totals(unit: str = UNIT) -> dict:
     for x in rows:
         out.setdefault(x["year"], {})[x["kind"]] = {k: float(x[k]) for k in ("approved", "revised", "actual")}
     return out
+
+
+def year_lines(year: int, unit: str = UNIT) -> list[dict]:
+    """Every paragraf × položka of the year (paragraf as by_paragraph codes it, "odvod" included),
+    for estimating kapitoly where we have no rozpis (kapitoly.estimate)."""
+    with db.pool().connection() as conn:
+        rows = conn.execute(
+            """SELECT paragraph, paragraph_name, item, sum(revised)::float AS r, sum(actual)::float AS a
+               FROM budget_lines WHERE unit = %s AND year = %s GROUP BY 1, 2, 3""", (unit, year)).fetchall()
+    return [{"par": _code(x["paragraph"], x["paragraph_name"]), "pol": x["item"], "r": x["r"], "a": x["a"]} for x in rows]
 
 
 def paragraph_series(par: str, unit: str = UNIT) -> list[dict]:
@@ -202,8 +251,12 @@ def _items(par: str, year: int, unit: str = UNIT) -> list[dict]:
 
 
 def invoices(year: int, q: str = "", oddil: str = "", par: str = "", sort: str = "castka",
-             limit: int = 20, offset: int = 0, unit: str = UNIT) -> tuple[list[dict], int, float]:
+             limit: int = 20, offset: int = 0, unit: str = UNIT, pairs: list | None = None) -> tuple[list[dict], int, float]:
+    """pairs: only these (paragraf, položka), for a kapitola (an empty list finds nothing)."""
     w, p = ["unit = %s", "year = %s"], [unit, year]
+    if pairs is not None:
+        w.append("paragraph * 10000 + item = ANY(%s)")
+        p.append([int(a) * 10000 + int(b) for a, b in pairs if str(a).isdigit() and b is not None] or [-1])
     if oddil:
         w.append("paragraph / 100 = %s"); p.append(int(oddil))
     if par:

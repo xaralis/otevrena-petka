@@ -1,0 +1,53 @@
+{% extends "rozpocet/_layout.html" %}
+{% from "rozpocet/_macros.html" import columns, data_banner, partial_period with context %}
+{% block title %}{{ name }} – rozpočet {{ year }}{% endblock %}
+{% block h1 %}{{ name }}{% endblock %}
+{% block lead %}Závazný ukazatel kapitoly {{ kapitola }} ve schváleném rozpočtu obvodu.{% endblock %}
+{% block main %}
+<nav class="rz-crumb" aria-label="Kde jsem" style="margin:0 0 1rem;font-size:.95rem"><a href="{{ base }}/oblasti?rok={{ year }}">Kapitoly {{ year }}</a> › <a href="{{ base }}/oblasti?rok={{ year }}#g-{{ orj }}">{{ kapitola }}</a> › {{ name }}</nav>
+<div id="vyber" style="margin-bottom:1.6rem;scroll-margin-top:1rem">
+  <nav class="switch switch-years" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in u_years %}<a href="{{ base }}/kapitoly/{{ orj }}?ukazatel={{ ukazatel|urlencode }}&amp;rok={{ y }}{{ cq }}#vyber"{% if y == year %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav><script>(function(n){var c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft+c.offsetWidth-n.clientWidth+8})(document.currentScript.previousElementSibling)</script>
+</div>
+{% if partial_period(period) %}{{ data_banner(year, source, period) }}{% endif %}
+<div class="rz-two">
+  <div>
+    <h2 style="margin-top:0">Kolik to stálo rok od roku</h2>
+    <p class="rz-legend"><span><i class="k-plan"></i>upravený rozpočet</span><span><i class="k-spent"></i>skutečnost</span>{% if years[-1] in u_years %}<span><i class="k-now"></i>{{ years[-1] }}: zatím</span>{% endif %}</p>
+    {{ columns(series, ticks, 220, unit, fmt) }}
+    <p class="note">Ukazatel jsme v podkladech ekonomického odboru našli v letech {{ u_years|join(', ') }}. V ostatních letech v rozpočtu nebyl, nebo se jmenoval jinak a nepodařilo se ho spárovat.</p>
+
+    <h2>Z čeho se skládá v roce {{ year }}</h2>
+    {% if lines %}
+    <div class="rz-items-wrap">
+    <table class="ledger rz-items">
+      <thead><tr><th scope="col">Řádek rozpisu</th><th scope="col">Paragraf a položka</th><th scope="col" class="num-cell nowrap">Rozpočet <span class="rz-unit">tis. Kč</span></th><th scope="col" class="num-cell nowrap">Skutečnost <span class="rz-unit">tis. Kč</span></th></tr></thead>
+      <tbody>{% for x in lines if x.r or x.a %}<tr>
+        <td>{{ x.name }}</td>
+        <td>{% if x.par %}<a href="{{ base }}/oblasti/{{ x.par }}?rok={{ year }}{{ cq }}">{{ label.get(x.par, x.par) }}</a> <span class="muted small">{{ x.par }}</span>{% endif %}{% if x.pol %}<br><span class="muted small">{{ x.pol_label }}, pol. {{ x.pol }}</span>{% endif %}</td>
+        <td class="num-cell" data-u="rozpočet">{{ tis(x.r) }}</td><td class="num-cell" data-u="skutečnost">{{ tis(x.a) }}</td>
+      </tr>{% endfor %}</tbody>
+    </table>
+    </div>
+    {% else %}<p class="muted">Rozpis ukazatele na paragrafy a položky za rok {{ year }} nemáme, {{ source or 'podklad' }} ho neobsahuje.</p>{% endif %}
+    <p class="note">Skutečnost za období {{ period }}.</p>
+
+    <h2>Faktury roku {{ year }}</h2>
+    {% if invoices %}
+    <p class="rz-lead">{{ inv_n }} {{ 'faktura' if inv_n == 1 else ('faktury' if inv_n < 5 else 'faktur') }} za {{ mil(inv_sum) }} mil. Kč na stejném paragrafu a položce jako tento ukazatel. Rozklikávací rozpočet města u faktur ukazatel neuvádí. Pokud stejný paragraf a položku má i jiný ukazatel, jeho faktury od těchto oddělit neumíme.</p>
+    <ol class="rz-inv">{% for f in invoices %}<li><div><p style="font-weight:600">{{ describe(f.description) }}</p><p class="meta"><a href="{{ base }}/oblasti/{{ f.paragraph }}?rok={{ year }}{{ cq }}">{{ label.get(f.paragraph|string, f.paragraph_name) }}</a>, {{ kinds.get(f.item|string, f.item_name) }}</p></div><p class="amt">{{ tis(f.amount * 1000) }} Kč</p></li>{% endfor %}</ol>
+    {% elif lines %}<p class="muted">Žádné faktury na paragrafech a položkách tohoto ukazatele.</p>
+    {% else %}<p class="muted">Bez rozpisu na paragrafy a položky faktury k ukazateli přiřadit neumíme.</p>{% endif %}
+  </div>
+  <aside>
+    <h3 class="side-h">Rok {{ year }}</h3>
+    <p class="rz-big" style="font-size:2.2rem;margin:.2rem 0 0">{{ mil(r) }} <span class="rz-unit">mil. Kč</span></p>
+    <p style="margin:0;color:var(--ink-2)">rozpočet, <b>{{ k_share }} %</b> kapitoly</p>
+    <p style="margin:.4rem 0 0;color:var(--ink-2)">skutečnost {{ mil(a) }} mil. Kč ({{ (a / r * 100)|round|int if r else 0 }} % rozpočtu)</p>
+    <div style="height:1.4rem"></div>
+    <dl class="facts">
+      <dt>Kapitola obvodu</dt>
+      <dd><a href="{{ base }}/oblasti?rok={{ year }}#g-{{ orj }}">{{ kapitola }}</a></dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}
