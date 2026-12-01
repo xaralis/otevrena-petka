@@ -7,7 +7,7 @@
   {{ clen_switch(base ~ '/oblasti', year, '#vyber', '&pohled=' ~ view if view != 'plan' else '') }}
   {% if (year - 1) in years %}
   <nav class="switch" aria-label="Pohled" style="margin:0;--sw:7rem">
-    <a href="{{ base }}/oblasti?rok={{ year }}{{ cq }}#vyber"{% if view == 'plan' %} aria-current="page"{% endif %}>Čerpání</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=zmena{{ cq }}#vyber"{% if view == 'zmena' %} aria-current="page"{% endif %}>Změna proti {{ year - 1 }}</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=vyvoj{{ cq }}#vyber"{% if view == 'vyvoj' %} aria-current="page"{% endif %}>Vývoj</a>
+    <a href="{{ base }}/oblasti?rok={{ year }}{{ cq }}#vyber"{% if view == 'plan' %} aria-current="page"{% endif %}>Čerpání</a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=zmena{{ cq }}#vyber"{% if view == 'zmena' %} aria-current="page"{% endif %}>Změna<span class="hide-m"> proti {{ year - 1 }}</span></a><a href="{{ base }}/oblasti?rok={{ year }}&amp;pohled=vyvoj{{ cq }}#vyber"{% if view == 'vyvoj' %} aria-current="page"{% endif %}>Vývoj</a>
   </nav>
   {% endif %}
   {% if view == 'vyvoj' %}<nav class="switch" aria-label="Míra" style="margin:0;--sw:7rem">
@@ -94,7 +94,7 @@
     {% for r in g.rows if r in big or small|length < 3 %}{{ prow(r) }}{% endfor %}
   </ol>
   {% if small|length >= 3 %}
-  <details class="rz-small"><summary class="note" style="cursor:pointer;margin:.4rem 0">Dalších {{ small|length }} drobných {{ 'ukazatelů' if clen else 'účelů' }} do 50 tis. Kč, celkem {{ tis(small|sum(attribute='plan')) }} tis. Kč</summary>
+  <details class="rz-small"><summary class="note" style="cursor:pointer;margin:.4rem 0">{% set n = small|length %}{% if n < 5 %}Další {{ n }} drobné {{ 'ukazatele' if clen else 'účely' }}{% else %}Dalších {{ n }} drobných {{ 'ukazatelů' if clen else 'účelů' }}{% endif %} do 50 tis. Kč, celkem {{ tis(small|sum(attribute='plan')) }} tis. Kč</summary>
   <ol class="rz-rows">{% for r in small %}{{ prow(r) }}{% endfor %}</ol>
   </details>
   {% endif %}

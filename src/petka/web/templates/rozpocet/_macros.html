@@ -1,5 +1,5 @@
 {% macro year_switch(url, current, extra='') -%}
-<nav class="switch switch-years" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in years %}<a href="{{ url }}?rok={{ y }}{{ extra }}{{ cq }}#vyber"{% if y == current %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav>
+<nav class="switch switch-years" aria-label="Rok" style="margin:0;--sw:6rem">{% for y in years %}<a href="{{ url }}?rok={{ y }}{{ extra }}{{ cq }}#vyber"{% if y == current %} aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav><script>(function(n){var c=n&&n.querySelector("[aria-current]");if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft+c.offsetWidth-n.clientWidth+8})(document.currentScript.previousElementSibling)</script>
 {%- endmacro %}
 {# Oblasti (state classification, comparable with other districts) or the district's own kapitoly.
    The choice travels in ?clen=kapitoly through every link of the section. #}
