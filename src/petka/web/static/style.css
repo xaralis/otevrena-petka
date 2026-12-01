@@ -986,7 +986,7 @@ body > footer { flex-shrink: 0; }
 }
 
 /* rozpočet: one column head over the oblasti list (labels with the unit, never wrapping) */
-.rz-colhead { align-items: end; display: grid; grid-template-columns: minmax(0, 1fr) 7rem 7rem minmax(8rem, 14rem); gap: .2rem 1.2rem; font-size: .85rem; font-weight: 650; padding: 0 0 .4rem; margin-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.rz-colhead { display: grid; grid-template-columns: minmax(0, 1fr) 7rem 7rem minmax(8rem, 14rem); gap: .2rem 1.2rem; font-size: .85rem; font-weight: 650; padding: 0 0 .4rem; margin-bottom: 1rem; border-bottom: 1px solid var(--rule); }
 .rz-colhead span { white-space: nowrap; }
 .rz-colhead span:nth-child(2), .rz-colhead span:nth-child(3) { text-align: right; }
 .rz-colhead .rz-unit, i.rz-unit { font-style: normal; }
@@ -2009,3 +2009,7 @@ table.pk-lots, table.pk-areas { table-layout: fixed; }
   color: var(--red-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-skip-ink: none; }
 .ledger.rz-ov td a:hover, .rz-r a:hover, .rz-items td a:hover, .rz-top a:hover, .rz-inv a:hover, .rz-crumb a:hover, .facts a:hover { text-decoration-thickness: 2px; }
 .ledger.rz-ov td { vertical-align: middle; }
+/* Rozpočet: what date the numbers are from, visible above the data but not alarming. */
+.rz-banner { margin: 1.2rem 0 2rem; padding: .8rem 1rem; background: var(--grey); border-left: 4px solid var(--ink); border-radius: 2px; }
+.rz-banner b { display: block; margin-bottom: .2rem; }
+.rz-banner p { margin: 0; color: var(--ink-2); }
