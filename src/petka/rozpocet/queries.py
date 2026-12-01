@@ -192,7 +192,7 @@ def by_paragraph(year: int, unit: str = UNIT) -> dict:
     out: dict = {}
     for x in rows:
         c = _code(x["paragraph"], x["paragraph_name"])
-        name = "bez paragrafu, v GINIS chybně jako Úroky z vklad. účtu" if c == "odvod" else (source.official("paragraf", c) or x["paragraph_name"])
+        name = "bez paragrafu, v GINIS nepřesně jako Úroky z vklad. účtu" if c == "odvod" else (source.official("paragraf", c) or x["paragraph_name"])
         r, a, n = out.get(c, (0, 0, name))
         out[c] = (r + float(x["r"]), a + float(x["a"]), n)
     return out
