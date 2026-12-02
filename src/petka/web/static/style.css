@@ -2017,3 +2017,15 @@ table.pk-lots, table.pk-areas { table-layout: fixed; }
 .kn-year summary:hover { text-decoration-thickness: 2px; }
 .kn-year summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .kn-year[open] summary { margin-bottom: .5rem; }
+
+/* Knihovna: number tables (years or months across) stay tables on a phone, scrolling sideways in
+   their wrapper; the first column stays in view */
+@media (max-width: 760px) {
+  table.ledger.kn-tab { display: table; width: 100%; margin: 0; font-size: .88rem; }
+  .ledger.kn-tab thead { display: table-header-group; }
+  .ledger.kn-tab tbody { display: table-row-group; }
+  .ledger.kn-tab tr { display: table-row; padding: 0; }
+  .ledger.kn-tab th, .ledger.kn-tab td { display: table-cell; padding: .45rem .45rem; white-space: nowrap; }
+  .ledger.kn-tab th:first-child, .ledger.kn-tab td:first-child { position: sticky; left: 0; background: #fff; white-space: normal; min-width: 7.5rem; z-index: 1; }
+  .ledger.kn-tab tbody tr:nth-child(odd) td:first-child { background: var(--grey); }
+}

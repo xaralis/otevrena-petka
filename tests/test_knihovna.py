@@ -80,3 +80,12 @@ def test_catalog_tab():
     from pathlib import Path
     html = (Path(__file__).resolve().parents[1] / "src/petka/web/templates/data.html").read_text()
     assert 'id="knihovna"' in html and "kn_cat" in html      # /data itself needs the database
+
+
+def test_month_table_columns_line_up():
+    import re
+    html = TestClient(app).get("/radnice/knihovna").text
+    row = re.search(r"<tr><td>leden</td>(.*?)</tr>", html.split("Všechny měsíce", 1)[1]).group(1)
+    first = data.rows()[[(r["rok"], r["mesic"]) for r in data.rows()].index((data.last_month(data.rows())[0], 1))]
+    cells = re.findall(r'num-cell">([^<]*)<', row)
+    assert cells[0] == str(first["vypujcni_dny"]) and cells[1] == web.fmt(first["navstevnici"])

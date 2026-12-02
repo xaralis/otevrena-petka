@@ -34,12 +34,12 @@
 
 <h2>Co si lidé půjčují</h2>
 <div style="overflow-x:auto">
-<table class="ledger">
-  <thead><tr><th scope="col">Výpůjčky</th>{% for y in kinds.years %}<th scope="col" class="num-cell">{{ y }}</th>{% endfor %}</tr></thead>
+<table class="ledger kn-tab">
+  <thead><tr><th scope="col">Výpůjčky</th>{% for y in kinds.years|reverse %}<th scope="col" class="num-cell">{{ y }}</th>{% endfor %}</tr></thead>
   <tbody>
-  {% for r in kinds.rows %}<tr><td>{{ r.label }}</td>{% for v in r.vals %}<td class="num-cell">{{ v }}</td>{% endfor %}</tr>{% endfor %}
-  <tr><td><b>Celkem</b></td>{% for v in kinds.total %}<td class="num-cell"><b>{{ v }}</b></td>{% endfor %}</tr>
-  <tr><td>Z toho dětské knihy</td>{% for v in kinds.kids %}<td class="num-cell">{{ v ~ ' %' if v is not none else '–' }}</td>{% endfor %}</tr>
+  {% for r in kinds.rows %}<tr><td>{{ r.label }}</td>{% for v in r.vals|reverse %}<td class="num-cell">{{ v }}</td>{% endfor %}</tr>{% endfor %}
+  <tr><td><b>Celkem</b></td>{% for v in kinds.total|reverse %}<td class="num-cell"><b>{{ v }}</b></td>{% endfor %}</tr>
+  <tr><td>Z toho dětské knihy</td>{% for v in kinds.kids|reverse %}<td class="num-cell">{{ v ~ ' %' if v is not none else '–' }}</td>{% endfor %}</tr>
   </tbody>
 </table>
 </div>
@@ -48,7 +48,7 @@
 {% if events %}
 <h2>Akce pro veřejnost</h2>
 <div style="overflow-x:auto">
-<table class="ledger">
+<table class="ledger kn-tab">
   <thead><tr><th scope="col">Rok</th><th scope="col" class="num-cell">Kulturní akce</th><th scope="col" class="num-cell">Lidí na nich</th><th scope="col" class="num-cell">Vzdělávací akce</th><th scope="col" class="num-cell">Lidí na nich</th></tr></thead>
   <tbody>
   {% for e in events|reverse %}<tr><td><b>{{ e.year }}</b></td><td class="num-cell">{{ e.kulturni_akce }}</td><td class="num-cell">{{ e.kulturni_akce_ucastnici }}</td><td class="num-cell">{{ e.vzdelavaci_akce }}</td><td class="num-cell">{{ e.vzdelavaci_akce_ucastnici }}</td></tr>{% endfor %}
@@ -63,7 +63,7 @@
 <details class="kn-year"{% if loop.first %} open{% endif %}>
   <summary>{{ y.year }}</summary>
   <div style="overflow-x:auto">
-  <table class="ledger">
+  <table class="ledger kn-tab">
     <thead><tr><th scope="col">Měsíc</th>{% for c in y.cols %}<th scope="col" class="num-cell">{{ c }}</th>{% endfor %}</tr></thead>
     <tbody>
     {% for r in y.rows %}<tr><td>{{ r.month }}</td>{% for v in r.vals %}<td class="num-cell">{{ v }}</td>{% endfor %}</tr>{% endfor %}
