@@ -26,3 +26,4 @@ def test_role_name():
     assert role_name({"name": "Matěj Slanař", "role": "mistostarosta"}) == "místostarosta"
     assert role_name({"name": "Vojtěch Zigmund", "role": "rada"}) == "v radě"
     assert role_name({"name": "Petr Novák", "role": None, "in_rada": True}) == "v radě"
+    assert role_name({"role": "mistostarosta", "in_rada": True}, "Ing. Jana Nováková") == "místostarostka"

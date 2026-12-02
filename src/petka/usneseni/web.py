@@ -78,9 +78,10 @@ def map_page(request: Request, organ: str = "", rok: str = "", tema: str = "", s
     })
 
 
-def role_name(m: dict) -> str:
-    """What a member is in a term, for a page: starosta, místostarosta, v radě."""
-    female = m["name"].split(",")[0].split()[-1].endswith("á")
+def role_name(m: dict, name: str | None = None) -> str:
+    """What a member is in a term, for a page: starosta, místostarosta, v radě. A membership row
+    has no name: the member page passes it."""
+    female = (name or m["name"]).split(",")[0].split()[-1].endswith("á")
     return {"starosta": "starostka" if female else "starosta",
             "mistostarosta": "místostarostka" if female else "místostarosta"}.get(m.get("role"), "v radě")
 
