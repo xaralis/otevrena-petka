@@ -15,6 +15,7 @@ from petka.web.app import app
     ("/radnice/zastupitele", "Radnice", "Zastupitelé"),
     ("/radnice/zastupitele/ucast", "Radnice", "Zastupitelé"),
     ("/radnice/uredni-deska", "Radnice", "Úřední deska"),
+    ("/radnice/knihovna", "Radnice", "Knihovna"),
     ("/finance/rozpocet", "Finance", "Rozpočet"),
     ("/verejny-prostor/blokove-cisteni/ulice/wolkerova", "Veřejný prostor", "Blokové čištění ulic"),
     ("/verejny-prostor/podnety", "Veřejný prostor", "Podněty"),

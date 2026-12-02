@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "_portal.html" import band %}
 {% block title %}Data a API{% endblock %}
-{% block description %}Data Otevřené Pětky ke stažení a k napojení: usnesení a hlasování, úřední deska, blokové čištění, podněty a místa z OpenStreetMap jako CSV, JSON a GeoJSON, REST API a MCP server pro AI asistenty. Licence CC BY 4.0.{% endblock %}
+{% block description %}Data Otevřené Pětky ke stažení a k napojení: usnesení a hlasování, úřední deska, blokové čištění, podněty, místa z OpenStreetMap a statistika knihovny jako CSV, JSON a GeoJSON, REST API a MCP server pro AI asistenty. Licence CC BY 4.0.{% endblock %}
 {% block hero %}{{ band('Data a API', 'Všechno, co tu vidíte, si můžete stáhnout, napojit do vlastní aplikace nebo se na to zeptat AI asistenta. Licence CC BY 4.0.') }}{% endblock %}
 {% block main %}
 <div class="prose wide">
 <h2>Datové sady</h2>
-<nav class="switch" aria-label="Datová sada" data-tabs><a href="#usneseni" data-tab="usneseni" aria-current="true">Usnesení</a><a href="#uredni-deska" data-tab="uredni-deska">Úřední deska</a><a href="#blokove-cisteni" data-tab="blokove-cisteni">Blokové čištění ulic</a><a href="#podnety" data-tab="podnety">Podněty</a><a href="#uzavirky" data-tab="uzavirky">Uzavírky</a><a href="#odpady" data-tab="odpady">Odpady</a><a href="#mista" data-tab="mista">Místa</a><a href="#parkovani" data-tab="parkovani">Parkování</a></nav>
+<nav class="switch" aria-label="Datová sada" data-tabs><a href="#usneseni" data-tab="usneseni" aria-current="true">Usnesení</a><a href="#uredni-deska" data-tab="uredni-deska">Úřední deska</a><a href="#blokove-cisteni" data-tab="blokove-cisteni">Blokové čištění ulic</a><a href="#podnety" data-tab="podnety">Podněty</a><a href="#uzavirky" data-tab="uzavirky">Uzavírky</a><a href="#odpady" data-tab="odpady">Odpady</a><a href="#mista" data-tab="mista">Místa</a><a href="#parkovani" data-tab="parkovani">Parkování</a><a href="#knihovna" data-tab="knihovna">Knihovna</a></nav>
 <section class="data-tab" id="usneseni" data-panel="usneseni">
 <h2>Usnesení a hlasování</h2>
 <p>{{ stats.meetings }} jednání rady a zastupitelstva MO Pardubice V od {{ stats.first_date|d }}, poslední {{ stats.last_date|d }}{% if updated %}, export ze dne {{ updated|d }}{% endif %}. Doplňuje se po zveřejnění každého zápisu. Jak data vznikají a co z nich je odvozené, popisuje <a href="/radnice/usneseni/metodika">metodika</a>.</p>
@@ -125,6 +125,18 @@
   </tbody>
 </table>
 <p>Rozhraní ChytřejšíParkingu je neoficiální, bez dokumentace a licence; obsazenost ani parkoviště nejsou úřední údaje. Platí ceník na automatu a značení na místě. Popis formátu: <a href="https://github.com/xaralis/otevrena-petka/blob/main/docs/parkovani.md">docs/parkovani.md</a>.</p>
+
+</section>
+<section class="data-tab" id="knihovna" data-panel="knihovna">
+<h2>Knihovna</h2>
+<p>Měsíční statistika <a href="https://www.pardubice.eu/knihovna-mo5">Knihovny MO Pardubice V</a>{% if kn_cat.first %} od roku {{ kn_cat.first }}{% endif %}{% if kn_cat.meta.through %}, poslední měsíc {{ kn_cat.meta.through[5:]|int }}/{{ kn_cat.meta.through[:4] }}{% endif %}. Čísla nám posílá knihovna, přepisujeme je beze změny; doplníme je, až pošle další. Prázdná hodnota (<code>null</code>) znamená, že knihovna to číslo v tom měsíci nevedla. Stránka: <a href="/radnice/knihovna">Knihovna</a>.</p>
+<table class="ledger catalog">
+  <thead><tr><th scope="col">Tabulka</th><th scope="col">Co obsahuje</th><th scope="col" class="num-cell">Řádků</th><th scope="col">Stáhnout</th></tr></thead>
+  <tbody>
+    <tr><td><b>Statistika po měsících</b></td><td>Jeden měsíc (<code>rok</code>, <code>mesic</code>): dny otevřeno, návštěvníci, výpůjčky bez prodloužení (<code>vypujcky</code>) a od roku 2026 i s nimi, výpůjčky podle druhu (beletrie a naučná literatura pro dospělé a pro děti, časopisy, jiné), registrace čtenářů (od 2026 i noví), čtenáři do 15 let, kulturní a vzdělávací akce a lidé na nich, návštěvy on-line katalogu od začátku roku. JSON má i popis každého sloupce.</td><td class="num-cell">{{ kn_cat.rows }}</td>
+        <td class="nowrap"><a href="/radnice/knihovna/data/statistiky.csv">CSV</a>, <a href="/radnice/knihovna/data/statistiky.json">JSON</a></td></tr>
+  </tbody>
+</table>
 
 </section>
 <h2>Ve výstavbě</h2>

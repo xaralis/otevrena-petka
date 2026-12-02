@@ -52,6 +52,7 @@ GROUPS = [
              was="/usneseni"),
         Item("Zastupitelé", "/radnice/zastupitele", "Kdo obvod vede a jak hlasuje?",
              was="/usneseni/clenove"),
+        Item("Knihovna", "/radnice/knihovna", "Kolik lidí chodí do knihovny a co si půjčují?", "knihovna"),
     ]),
     Group("Finance", "/finance", [
         Item("Rozpočet", "/finance/rozpocet", "Kolik obvod utrácí a za co?", "rozpocet", was="/rozpocet"),
