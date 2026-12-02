@@ -5,8 +5,8 @@
 {% from "_portal.html" import band, source, column_chart %}
 {% block title %}Knihovna{% endblock %}
 {% block head %}<style>@media (min-width: 900px) { .kn-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }</style>{% endblock %}
-{% block description %}Kolik lidí chodí do knihovny městského obvodu Pardubice V na Dukle, kolik si půjčují a co, a kolik akcí knihovna pořádá. Měsíční statistika knihovny od roku {{ first }}.{% endblock %}
-{% block hero %}{{ band('Knihovna', 'Kolik lidí chodí do knihovny obvodu v ulici Josefa Ressla na Dukle, kolik si půjčují a co, a kolik akcí knihovna pořádá. Podle měsíční statistiky, kterou vede sama knihovna.') }}{% endblock %}
+{% block description %}Návštěvníci, výpůjčky a akce Knihovny MO Pardubice V na Dukle po měsících od roku {{ first }}. Čísla vede knihovna.{% endblock %}
+{% block hero %}{{ band('Knihovna', 'Návštěvníci, výpůjčky a akce knihovny na Dukle po měsících od roku ' ~ first ~ '. Čísla vede knihovna.') }}{% endblock %}
 {% block main %}
 <h2 style="margin:0 0 1.2rem">Letos {{ t.period }}</h2>
 <div class="rz-cards kn-cards">
