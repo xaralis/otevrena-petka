@@ -61,7 +61,7 @@
 <h2>Všechny měsíce</h2>
 {% for y in tables %}
 <details class="kn-year"{% if loop.first %} open{% endif %}>
-  <summary><b>{{ y.year }}</b></summary>
+  <summary>{{ y.year }}</summary>
   <div style="overflow-x:auto">
   <table class="ledger">
     <thead><tr><th scope="col">Měsíc</th>{% for c in y.cols %}<th scope="col" class="num-cell">{{ c }}</th>{% endfor %}</tr></thead>

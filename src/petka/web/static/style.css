@@ -2011,3 +2011,9 @@ table.pk-lots, table.pk-areas { table-layout: fixed; }
 .ledger.rz-ov td { vertical-align: middle; }
 /* Rozpočet: what date the numbers are from, visible above the data but not alarming. */
 .rz-banner { margin: 1.2rem 0 2rem; padding: .8rem 1rem; background: var(--grey); border-radius: 2px; }
+
+/* Knihovna: a year's months under its link-like summary (underlined like every link, thicker on hover) */
+.kn-year summary { cursor: pointer; font-weight: 650; text-decoration: underline; padding: .3rem 0; }
+.kn-year summary:hover { text-decoration-thickness: 2px; }
+.kn-year summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.kn-year[open] summary { margin-bottom: .5rem; }
