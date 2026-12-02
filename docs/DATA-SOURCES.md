@@ -8,7 +8,7 @@ Ta si u sebe vede jen to, jak data používá a jestli stačí pro ostrou verzi
 ([`docs/DATA-SOURCES.md`](https://github.com/xaralis/otevrene-pardubice/blob/main/docs/DATA-SOURCES.md)),
 o samotných zdrojích odkazuje sem.
 
-Stav k 30. 11. 2026. Údaje přenesené z dokumentu aplikace mají u sebe datum, kdy byly ověřené.
+Stav k 2. 12. 2026. Údaje přenesené z dokumentu aplikace mají u sebe datum, kdy byly ověřené.
 Joby jsou popsané v [`deploy/`](../deploy/) a jejich rozvrhy v sekci [Joby](#joby). Příkaz je vždy
 `petka <příkaz>` (totéž co `usneseni <příkaz>`).
 
@@ -33,6 +33,7 @@ Joby jsou popsané v [`deploy/`](../deploy/) a jejich rozvrhy v sekci [Joby](#jo
 | [Místa](#místa) | OpenStreetMap, All The Places, weby | Overpass, CC0 feed, JSON-LD | `mista-update`, `mista-doplnky` | `data/mista/hodiny.json` | úplnost neznámá |
 | [Ulice a obvody](#ulice-a-obvody) | ČÚZK, RÚIAN | prohlížecí služba ArcGIS | `ulice-update` | – | – |
 | [Mapové podklady](#mapové-podklady) | OSM, Protomaps, ČÚZK | výřez pmtiles | ručně | – | datum výřezu nikde |
+| [Knihovna](#knihovna) | Knihovna MO Pardubice V | xls posílá knihovna e-mailem | – (import `knihovna-import`) | `data/knihovna/statistiky.csv` | sloupce se mezi roky mění, jen na vyžádání |
 | [Ankety](#ankety) | Otevřená Pětka | vlastní | – | – | – |
 
 ## Joby
@@ -255,6 +256,30 @@ s uvedením zdroje.
 
 `src/petka/web/static/map/style.json` a výřez `pardubice.pmtiles` z OSM a Protomaps, ortofoto
 ČÚZK. Datum výřezu nikde uvedené není.
+
+## Knihovna
+
+- **Odkud:** měsíční statistika, kterou si vede Knihovna MO Pardubice V (ul. Josefa Ressla,
+  [stránka na pardubice.eu](https://www.pardubice.eu/knihovna-mo5)). Xls „1.1_Knihovna_statistika_do 2026“
+  (list „Přehled“, roky 2022–2026 do září) poslala knihovnice Filipovi e-mailem 12. 10. 2026; se zveřejněním
+  souhlasí (2. 12. 2026). Soubor je v `data/knihovna/`, `petka knihovna-import <xls> --doruceno RRRR-MM-DD`
+  z něj udělá `statistiky.csv` a `zdroj.json` (`src/petka/knihovna/source.py`). Stránka
+  [/radnice/knihovna](https://otevrenapetka.cz/radnice/knihovna), data `/radnice/knihovna/data/statistiky.csv|json`
+  a `/api/v1/knihovna/statistiky`. Nic se nestahuje, žádný job.
+- **Jak čteme:** sloupec poznáme podle záhlaví, ne podle pořadí, protože se mezi roky liší. Neznámé
+  záhlaví import zastaví. „x“ i prázdná buňka = `null` (knihovna číslo nevedla, nebo měsíc ještě
+  neskončil); řádek „celkem“ nepřebíráme, součty počítáme z měsíců (pro 2025 sedí s tabulkou).
+  Vlastní výklad, s knihovnou neověřený: „výpůjčky (sl.10)“ do roku 2025 bereme jako výpůjčky
+  bez prodloužení, protože se s nimi sčítají druhy výpůjček stejně jako v roce 2026 „výpůjčky bez
+  prolongace“; „registrovaní čtenáři“ za měsíc jsou nové i obnovené registrace (2026 „všichni
+  registrovaní“ vedle „nových“). Čísla sloupců „sl.N“ v záhlaví odpovídají nejspíš ročnímu výkazu
+  knihoven Kult (MK) 12-01 (neověřeno).
+- **Vady:** jen na vyžádání, bez pravidelného termínu. Akce knihovna počítá od 10/2024 (kulturní
+  od 2025), časopisy od 4/2025, on-line katalog od 3/2025 a jen jako součet od začátku roku.
+  Únor 2022 chybí celý. Dva sloupce (vstupy do katalogu mimo knihovnu a do čtenářského konta)
+  nejsou vyplněné nikdy.
+- **Co chtít od knihovny:** stejnou tabulku každý měsíc nebo čtvrtletí, se stálými sloupci,
+  a potvrdit náš výklad výpůjček a registrací.
 
 ## Ankety
 

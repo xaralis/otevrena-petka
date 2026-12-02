@@ -21,6 +21,7 @@ Pardubice. Nejde o oficiální web města, závazné jsou vždy původní dokume
 | Smlouvy a zakázky | ve výstavbě | |
 | Podněty | ve výstavbě | podněty z aplikace Dej Tip a jejich stav: stránka a MCP pro obvod, API za celé město ([docs/dejtip.md](docs/dejtip.md)) |
 | [Parkování](https://otevrenapetka.cz/verejny-prostor/parkovani) | běží | parkoviště města s ceníkem, SMS kódy, zónami a lokalitami jako export pro aplikaci, obsazenost každou minutu, historie po 5 minutách a statistiky ([docs/parkovani.md](docs/parkovani.md)) |
+| [Knihovna](https://otevrenapetka.cz/radnice/knihovna) | běží | měsíční statistika knihovny obvodu od roku 2022: návštěvníci, výpůjčky a co si lidé půjčují, registrace, akce; CSV a JSON ke stažení |
 | Čištění ulic | připraveno, zatím mimo navigaci | blokové čištění podle harmonogramu Služeb města Pardubic: termíny, mapa úseků, kalendář k odběru (ICS), API a MCP |
 
 ### Usnesení

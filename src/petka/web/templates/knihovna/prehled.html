@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{#- Knihovna: the year so far against the same months a year before (cards), visitors and loans by
+    year and visitors by month (column charts), what people borrow and the events by year, every
+    month in a table under each year. -#}
+{% from "_portal.html" import band, source, column_chart %}
+{% block title %}Knihovna{% endblock %}
+{% block head %}<style>@media (min-width: 900px) { .kn-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }</style>{% endblock %}
+{% block description %}Kolik lidí chodí do knihovny městského obvodu Pardubice V na Dukle, kolik si půjčují a co, a kolik akcí knihovna pořádá. Měsíční statistika knihovny od roku {{ first }}.{% endblock %}
+{% block hero %}{{ band('Knihovna', 'Kolik lidí chodí do knihovny obvodu v ulici Josefa Ressla na Dukle, kolik si půjčují a co, a kolik akcí knihovna pořádá. Podle měsíční statistiky, kterou vede sama knihovna.') }}{% endblock %}
+{% block main %}
+<h2 style="margin:0 0 1.2rem">Letos {{ t.period }}</h2>
+<div class="rz-cards kn-cards">
+  {% for i in t['items'] %}
+  <div class="rz-card">
+    <p class="rz-big">{{ i.n }}</p>
+    <p style="color:var(--ink-2)">{{ i.label }}</p>
+    <p class="note" style="margin:0">{% if i.change is not none %}{{ '+' if i.change > 0 }}{{ i.change }} % {{ i.change_of if i.change_of else '' }} proti roku {{ t.prev }}{% else %}V roce {{ t.prev }}{% endif %} ({{ i.before }}).</p>
+  </div>
+  {% endfor %}
+</div>
+<p class="note">Srovnání se stejnými měsíci loňského roku. Akce jsou kulturní i vzdělávací dohromady.</p>
+
+<h2>Návštěvníci podle let</h2>
+{{ column_chart(visitors, 'návštěvníků', inner=False) }}
+<p class="note">Šrafovaně letošní rok, zatím {{ t.period }}.</p>
+
+<h2>Výpůjčky podle let</h2>
+{{ column_chart(loans, 'výpůjček', inner=False) }}
+<p class="note">Výpůjčky bez prodloužení. Letos knihovna vede i číslo s prodlouženími, je v tabulce níže a v datech.</p>
+
+<h2>Návštěvníci po měsících</h2>
+{{ column_chart(months, 'návštěvníků', inner=False) }}
+<p class="note">V létě a v prosinci má knihovna otevřeno méně dní, proto bývá návštěvníků méně.</p>
+
+<h2>Co si lidé půjčují</h2>
+<div style="overflow-x:auto">
+<table class="ledger">
+  <thead><tr><th scope="col">Výpůjčky</th>{% for y in kinds.years %}<th scope="col" class="num-cell">{{ y }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in kinds.rows %}<tr><td>{{ r.label }}</td>{% for v in r.vals %}<td class="num-cell">{{ v }}</td>{% endfor %}</tr>{% endfor %}
+  <tr><td><b>Celkem</b></td>{% for v in kinds.total %}<td class="num-cell"><b>{{ v }}</b></td>{% endfor %}</tr>
+  <tr><td>Z toho dětské knihy</td>{% for v in kinds.kids %}<td class="num-cell">{{ v ~ ' %' if v is not none else '–' }}</td>{% endfor %}</tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Letošní rok jen {{ t.period }}. Druhy se nemusí sečíst přesně na celkový počet výpůjček, knihovna je počítá zvlášť. Pomlčka: knihovna to číslo nevedla.</p>
+
+{% if events %}
+<h2>Akce pro veřejnost</h2>
+<div style="overflow-x:auto">
+<table class="ledger">
+  <thead><tr><th scope="col">Rok</th><th scope="col" class="num-cell">Kulturní akce</th><th scope="col" class="num-cell">Lidí na nich</th><th scope="col" class="num-cell">Vzdělávací akce</th><th scope="col" class="num-cell">Lidí na nich</th></tr></thead>
+  <tbody>
+  {% for e in events|reverse %}<tr><td><b>{{ e.year }}</b></td><td class="num-cell">{{ e.kulturni_akce }}</td><td class="num-cell">{{ e.kulturni_akce_ucastnici }}</td><td class="num-cell">{{ e.vzdelavaci_akce }}</td><td class="num-cell">{{ e.vzdelavaci_akce_ucastnici }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="note">Akce knihovna počítá od října 2024, kulturní od roku 2025.</p>
+{% endif %}
+
+<h2>Všechny měsíce</h2>
+{% for y in tables %}
+<details class="kn-year"{% if loop.first %} open{% endif %}>
+  <summary><b>{{ y.year }}</b></summary>
+  <div style="overflow-x:auto">
+  <table class="ledger">
+    <thead><tr><th scope="col">Měsíc</th>{% for c in y.cols %}<th scope="col" class="num-cell">{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for r in y.rows %}<tr><td>{{ r.month }}</td>{% for v in r.vals %}<td class="num-cell">{{ v }}</td>{% endfor %}</tr>{% endfor %}
+    <tr><td><b>Celkem</b></td>{% for v in y.total %}<td class="num-cell"><b>{{ v }}</b></td>{% endfor %}</tr>
+    </tbody>
+  </table>
+  </div>
+  {% if y.missing %}<p class="note">Za {{ y.missing|join(', ') }} knihovna čísla nemá.</p>{% endif %}
+</details>
+{% endfor %}
+{% if catalog %}<p class="note">Návštěvy on-line katalogu knihovny: {% for yy, n in catalog.items() %}{{ yy }} {{ n }}{{ ', ' if not loop.last }}{% endfor %} (rok 2025 od března{% if t.year in catalog %}, letos {{ t.period }}{% endif %}).</p>{% endif %}
+<p>Stáhnout: <a href="/radnice/knihovna/data/statistiky.csv">CSV</a>, <a href="/radnice/knihovna/data/statistiky.json">JSON</a> s popisem sloupců. Víc v části <a href="/data#knihovna">Data a API</a>.</p>
+
+{% call source(received) %}Čísla posílá <a href="{{ web }}">{{ owner }}</a> ({{ address }}), která si každý měsíc zapisuje otevřené dny, návštěvníky, výpůjčky, registrace čtenářů a akce. Přepisujeme je beze změny, poslední je {{ through }}.{% endcall %}
+{% endblock %}
