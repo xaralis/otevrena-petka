@@ -390,13 +390,19 @@ def bootstrap() -> None:
         with db.connect() as conn:
             with conn.transaction():
                 log.info("bootstrap: %d places", _places(conn))
+    with db.connect() as conn:  # funkce.yaml comes with the image, not the data: apply it every start
+        roles = "SELECT member_id, term, role, in_rada FROM memberships ORDER BY 1, 2"
+        before = conn.execute(roles).fetchall()
+        with conn.transaction():
+            _in_rada(conn)
+        roles_changed = conn.execute(roles).fetchall() != before
     with db.connect() as conn:  # vectors from the image (git) or the volume, no recompute
         import_embeddings(conn)
         n = apply_cached_embeddings(conn)
         conn.commit()
     if n:
         log.info("bootstrap: %d embeddings restored from the data directory", n)
-    if empty or changed or not (OPENDATA / "datapackage.json").exists():
+    if empty or changed or roles_changed or not (OPENDATA / "datapackage.json").exists():
         export()
     log.info("bootstrap: %s", "full load" if empty else f"{len(changed)} changed")
 
