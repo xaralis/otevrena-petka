@@ -74,4 +74,9 @@ def test_page_and_files():
     j = c.get("/api/v1/knihovna/statistiky").json()
     assert j["items"] == data.rows() and "navstevnici" in j["fields"]
     assert c.get("/radnice/knihovna/data/statistiky.json").json() == j
-    assert 'id="knihovna"' in c.get("/data").text
+
+
+def test_catalog_tab():
+    from pathlib import Path
+    html = (Path(__file__).resolve().parents[1] / "src/petka/web/templates/data.html").read_text()
+    assert 'id="knihovna"' in html and "kn_cat" in html      # /data itself needs the database
