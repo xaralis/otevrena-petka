@@ -72,6 +72,13 @@ def streets(obvod: str) -> dict[str, Street]:
     return out
 
 
+def town_names() -> list[str]:
+    """Names of all streets of the town (RÚIAN; empty until it has been fetched)."""
+    with db.pool().connection() as conn:
+        row = conn.execute("SELECT value FROM ruian_cache WHERE key = %s", (f"streets:{OBEC}",)).fetchone()
+    return [name for _, name in (row["value"] if row else [])]
+
+
 def find(q: str, names: dict[str, str]) -> list[str]:
     """Slugs of the streets a search means: the exact name (accents and case ignored, "ul."
     dropped), else every name that contains it, those that start with it first."""

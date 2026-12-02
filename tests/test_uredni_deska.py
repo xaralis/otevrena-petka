@@ -147,6 +147,16 @@ def test_magistrat_notice_naming_an_mo5_street_concerns_mo5():
     assert not any(source.names_street(t, streets) for t in no)
 
 
+def test_an_mo5_street_inside_a_longer_street_of_the_town_does_not_count():
+    """MO V has a street „Svobody“; „Generála Svobody“ in Rosice (MO VII) is another street."""
+    streets, town = ["Svobody", "Čs. armády"], ["Svobody", "Generála Svobody", "Čs. armády", "Rybitevská"]
+    rosice = ("Oznámení o návrhu místní úpravy na křižovatce ulic Rybitevská a Generála Svobody, "
+              "na blízkých účelových komunikacích v Pardubicích, m.č. Rosice nad Labem.")
+    assert not source.names_street(rosice, streets, town)
+    assert source.names_street("Uzavírka v ulici Svobody v Pardubicích", streets, town)
+    assert source.names_street("Křižovatka ulic Generála Svobody a Čs. armády", streets, town)
+
+
 def test_one_document_on_both_boards_is_one_group_led_by_the_obvod():
     from petka.uredni_deska import digest
     items = [{"id": "mmp-15833", "board": "mmp", "reference": "MmP 230098/2026", "published": "2026-11-24",

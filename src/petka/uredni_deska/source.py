@@ -138,12 +138,25 @@ def mentions_mo5(*texts: str | None) -> bool:
     return bool(MO5.search(fold(" ".join(t for t in texts if t))))
 
 
-def names_street(title: str, streets: list[str]) -> bool:
+def _spans(t: str, name: str) -> list[tuple[int, int]]:
+    return [m.span() for m in re.finditer(rf"(?<![a-z0-9]){re.escape(fold(name))}(?![a-z0-9])", t)]
+
+
+def names_street(title: str, streets: list[str], town: list[str] = ()) -> bool:
     """Does a magistrát title name one of these streets („… v ulici Čs. armády v Pardubicích“)?
     The magistrát never writes „MO V“ on its traffic orders, only the street; a whole name, accents
-    and case ignored, so „Palacha“ alone or „Jana Palachova“ do not count."""
+    and case ignored, so „Palacha“ alone or „Jana Palachova“ do not count. A match inside a longer
+    street name of the town (`town`, all its streets) is that other street: MO V's „Svobody“ is not
+    „Generála Svobody“ in Rosice."""
     t = fold(title)
-    return any(re.search(rf"(?<![a-z0-9]){re.escape(fold(s))}(?![a-z0-9])", t) for s in streets if s)
+    longer = [sp for name in town if name for sp in _spans(t, name)]
+    for s in streets:
+        if not s:
+            continue
+        for a, b in _spans(t, s):
+            if not any(c <= a and b <= d and d - c > b - a for c, d in longer):
+                return True
+    return False
 
 
 # What kind of notice it is, from its title (our label, not the city's). First match wins,
