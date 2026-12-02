@@ -78,14 +78,26 @@ def map_page(request: Request, organ: str = "", rok: str = "", tema: str = "", s
     })
 
 
+def role_name(m: dict) -> str:
+    """What a member is in a term, for a page: starosta, místostarosta, v radě."""
+    female = m["name"].split(",")[0].split()[-1].endswith("á")
+    return {"starosta": "starostka" if female else "starosta",
+            "mistostarosta": "místostarostka" if female else "místostarosta"}.get(m.get("role"), "v radě")
+
+
+tpl.env.globals["role_name"] = role_name
+
+
 @members.get("", response_class=HTMLResponse)
 def members_page(request: Request):
     terms: dict[str, dict[str, list]] = {}
     # seats are what the election gave (volby.cz), so someone elected who never sat still counts
     for m in queries.members() + queries.elected_without_votes():
         terms.setdefault(m["term"], {}).setdefault(m["list"], []).append(m)
-    # Strongest club first; ties alphabetically
-    clubs = {t: sorted(({"name": k, "people": v, "seats": sum(1 for m in v if m["elected"])}
+    # Strongest club first; ties alphabetically. In a club the starosta, místostarosta and board
+    # members come first, the rest stays by surname.
+    rank = {"starosta": 0, "mistostarosta": 1, "rada": 2}
+    clubs = {t: sorted(({"name": k, "people": sorted(v, key=lambda m: rank.get(m.get("role"), 3 - m["in_rada"])), "seats": sum(1 for m in v if m["elected"])}
                         for k, v in lists.items()), key=lambda c: (-c["seats"], c["name"].casefold()))
              for t, lists in terms.items()}
     return tpl.TemplateResponse(request, "usneseni/members.html", {"terms": clubs})

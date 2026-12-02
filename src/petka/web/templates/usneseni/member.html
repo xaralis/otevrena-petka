@@ -34,7 +34,7 @@
   </div>
   <aside class="detail-side">
     <h3 class="side-h">Mandáty</h3>
-    <ul class="plain">{% for t in m.terms %}<li>{{ t.term }}: {{ t.list }}{% if t.in_rada %}, v radě{% endif %}{% if not t.elected %}, jako náhradník{% endif %}</li>{% endfor %}</ul>
+    <ul class="plain">{% for t in m.terms %}<li>{{ t.term }}: {{ t.list }}{% if t.role or t.in_rada %}, {{ role_name(t) }}{% endif %}{% if not t.elected %}, jako náhradník{% endif %}</li>{% endfor %}</ul>
     <h3 class="side-h">Účast na jednáních</h3>
     {% for a in presence %}{% set n = a.meetings|length %}
     <div class="att">

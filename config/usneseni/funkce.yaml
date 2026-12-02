@@ -1,0 +1,12 @@
+# Starosta, místostarosta a další členové rady po volebních obdobích, jak je zvolilo zastupitelstvo.
+# Členství v radě se jinak odvozuje z prezence na jednáních rady (petka.usneseni.jobs._in_rada);
+# tady je, kdo v radě je od zvolení, i když zápisy rady ještě nejsou zveřejněné, a kdo je starosta
+# a místostarosta, což z prezence poznat nejde. Klíč je id člena (jmeno-prijmeni bez diakritiky).
+terms:
+  2026-2030:
+    # usnesení 1/2026 Z a 2/2026 Z, ustavující zasedání ZMO 18. 11. 2026
+    filip-varecha: starosta
+    matej-slanar: mistostarosta
+    jiri-janos: rada
+    vojtech-zigmund: rada
+    petr-netolicky: rada

@@ -36,9 +36,15 @@ def _members(conn) -> None:
 
 
 def _in_rada(conn) -> None:
-    """Who sat on the board in a term, from the attendance of its meetings – recomputed, never only
-    switched on, so a meeting moved to another term takes its members with it."""
-    conn.execute("""UPDATE memberships s SET in_rada = EXISTS (
+    """Who sat on the board in a term, from the attendance of its meetings, and who the council
+    elected to it (config/usneseni/funkce.yaml) – recomputed, never only switched on, so a meeting
+    moved to another term takes its members with it."""
+    conn.execute("UPDATE memberships SET role = NULL WHERE role IS NOT NULL")
+    for term, ms in reg.roles().items():
+        for mid, role in ms.items():
+            conn.execute("UPDATE memberships SET role = %s WHERE member_id = %s AND term = %s",
+                         (role, mid, term))
+    conn.execute("""UPDATE memberships s SET in_rada = s.role IS NOT NULL OR EXISTS (
                       SELECT 1 FROM meetings mt WHERE mt.body = 'rmo' AND mt.term = s.term
                         AND s.member_id = ANY(mt.present || mt.excused || mt.absent))""")
 
@@ -308,7 +314,7 @@ EXPORTS = {
                       x.target_uid, x.scope, x.detail, x.effective
                     FROM resolution_relations x JOIN resolutions s ON s.uid = x.source_uid
                     ORDER BY s.date, x.source_uid""",
-    "members": """SELECT m.id, m.name, s.term, s.list, s.elected, s.in_rada
+    "members": """SELECT m.id, m.name, s.term, s.list, s.elected, s.in_rada, s.role
                   FROM members m LEFT JOIN memberships s ON s.member_id = m.id
                   WHERE EXISTS (SELECT 1 FROM ballots b WHERE b.member_id = m.id)
                   ORDER BY m.last_name, m.first_name, s.term""",

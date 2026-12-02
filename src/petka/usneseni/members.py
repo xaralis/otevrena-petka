@@ -64,6 +64,24 @@ def registry() -> tuple[dict[str, Member], list[Term]]:
     return members, terms
 
 
+ROLES = ("starosta", "mistostarosta", "rada")
+
+
+@cache
+def roles() -> dict[str, dict[str, str]]:
+    """Term id -> member id -> function (config/usneseni/funkce.yaml): starosta, mistostarosta,
+    rada for another member of the board."""
+    p = CONFIG / "funkce.yaml"
+    if not p.exists():
+        return {}
+    out = {t: dict(ms or {}) for t, ms in (yaml.safe_load(p.read_text()) or {})["terms"].items()}
+    for t, ms in out.items():
+        bad = {r for r in ms.values() if r not in ROLES}
+        if bad:
+            raise ValueError(f"funkce.yaml {t}: unknown {sorted(bad)}")
+    return out
+
+
 @cache
 def aliases() -> dict[str, str]:
     p = CONFIG / "aliases.yaml"

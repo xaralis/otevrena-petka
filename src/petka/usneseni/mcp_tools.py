@@ -201,7 +201,7 @@ def hlasovani_clena(clen: str, jen_odlisne: bool = False,
                                 limit=min(limit, 100), offset=offset)
     return {
         "clen": m["name"], "id": mid,
-        "obdobi": [{"obdobi": t["term"], "kandidatka": t["list"], "rada": t["in_rada"]}
+        "obdobi": [{"obdobi": t["term"], "kandidatka": t["list"], "rada": t["in_rada"], "funkce": t.get("role")}
                    for t in m["terms"]],
         "dochazka": m["attendance"], "souhrn": m["stats"],
         "hlasovani": [{**r, "date": str(r["date"]),

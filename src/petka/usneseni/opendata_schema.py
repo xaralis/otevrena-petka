@@ -122,6 +122,8 @@ TABLES = {
             f("list", "string", "Kandidátní listina, za kterou byl zvolen."),
             f("elected", "boolean", "Zvolen ve volbách (jinak nastoupil jako náhradník)."),
             f("in_rada", "boolean", "Byl v daném období členem rady."),
+            f("role", "string", "Funkce v období: starosta, mistostarosta, rada = další člen rady; prázdné bez funkce.",
+              enum=["starosta", "mistostarosta", "rada"]),
         ],
     },
     "places": {
