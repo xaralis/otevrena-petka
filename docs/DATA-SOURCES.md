@@ -261,8 +261,8 @@ s uvedením zdroje.
 
 - **Odkud:** měsíční statistika, kterou si vede Knihovna MO Pardubice V (ul. Josefa Ressla,
   [stránka na pardubice.eu](https://www.pardubice.eu/knihovna-mo5)). Xls „1.1_Knihovna_statistika_do 2026“
-  (list „Přehled“, roky 2022–2026 do září) poslala knihovnice Filipovi e-mailem 12. 10. 2026; se zveřejněním
-  souhlasí (2. 12. 2026). Soubor je v `data/knihovna/`, `petka knihovna-import <xls> --doruceno RRRR-MM-DD`
+  (list „Přehled“, roky 2022–2026) posílá knihovnice Filipovi e-mailem: 12. 10. 2026 do září, 1. 12. 2026
+  do listopadu (úřední pošta, s přehledem akcí za listopad). Se zveřejněním souhlasí (2. 12. 2026). Soubor je v `data/knihovna/`, `petka knihovna-import <xls> --doruceno RRRR-MM-DD`
   z něj udělá `statistiky.csv` a `zdroj.json` (`src/petka/knihovna/source.py`). Stránka
   [/radnice/knihovna](https://otevrenapetka.cz/radnice/knihovna), data `/radnice/knihovna/data/statistiky.csv|json`
   a `/api/v1/knihovna/statistiky`. Nic se nestahuje, žádný job.
@@ -274,9 +274,9 @@ s uvedením zdroje.
   prolongace“; „registrovaní čtenáři“ za měsíc jsou nové i obnovené registrace (2026 „všichni
   registrovaní“ vedle „nových“). Čísla sloupců „sl.N“ v záhlaví odpovídají nejspíš ročnímu výkazu
   knihoven Kult (MK) 12-01 (neověřeno).
-- **Vady:** jen na vyžádání, bez pravidelného termínu. Akce knihovna počítá od 10/2024 (kulturní
+- **Vady:** bez pevného termínu, zatím jednou za měsíc nebo dva. Akce knihovna počítá od 10/2024 (kulturní
   od 2025), časopisy od 4/2025, on-line katalog od 3/2025 a jen jako součet od začátku roku.
-  Únor 2022 chybí celý. Dva sloupce (vstupy do katalogu mimo knihovnu a do čtenářského konta)
+  Únor 2022 chybí celý. Součet návštěv katalogu za listopad 2026 (4 399) je nižší než za říjen (6 936); bereme nejvyšší součet roku. Dva sloupce (vstupy do katalogu mimo knihovnu a do čtenářského konta)
   nejsou vyplněné nikdy.
 - **Co chtít od knihovny:** stejnou tabulku každý měsíc nebo čtvrtletí, se stálými sloupci,
   a potvrdit náš výklad výpůjček a registrací.

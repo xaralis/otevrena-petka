@@ -70,6 +70,7 @@ def last_month(rs: list[dict]) -> tuple[int, int]:
 
 
 def catalog_visits(rs: list[dict], year: int) -> int | None:
-    """The catalog's visits in a year: its running total in the year's last month."""
+    """The catalog's visits in a year: the highest of its running totals (in 2026 the November
+    total is lower than October's, so the last month alone would undercount)."""
     vs = [r["katalog_od_zacatku_roku"] for r in rs if r["rok"] == year and r["katalog_od_zacatku_roku"] is not None]
-    return vs[-1] if vs else None
+    return max(vs) if vs else None
