@@ -210,3 +210,12 @@ def test_auto_reports_a_joined_copy(tmp_path, monkeypatch):
     monkeypatch.setattr(digest, "groups", lambda x: x)
     report = digest.auto(store=store, writer=object(), reviewer=object())
     assert report == [{"id": "mmp-15873", "members": ["mo5-15879"], "state": "pripojeno"}]
+
+
+def test_a_copy_with_the_mmp_prefix_on_its_file_number_joins_the_magistrat_notice():
+    """The obvod's board writes the magistrát's file number as „MmP 233742/2026“, the magistrát's
+    own board as „233742/2026“: still one document, one card."""
+    a = n("mmp-15886", "Stanovení přechodné úpravy v ulici Na Záboří", board="mmp")
+    b = n("mo5-15913", "VV - OOP stanovení přechodné úpravy - Na Záboří")
+    a["reference"], b["reference"] = "233742/2026", "MmP  233742/2026"
+    assert [sorted(x["id"] for x in g) for g in digest.groups([a, b])] == [["mmp-15886", "mo5-15913"]]

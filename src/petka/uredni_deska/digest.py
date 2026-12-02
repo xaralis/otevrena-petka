@@ -88,7 +88,10 @@ def group_key(n: dict) -> str:
 
 
 def _ref(n: dict) -> str:
-    return " ".join((n.get("reference") or "").split()).lower()
+    """The file number, normalised: the obvod's board writes the magistrát's as „MmP 233742/2026“,
+    the magistrát's own board as „233742/2026“."""
+    ref = " ".join((n.get("reference") or "").split()).lower()
+    return re.sub(r"^mmp\s*", "", ref)
 
 
 def groups(items: list[dict]) -> list[list[dict]]:
