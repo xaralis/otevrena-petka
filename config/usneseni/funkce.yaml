@@ -2,7 +2,20 @@
 # Členství v radě se jinak odvozuje z prezence na jednáních rady (petka.usneseni.jobs._in_rada);
 # tady je, kdo v radě je od zvolení, i když zápisy rady ještě nejsou zveřejněné, a kdo je starosta
 # a místostarosta, což z prezence poznat nejde. Klíč je id člena (jmeno-prijmeni bez diakritiky).
+# Starší období jen starosta a místostarosta; ostatní členy rady dává prezence.
 terms:
+  2014-2018:
+    # zápisy ZMO a RMO z roku 2018 podepisuje Jiří Rejda, DiS., starosta; místostarostu
+    # z let 2014–2018 data neobsahují (ustavující zasedání 2014 v nich není)
+    jiri-rejda: starosta
+  2018-2022:
+    # usnesení 2/2018 Z, ustavující zasedání ZMO 31. 10. 2018
+    jiri-rejda: starosta
+    jiri-janos: mistostarosta
+  2022-2026:
+    # usnesení 1/2022 Z, ustavující zasedání ZMO 19. 10. 2022
+    jiri-rejda: starosta
+    evzen-erban: mistostarosta
   2026-2030:
     # usnesení 1/2026 Z a 2/2026 Z, ustavující zasedání ZMO 18. 11. 2026
     filip-varecha: starosta
