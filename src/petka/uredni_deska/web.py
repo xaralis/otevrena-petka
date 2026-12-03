@@ -20,16 +20,23 @@ PER_PAGE = 20
 
 
 @pages.get("", response_class=HTMLResponse)
-def home(request: Request, q: str = "", kde: str = "", sejmute: str = "", druh: str = "", zneni: str = "",
-         strana: str = "1"):
+def home(request: Request, q: str = "", kde: str = "", sejmute: str = "", dlouhodobe: str = "", druh: str = "",
+         zneni: str = "", strana: str = "1"):
     mo5 = kde != "mesto"            # default: only what concerns MO Pardubice V
     active = sejmute != "1"
+    long_term = active and dlouhodobe == "1"   # posted long ago, still on the board (queries.FRESH_DAYS)
     druh = druh if druh in queries.KIND_LABEL else ""
     official = zneni == "uredni"   # default: our plain-language card where there is one
     strana = max(1, int(strana)) if strana.strip().isdigit() else 1
-    rows, total = queries.search(q, mo5, active, druh or None, limit=PER_PAGE, offset=(strana - 1) * PER_PAGE)
-    state = {"q": q.strip(), "kde": "" if mo5 else "mesto", "sejmute": "" if active else "1", "druh": druh,
-             "zneni": "uredni" if official else ""}
+    split = long_term if active else None
+    rows, total = queries.search(q, mo5, active, druh or None, limit=PER_PAGE, offset=(strana - 1) * PER_PAGE,
+                                 long_term=split)
+    state = {"q": q.strip(), "kde": "" if mo5 else "mesto", "sejmute": "" if active else "1",
+             "dlouhodobe": "1" if long_term else "", "druh": druh, "zneni": "uredni" if official else ""}
+    # the fresh list says how many more hang there (search: of those that match)
+    more = 0
+    if active and not long_term and (strana >= -(-total // PER_PAGE)):
+        more = queries.search(q, mo5, True, druh or None, limit=1, long_term=True)[1]
 
     def url(**change) -> str:
         """This page with some parameters changed; empty ones dropped, back to page 1."""
@@ -37,9 +44,10 @@ def home(request: Request, q: str = "", kde: str = "", sejmute: str = "", druh: 
         return "/radnice/uredni-deska" + ("?" + urlencode(params) if params else "")
 
     return tpl.TemplateResponse(request, "uredni_deska/home.html", {
-        **state, "mo5": mo5, "active": active, "official": official, "url": url,
+        **state, "mo5": mo5, "active": active, "long_term": long_term, "official": official, "url": url,
+        "more_long_term": more, "fresh_days": queries.FRESH_DAYS,
         "rows": rows, "total": total, "strana": strana, "pages": -(-total // PER_PAGE),
-        "kinds": queries.kinds(mo5, active), "stats": queries.stats(), "boards": source.BOARDS,
+        "kinds": queries.kinds(mo5, active, split), "stats": queries.stats(), "boards": source.BOARDS,
         "canonical": "/radnice/uredni-deska",
     })
 
