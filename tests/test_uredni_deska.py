@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import httpx
+import pytest
 
 from petka.uredni_deska import source
 from petka.uredni_deska.queries import tsquery
@@ -182,3 +183,51 @@ def test_related_notices_by_file_number_both_ways():
     rows = queries.related([temp, prop], posted)
     assert rows[0]["related"] == [{"id": "mo5-15838", "reference": "MmP 230098/2026", "title": "Návrh: připomínky do 8. 1."}]
     assert rows[1]["related"] == [{"id": "mo5-15839", "reference": "MmP 230124/2026", "title": "Od 29. 11. přechodně"}]
+
+
+@pytest.fixture
+def board_rows():
+    """Four posted MO V notices: new, posted long ago, a long-ago traffic order still in force,
+    and a magistrát answer from 2017 (they stay on its board for ten years)."""
+    from petka import db
+    try:
+        db.migrate()
+    except Exception:
+        pytest.skip("no local database")
+    today = dt.date.today()
+    rows = [("test-new", "mo5", "Pozvánka na zasedání", today - dt.timedelta(days=5)),
+            ("test-budget", "mo5", "Schválená 2. změna rozpočtu MO Pardubice V", today - dt.timedelta(days=170)),
+            ("test-order", "mo5", "Stanovení přechodné úpravy provozu", today - dt.timedelta(days=100)),
+            ("test-2017", "mmp", "Dotaz k rekonstrukci garáží na Dukle", dt.date(2017, 3, 2))]
+    with db.pool().connection() as conn:
+        conn.execute("DELETE FROM notices")
+        for b in source.BOARDS:
+            conn.execute("INSERT INTO notice_boards (id, name, url, page) VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
+                         (b.id, b.name, b.url, b.page))
+        for nid, board, title, published in rows:
+            conn.execute("""INSERT INTO notices (id, board, url, title, published, kind, is_mo5)
+                            VALUES (%s, %s, '', %s, %s, 'ostatni', true)""", (nid, board, title, published))
+        conn.execute("""INSERT INTO notice_measures (notice_id, attachments, valid_to)
+                        VALUES ('test-order', '[]', %s)""", (today + dt.timedelta(days=30),))
+    yield
+    with db.pool().connection() as conn:
+        conn.execute("DELETE FROM notices WHERE id LIKE 'test-%'")
+
+
+def test_long_posted_notices_are_listed_apart(board_rows):
+    """Filip 3. 12. 2026: „na desce nám visí věci z 2017“ – they do hang there, but not as news."""
+    from fastapi.testclient import TestClient
+    from petka.uredni_deska import queries
+    from petka.web.app import app
+    def ids(**kw):
+        return sorted(r["id"] for r in queries.search(limit=50, **kw)[0])
+    assert ids() == ["test-2017", "test-budget", "test-new", "test-order"]      # API, MCP, RSS: all posted
+    assert ids(long_term=False) == ["test-new", "test-order"]
+    assert ids(long_term=True) == ["test-2017", "test-budget"]
+    c = TestClient(app)
+    page = c.get("/radnice/uredni-deska").text
+    assert "Pozvánka na zasedání" in page and "garáží na Dukle" not in page
+    assert "Další 2 oznámení visí na desce dlouhodobě" in page
+    page = c.get("/radnice/uredni-deska?dlouhodobe=1").text
+    assert "garáží na Dukle" in page and "Pozvánka na zasedání" not in page
+    assert "2 dlouhodobě vyvěšená oznámení" in page

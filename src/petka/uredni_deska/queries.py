@@ -37,8 +37,25 @@ def _stem(w: str) -> str:
     return w if w.isdigit() or len(w) <= 5 else w[:max(5, len(w) - 2)]
 
 
-def _where(mo5: bool, active: bool, kind: str | None) -> tuple[list[str], list]:
+# Posted for longer than this, a notice is "long-term": still on the board, but not news. The
+# board keeps budgets and final accounts until the next ones are approved, directives while they
+# apply, and the magistrát keeps its answers to requests under the Act 106/1999 for ten years and
+# more (2012, 2017…). They stay in the feed, so we list them apart rather than among the new ones.
+FRESH_DAYS = 60
+
+# a traffic order in force is news however long ago it was posted
+FRESH = f"""(n.published IS NULL
+             OR n.published > (now() AT TIME ZONE 'Europe/Prague')::date - {FRESH_DAYS}
+             OR EXISTS (SELECT 1 FROM notice_measures m WHERE m.notice_id = n.id
+                        AND m.valid_to >= (now() AT TIME ZONE 'Europe/Prague')::date))"""
+
+
+def _where(mo5: bool, active: bool, kind: str | None, long_term: bool | None = None) -> tuple[list[str], list]:
+    """`long_term` (posted notices only): None = all of them, False = the fresh ones (posted in
+    the last FRESH_DAYS days, or a traffic order in force), True = the rest."""
     w, p = ["n.removed_at IS NULL" if active else "n.removed_at IS NOT NULL", NOT_MEMBER], []
+    if active and long_term is not None:
+        w.append(f"NOT {FRESH}" if long_term else FRESH)
     if mo5:
         w.append("n.is_mo5")
     if kind:
@@ -47,10 +64,11 @@ def _where(mo5: bool, active: bool, kind: str | None) -> tuple[list[str], list]:
 
 
 def search(q: str = "", mo5: bool = True, active: bool = True, kind: str | None = None,
-           limit: int = 20, offset: int = 0) -> tuple[list[dict], int]:
+           limit: int = 20, offset: int = 0, long_term: bool | None = None) -> tuple[list[dict], int]:
     """Notices newest first (taken-down ones: most recently taken down first). With `q`, those
-    whose title, reference or department has all the words; if none has, any of them."""
-    w, p = _where(mo5, active, kind)
+    whose title, reference or department has all the words; if none has, any of them.
+    `long_term`: see `_where`."""
+    w, p = _where(mo5, active, kind, long_term)
     order = ("n.published DESC NULLS LAST, n.id DESC" if active
              else "n.removed_at DESC, n.published DESC NULLS LAST, n.id DESC")
     with db.pool().connection() as conn:
@@ -146,9 +164,9 @@ def drafts() -> list[dict]:
     return [_row(r) for r in rows]
 
 
-def kinds(mo5: bool = True, active: bool = True) -> list[dict]:
+def kinds(mo5: bool = True, active: bool = True, long_term: bool | None = None) -> list[dict]:
     """Kinds with counts for the filter, most common first."""
-    w, p = _where(mo5, active, None)
+    w, p = _where(mo5, active, None, long_term)
     with db.pool().connection() as conn:
         rows = conn.execute(f"SELECT n.kind, count(*) AS n FROM notices n WHERE {' AND '.join(w)} "
                             "GROUP BY n.kind ORDER BY count(*) DESC, n.kind", p).fetchall()

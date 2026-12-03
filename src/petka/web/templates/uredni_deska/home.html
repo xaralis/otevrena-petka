@@ -10,6 +10,7 @@
 {% call search_box("q", "/radnice/uredni-deska", "Hledat na úřední desce", "Hledat v oznámeních", q) %}
   {% if kde %}<input type="hidden" name="kde" value="{{ kde }}">{% endif %}
   {% if sejmute %}<input type="hidden" name="sejmute" value="1">{% endif %}
+  {% if dlouhodobe %}<input type="hidden" name="dlouhodobe" value="1">{% endif %}
   {% if druh %}<input type="hidden" name="druh" value="{{ druh }}">{% endif %}
   {% if official %}<input type="hidden" name="zneni" value="uredni">{% endif %}
 {% endcall %}
@@ -22,9 +23,10 @@
     <a href="{{ url(kde='') }}" {% if mo5 %}aria-current="page"{% endif %}>Pardubice V</a>
     <a href="{{ url(kde='mesto') }}" {% if not mo5 %}aria-current="page"{% endif %}>Celé město</a>
   </nav>
-  <nav class="switch" aria-label="Vyvěšená nebo sejmutá">
-    <a href="{{ url(sejmute='') }}" {% if active %}aria-current="page"{% endif %}>Vyvěšená</a>
-    <a href="{{ url(sejmute='1') }}" {% if not active %}aria-current="page"{% endif %}>Sejmutá</a>
+  <nav class="switch" aria-label="Nová, dlouhodobě vyvěšená nebo sejmutá">
+    <a href="{{ url(sejmute='', dlouhodobe='') }}" {% if active and not long_term %}aria-current="page"{% endif %}>Vyvěšená</a>
+    <a href="{{ url(sejmute='', dlouhodobe='1') }}" {% if long_term %}aria-current="page"{% endif %}>Dlouhodobě</a>
+    <a href="{{ url(sejmute='1', dlouhodobe='') }}" {% if not active %}aria-current="page"{% endif %}>Sejmutá</a>
   </nav>
   <nav class="switch" aria-label="Jak oznámení ukázat">
     <a href="{{ url(zneni='') }}" {% if not official %}aria-current="page"{% endif %}>Polidštěné</a>
@@ -49,19 +51,24 @@
 
 <section class="results" aria-live="polite">
   {%- set one, few = total == 1, 2 <= total <= 4 %}
-  {%- set what = ('vyvěšené' if one else 'vyvěšená' if few else 'vyvěšených') if active else ('sejmuté' if one else 'sejmutá' if few else 'sejmutých') %}
+  {%- set what = ('dlouhodobě vyvěšené' if one else 'dlouhodobě vyvěšená' if few else 'dlouhodobě vyvěšených') if long_term
+                 else ('vyvěšené' if one else 'vyvěšená' if few else 'vyvěšených') if active else ('sejmuté' if one else 'sejmutá' if few else 'sejmutých') %}
   {%- set where = (', které se týká Pardubic V' if one else ', která se týkají Pardubic V') if mo5 else ' z desky obvodu a magistrátu' %}
   <h2 class="results-head">{% if q %}Hledání „{{ q }}“: {% endif %}{{ total }} {{ what }} oznámení{{ where }}</h2>
-  <p class="note">{% if stats.checked_local %}Staženo z pardubice.eu {{ stats.checked_local|d }} v {{ stats.checked_local.strftime('%H:%M') }}. {% endif %}{% if not active and stats.since %}Sejmutí zaznamenáváme od {{ stats.since|d }}. {% endif %}Druh oznámení odvozujeme z názvu.{% if not official %} Polidštěné znění připravuje jazykový model a kontroluje druhý běh modelu, sporné karty i člověk; kde ještě není, ukazujeme úřední.{% endif %}</p>
+  <p class="note">{% if stats.checked_local %}Staženo z pardubice.eu {{ stats.checked_local|d }} v {{ stats.checked_local.strftime('%H:%M') }}. {% endif %}{% if long_term %}Visí na desce déle než {{ fresh_days }} dní a dál platí: rozpočty a závěrečné účty (musí viset do schválení dalších), směrnice a pravidla, na desce magistrátu i odpovědi na žádosti o informace, které tam město nechává deset i více let. Proto je neukazujeme mezi novými. {% elif active %}Vyvěšená v posledních {{ fresh_days }} dnech a dopravní opatření, která právě platí. {% endif %}{% if not active and stats.since %}Sejmutí zaznamenáváme od {{ stats.since|d }}. {% endif %}Druh oznámení odvozujeme z názvu.{% if not official %} Polidštěné znění připravuje jazykový model a kontroluje druhý běh modelu, sporné karty i člověk; kde ještě není, ukazujeme úřední.{% endif %}</p>
   {% if rows %}
   <ol class="rows notices">
     {% for n in rows %}{% if n.digest and not official %}{{ card(n) }}{% else %}{{ notice(n, icon=True) }}{% endif %}{% endfor %}
   </ol>
+  {% if more_long_term %}
+  <p class="note more-long-term"><a href="{{ url(dlouhodobe='1') }}">{% if more_long_term == 1 %}Další oznámení visí{% else %}{{ 'Další' if more_long_term <= 4 else 'Dalších' }} {{ more_long_term }} oznámení visí{% endif %} na desce dlouhodobě</a>{% if not q %}: rozpočty, směrnice a starší odpovědi na žádosti o informace{% endif %}.</p>
+  {% endif %}
   {% else %}
   <div class="empty">
     {% if not stats.total %}<p>Desku jsme zatím nestáhli. Mezitím ji najdete na <a href="{{ boards[0].page }}">pardubice.eu</a>.</p>
     {% elif q %}<p>Nic takového tu není. Zkuste kratší nebo jiné slovo{% if mo5 %}, <a href="{{ url(kde='mesto') }}">hledat na celé desce města</a>{% endif %}{% if active %} nebo <a href="{{ url(sejmute='1') }}">mezi sejmutými</a>{% endif %}.</p>
     {% elif not active %}<p>Zatím jsme nezaznamenali žádné sejmuté oznámení. Archiv vedeme od {{ stats.since|d }}.</p>
+    {% elif more_long_term %}<p>Za posledních {{ fresh_days }} dní nic takového vyvěšeno nebylo. <a href="{{ url(dlouhodobe='1') }}">Dlouhodobě vyvěšených je {{ more_long_term }}</a>.</p>
     {% else %}<p>Na desce teď nic takového nevisí.</p>{% endif %}
   </div>
   {% endif %}
