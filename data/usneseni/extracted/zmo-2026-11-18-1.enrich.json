@@ -1,0 +1,162 @@
+{
+ "version": "enrich-v1",
+ "text_sha256": "b94d073c2ae549bfc290b6d1197145eba4bf41597d8a2f3a0dad95da5a982b36",
+ "via": "api",
+ "result": {
+  "resolutions": [
+   {
+    "number": "1/2026 Z",
+    "title": "Volba starosty a místostarosty MO Pardubice V",
+    "summary": "Zastupitelstvo na ustavujícím jednání zvolilo dnem 18. 11. 2026 starostou městského obvodu Pardubice V Ing. Filipa Vařechu a místostarostou Matěje Slanaře.",
+    "keywords": [
+     "volba starosty",
+     "volba místostarosty",
+     "starosta",
+     "místostarosta",
+     "ustavující zastupitelstvo",
+     "vedení obvodu"
+    ],
+    "topics": [
+     "organizace"
+    ],
+    "kind": "personalni",
+    "places": [],
+    "parcels": [],
+    "organizations": [],
+    "amounts": []
+   },
+   {
+    "number": "2/2026 Z",
+    "title": "Volba tří dalších členů rady MO Pardubice V",
+    "summary": "Zastupitelstvo zvolilo dnem 18. 11. 2026 členy rady městského obvodu Pardubice V Ing. Jiřího Janoše, Vojtěcha Zigmunda a Ing. Petra Netolického.",
+    "keywords": [
+     "volba rady",
+     "členové rady",
+     "radní",
+     "rada městského obvodu",
+     "ustavující zastupitelstvo"
+    ],
+    "topics": [
+     "organizace"
+    ],
+    "kind": "personalni",
+    "places": [],
+    "parcels": [],
+    "organizations": [],
+    "amounts": []
+   },
+   {
+    "number": "3/2026 Z",
+    "title": "Funkce starosty a místostarosty budou vykonávány jako neuvolněné",
+    "summary": "Zastupitelstvo určilo, že funkce starosty i místostarosty MO Pardubice V budou vykonávány jako neuvolněné.",
+    "keywords": [
+     "neuvolněná funkce",
+     "uvolněná funkce",
+     "starosta",
+     "místostarosta",
+     "výkon funkce"
+    ],
+    "topics": [
+     "organizace"
+    ],
+    "kind": "organizacni",
+    "places": [],
+    "parcels": [],
+    "organizations": [],
+    "amounts": []
+   },
+   {
+    "number": "4/2026 Z",
+    "title": "Zřízení finančního a kontrolního výboru, volba předsedů a členů",
+    "summary": "Zastupitelstvo zřídilo sedmičlenný finanční výbor s předsedou JUDr. Bc. Jakubem Jeřábkem a sedmičlenný kontrolní výbor s předsedou Jiřím Rejdou, DiS., a zvolilo jejich členy. V textu usnesení je uvedeno datum 18. 11. 2022.",
+    "keywords": [
+     "finanční výbor",
+     "kontrolní výbor",
+     "předseda výboru",
+     "členové výborů",
+     "zřízení výborů",
+     "volba"
+    ],
+    "topics": [
+     "komise-vybory",
+     "organizace"
+    ],
+    "kind": "personalni",
+    "places": [],
+    "parcels": [],
+    "organizations": [],
+    "amounts": []
+   },
+   {
+    "number": "5/2026 Z",
+    "title": "Měsíční odměny neuvolněným členům zastupitelstva",
+    "summary": "Zastupitelstvo schválilo dnem 18. 11. 2026 měsíční odměny neuvolněnému starostovi, místostarostovi a ostatním členům zastupitelstva, rady, výborů a komisí, včetně nečlenů zastupitelstva. Odměny se při souběhu funkcí sčítají.",
+    "keywords": [
+     "odměny zastupitelů",
+     "odměna starosty",
+     "odměna místostarosty",
+     "neuvolnění členové",
+     "odměny členů výborů",
+     "odměny členů komisí"
+    ],
+    "topics": [
+     "organizace"
+    ],
+    "kind": "personalni",
+    "places": [],
+    "parcels": [],
+    "organizations": [],
+    "amounts": [
+     "63.843,- Kč",
+     "57.488,- Kč",
+     "2.000,- Kč",
+     "5.500,- Kč",
+     "4.500,- Kč",
+     "3.500,- Kč",
+     "1.500,-",
+     "4.000,- Kč",
+     "3.000,- Kč",
+     "1.000,-"
+    ]
+   },
+   {
+    "number": "6/2026 Z",
+    "title": "Harmonogram jednání rady a zastupitelstva na roky 2026 a 2027",
+    "summary": "Zastupitelstvo schválilo termíny jednání Rady MO Pardubice V a Zastupitelstva MO Pardubice V na roky 2026 a 2027. Zastupitelstvo bude jednat 16. 12. 2026, 17. 3. 2027, 16. 6. 2027, 15. 9. 2027 a 15. 12. 2027.",
+    "keywords": [
+     "termíny jednání",
+     "harmonogram",
+     "jednání rady",
+     "jednání zastupitelstva",
+     "kalendář zasedání"
+    ],
+    "topics": [
+     "organizace"
+    ],
+    "kind": "organizacni",
+    "places": [],
+    "parcels": [],
+    "organizations": [],
+    "amounts": []
+   }
+  ],
+  "agenda": [
+   {
+    "no": "7",
+    "discussion": "Jiří Rejda se ptal koalice, zda chce opozici upřít zvyklost předsednictví finančního výboru; starosta Filip Vařecha odpověděl, že koalice předsednictví chce. Jakub Jeřábek uvedl, že opozice dostává předsednictví a většinu v kontrolním výboru a finanční výbor vnímá jako technický orgán."
+   },
+   {
+    "no": "8",
+    "discussion": "Jan Nadrchal, Jiří Rejda, Michal Hrabák a Miloš Adamů kritizovali odměnu místostarosty na zákonném maximu bez vymezení jeho pravomocí; Nadrchal podal neúspěšný protinávrh na odměnu 27.000,- Kč. Starosta Filip Vařecha, místostarosta Matěj Slanař, Petr Netolický, Jaroslav Sochor, Jiří Janoš a Jakub Jeřábek argumentovali celkovou úsporou na odměnách vedení; starosta slíbil předložit rozdělení gescí na příštím jednání a ohlásil postup vůči členům orgánů s neomluvenými absencemi."
+   },
+   {
+    "no": "9",
+    "discussion": "Starosta Filip Vařecha a Jakub Jeřábek navrhli místo šesti jednání zastupitelstva ročně ponechat čtyři a upravit tomu termíny jednání rady."
+   },
+   {
+    "no": "10",
+    "discussion": "Jiří Rejda popřál novému vedení úspěchy a poděkoval bývalému vedení. Jan Nadrchal doporučil prověřit priority koalice ve vztahu ke Statutu města Pardubic; starosta Filip Vařecha uvedl záměr zpřístupňovat podklady rady všem zastupitelům."
+   }
+  ]
+ }
+}

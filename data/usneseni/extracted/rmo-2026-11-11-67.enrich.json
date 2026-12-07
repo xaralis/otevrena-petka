@@ -1,0 +1,78 @@
+{
+ "version": "enrich-v1",
+ "text_sha256": "8ad8d9977977d5e5c6f708efc62bf04e52b277f38576e1f8e6a2c54362b7824e",
+ "via": "api",
+ "result": {
+  "resolutions": [
+   {
+    "number": "312/2026 R",
+    "title": "Souhlas s pronájmem pozemků pro parkovací místo a provoz kavárny",
+    "summary": "Rada obvodu souhlasí se záměrem města pronajmout pozemek p. p. č. 2515/14 (14 m²) v k. ú. Pardubice za účelem pronájmu parkovacího místa a část pozemku p. p. č. 2168/12 (189 m²) za účelem provozování kavárny. Žadateli jsou fyzické osoby.",
+    "keywords": [
+     "pronájem pozemku",
+     "parkovací místo",
+     "parkování",
+     "kavárna",
+     "stanovisko k záměru města",
+     "pozemková komise"
+    ],
+    "topics": [
+     "majetek-pozemky",
+     "vztahy-mesto"
+    ],
+    "kind": "stanovisko",
+    "places": [
+     "k. ú. Pardubice"
+    ],
+    "parcels": [
+     "p. p. č. 2515/14, k. ú. Pardubice",
+     "p. p. č. 2168/12, k. ú. Pardubice"
+    ],
+    "organizations": [
+     "pozemková komise rady města Pardubice"
+    ],
+    "amounts": []
+   },
+   {
+    "number": "313/2026 R",
+    "title": "Dotace na tenisový turnaj, Mikulášskou besídku a Adventní jarmark",
+    "summary": "Rada schvaluje dotace z programu obvodu na rok 2026: 20.000 Kč Sportovnímu klubu Dražkovice na tenisový turnaj ve čtyřhře, 30.000 Kč SDH Dražkovice na Mikulášskou besídku pro děti a 18.000 Kč Spolku pro podporu Waldorfské pedagogiky v Pardubicích na Adventní jarmark. Současně schvaluje uzavření veřejnoprávních smluv a související rozpočtová opatření č. 84–87 (přesuny z rezerv starosty, rady a místostarosty v kapitole 98 do kapitoly 33).",
+    "keywords": [
+     "dotace",
+     "veřejnoprávní smlouva",
+     "tenisový turnaj",
+     "Mikulášská besídka",
+     "Adventní jarmark",
+     "Dražkovice",
+     "rozpočtové opatření",
+     "spolky"
+    ],
+    "topics": [
+     "dotace",
+     "kultura-akce",
+     "hriste-sport"
+    ],
+    "kind": "dotace",
+    "places": [
+     "Dražkovice",
+     "Gorkého 867, Pardubice"
+    ],
+    "parcels": [],
+    "organizations": [
+     "Sportovní klub Dražkovice, z. s.",
+     "SDH Dražkovice",
+     "Spolek pro podporu Waldorfské pedagogiky v Pardubicích, z. s."
+    ],
+    "amounts": [
+     "20.000,- Kč",
+     "30.000,- Kč",
+     "18.000,- Kč",
+     "7.500,- Kč",
+     "10.000,- Kč",
+     "0,5 tis. Kč"
+    ]
+   }
+  ],
+  "agenda": []
+ }
+}

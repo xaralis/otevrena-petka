@@ -1,5 +1,19 @@
 [
  {
+  "id": "zmo-2026-11-18-1",
+  "body": "zmo",
+  "year": 2026,
+  "url": "https://pardubice.eu/data/files/b5/27f/23358ac0d61c8cd843a110fe2e2fbb67df9/usneseni-a-zapis-z-ustavujiciho-jednani-zastupitelstva-mestskeho-obvodu-pardubice-v-ze-dne-18-11-2026.pdf",
+  "title": "Usnesení a zápis z ustavujícího jednání Zastupitelstva městského obvodu Pardubice V ze dne 18.11.2026",
+  "number": 1,
+  "kind": "ustavujici",
+  "date": "2026-11-18",
+  "is_attachment": false,
+  "sha256": "44579aef9a43b11dd6594433e80df7f560758c765299bf883c626ba543be69b9",
+  "fetched_at": "2026-11-30T10:56:05+00:00",
+  "needs_transcription": false
+ },
+ {
   "id": "zmo-2026-09-02-24",
   "body": "zmo",
   "year": 2026,
@@ -638,6 +652,20 @@
   "is_attachment": false,
   "sha256": "a0c2e2e2c0b600a48a3f022ed507c4c9b2f6b416525a2d7948036f89e0e6dbea",
   "fetched_at": "2026-10-31T16:00:52+00:00",
+  "needs_transcription": false
+ },
+ {
+  "id": "rmo-2026-11-11-67",
+  "body": "rmo",
+  "year": 2026,
+  "url": "https://pardubice.eu/data/files/c4/147/1cd79e64e917fc05729b1efd65f7195b5d8/usneseni-z-67-radneho-jednani-rmo-pardubice-v-ze-dne-11-11-2026.pdf",
+  "title": "Usnesení z 67. řádného jednání RMO Pardubice V ze dne 11.11.2026",
+  "number": 67,
+  "kind": "radne",
+  "date": "2026-11-11",
+  "is_attachment": false,
+  "sha256": "5831cc48c30df34b2229be8973cdb35f8b87e5e77358efeab8e9da7be5e16000",
+  "fetched_at": "2026-11-30T10:56:06+00:00",
   "needs_transcription": false
  },
  {

@@ -1,0 +1,850 @@
+{
+ "version": "parse-v1",
+ "text_sha256": "b94d073c2ae549bfc290b6d1197145eba4bf41597d8a2f3a0dad95da5a982b36",
+ "via": "api",
+ "result": {
+  "header": {
+   "body": "zmo",
+   "number": 1,
+   "kind": "ustavujici",
+   "date": "2026-11-18",
+   "place": "salonek DK Dukla"
+  },
+  "attendance": {
+   "present": [
+    "Petr Rydval",
+    "Mgr. Miloš Adamů, MBA",
+    "JUDr. Bc. Jakub Jeřábek, LL.M.",
+    "Bc. Jan Nadrchal",
+    "Ing. Petr Netolický",
+    "Jiří Rejda, DiS.",
+    "Karolina Štefková",
+    "Ing. Filip Vařecha",
+    "Michal Hrabák",
+    "Matěj Slanař",
+    "Ing. Jiří Janoš",
+    "Bc. Daniel Vondra",
+    "Vojtěch Zigmund",
+    "Ing. Jaroslav Sochor",
+    "Ing. Jiří Jedlička"
+   ],
+   "excused": [],
+   "absent": []
+  },
+  "presence_events": [],
+  "agenda_items": [
+   {
+    "no": "I",
+    "title": "Zahájení jednání",
+    "line": 43,
+    "speakers": []
+   },
+   {
+    "no": "II",
+    "title": "Schválení materiálů k projednání a stanovení jejich pořadí",
+    "line": 58,
+    "speakers": []
+   },
+   {
+    "no": "1",
+    "title": "Zahájení jednání, jmenování zapisovatele",
+    "line": 67,
+    "speakers": []
+   },
+   {
+    "no": "2",
+    "title": "Složení slibu členů zastupitelstva MO Pardubice V",
+    "line": 72,
+    "speakers": []
+   },
+   {
+    "no": "3",
+    "title": "Jmenování ověřitelů zápisu a návrhové komise",
+    "line": 84,
+    "speakers": []
+   },
+   {
+    "no": "4",
+    "title": "Volba starosty a místostarosty MO Pardubice V",
+    "line": 91,
+    "speakers": [
+     "Ing. Filip Vařecha",
+     "Matěj Slanař"
+    ]
+   },
+   {
+    "no": "5",
+    "title": "Volba dalších členů rady MO Pardubice V",
+    "line": 144,
+    "speakers": []
+   },
+   {
+    "no": "6",
+    "title": "Rozhodnutí o tom, které funkce členů zastupitelstva budou vykonávány jako uvolněné",
+    "line": 174,
+    "speakers": []
+   },
+   {
+    "no": "7",
+    "title": "Zřízení výborů Zastupitelstva MO Pardubice V, volba předsedů a členů výborů",
+    "line": 190,
+    "speakers": [
+     "Jiří Rejda, DiS.",
+     "Ing. Filip Vařecha",
+     "JUDr. Bc. Jakub Jeřábek, LL.M."
+    ]
+   },
+   {
+    "no": "8",
+    "title": "Stanovení měsíčních odměn neuvolněným členům zastupitelstva městského obvodu Pardubice V",
+    "line": 313,
+    "speakers": [
+     "Bc. Jan Nadrchal",
+     "Matěj Slanař",
+     "Jiří Rejda, DiS.",
+     "Ing. Filip Vařecha",
+     "Ing. Jiří Janoš",
+     "Michal Hrabák",
+     "Ing. Jaroslav Sochor",
+     "Ing. Petr Netolický",
+     "JUDr. Bc. Jakub Jeřábek, LL.M.",
+     "Mgr. Miloš Adamů, MBA"
+    ]
+   },
+   {
+    "no": "9",
+    "title": "Stanovení termínů jednání RMO a ZMO Pardubice V na rok 2026 a 2027",
+    "line": 461,
+    "speakers": [
+     "Ing. Filip Vařecha",
+     "JUDr. Bc. Jakub Jeřábek, LL.M."
+    ]
+   },
+   {
+    "no": "10",
+    "title": "Diskuse, závěr",
+    "line": 497,
+    "speakers": [
+     "Jiří Rejda, DiS.",
+     "Bc. Jan Nadrchal",
+     "Ing. Filip Vařecha"
+    ]
+   }
+  ],
+  "resolutions": [
+   {
+    "number": "1/2026 Z",
+    "agenda_no": "4",
+    "first_line": 134,
+    "last_line": 140,
+    "responsible": null,
+    "deadline": null
+   },
+   {
+    "number": "2/2026 Z",
+    "agenda_no": "5",
+    "first_line": 165,
+    "last_line": 172,
+    "responsible": null,
+    "deadline": null
+   },
+   {
+    "number": "3/2026 Z",
+    "agenda_no": "6",
+    "first_line": 183,
+    "last_line": 186,
+    "responsible": null,
+    "deadline": null
+   },
+   {
+    "number": "4/2026 Z",
+    "agenda_no": "7",
+    "first_line": 271,
+    "last_line": 311,
+    "responsible": null,
+    "deadline": null
+   },
+   {
+    "number": "5/2026 Z",
+    "agenda_no": "8",
+    "first_line": 442,
+    "last_line": 457,
+    "responsible": null,
+    "deadline": null
+   },
+   {
+    "number": "6/2026 Z",
+    "agenda_no": "9",
+    "first_line": 476,
+    "last_line": 494,
+    "responsible": null,
+    "deadline": null
+   }
+  ],
+  "votes": [
+   {
+    "line": 62,
+    "last_line": 62,
+    "resolution": null,
+    "part": null,
+    "subject": "schválení programu jednání",
+    "proposer": null,
+    "motion_first_line": 20,
+    "motion_last_line": 41,
+    "procedural": true,
+    "pro": 15,
+    "proti": 0,
+    "zdrzel": 0,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [],
+     "nehlasoval": []
+    },
+    "stated_outcome": "prijato"
+   },
+   {
+    "line": 88,
+    "last_line": 88,
+    "resolution": null,
+    "part": null,
+    "subject": "ověřitelé zápisu a návrhová komise",
+    "proposer": null,
+    "motion_first_line": 86,
+    "motion_last_line": 87,
+    "procedural": true,
+    "pro": 15,
+    "proti": 0,
+    "zdrzel": 0,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 136,
+    "last_line": 137,
+    "resolution": "1/2026 Z",
+    "part": "bod 1 – Ing. Filip Vařecha starostou",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 9,
+    "proti": 4,
+    "zdrzel": 2,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [
+      "Jiří Rejda, DiS.",
+      "Karolina Štefková",
+      "Michal Hrabák, MBA.",
+      "Mgr. Miloš Adamů"
+     ],
+     "zdrzel": [
+      "Petr Rydval",
+      "Bc. Jan Nadrchal"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 139,
+    "last_line": 140,
+    "resolution": "1/2026 Z",
+    "part": "bod 2 – Matěj Slanař místostarostou",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 10,
+    "proti": 0,
+    "zdrzel": 5,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Jiří Rejda, DiS.",
+      "Karolina Štefková",
+      "Michal Hrabák, MBA.",
+      "Mgr. Miloš Adamů, MBA.",
+      "Petr Rydval"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 168,
+    "last_line": 168,
+    "resolution": "2/2026 Z",
+    "part": "bod 1 – Ing. Jiří Janoš členem rady",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 12,
+    "proti": 0,
+    "zdrzel": 3,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Jiří Rejda, DiS.",
+      "Petr Rydval",
+      "Karolina Štefková"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 170,
+    "last_line": 170,
+    "resolution": "2/2026 Z",
+    "part": "bod 2 – Vojtěch Zigmund členem rady",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 12,
+    "proti": 0,
+    "zdrzel": 3,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Jiří Rejda, DiS.",
+      "Petr Rydval",
+      "Karolina Štefková"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 172,
+    "last_line": 172,
+    "resolution": "2/2026 Z",
+    "part": "bod 3 – Ing. Petr Netolický členem rady",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 12,
+    "proti": 0,
+    "zdrzel": 3,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Jiří Rejda, DiS.",
+      "Petr Rydval",
+      "Karolina Štefková"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 187,
+    "last_line": 188,
+    "resolution": "3/2026 Z",
+    "part": null,
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 11,
+    "proti": 0,
+    "zdrzel": 4,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Bc. Jan Nadrchal",
+      "Jiří Rejda, DiS.",
+      "Karolina Štefková",
+      "Petr Rydval"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 274,
+    "last_line": 275,
+    "resolution": "4/2026 Z",
+    "part": "1. a) JUDr. Bc. Jakub Jeřábek – předseda finančního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 9,
+    "proti": 2,
+    "zdrzel": 4,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [
+      "Karolina Štefková",
+      "Petr Rydval"
+     ],
+     "zdrzel": [
+      "Michal Hrabák, MBA.",
+      "Jiří Rejda, DiS.",
+      "Bc. Jan Nadrchal",
+      "Mgr. Miloš Adamů, MBA"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 278,
+    "last_line": 279,
+    "resolution": "4/2026 Z",
+    "part": "1. b) Tomáš Přibyl – člen finančního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 9,
+    "proti": 0,
+    "zdrzel": 6,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Michal Hrabák, MBA.",
+      "Jiří Rejda, DiS.",
+      "Bc. Jan Nadrchal",
+      "Karolina Štefková",
+      "Mgr. Miloš Adamů, MBA.",
+      "Petr Rydval"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 281,
+    "last_line": 282,
+    "resolution": "4/2026 Z",
+    "part": "1. b) Ing. Jaroslav Sochor – člen finančního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 10,
+    "proti": 0,
+    "zdrzel": 5,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Jiří Rejda, DiS.",
+      "Bc. Jan Nadrchal",
+      "Karolina Štefková",
+      "Petr Rydval",
+      "Michal Hrabák"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 284,
+    "last_line": 285,
+    "resolution": "4/2026 Z",
+    "part": "1. b) Ing. Helena Korečková – členka finančního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 9,
+    "proti": 0,
+    "zdrzel": 6,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Michal Hrabák, MBA.",
+      "Jiří Rejda, DiS.",
+      "Bc. Jan Nadrchal",
+      "Karolina Štefková",
+      "Mgr. Miloš Adamů, MBA.",
+      "Petr Rydval"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 287,
+    "last_line": 287,
+    "resolution": "4/2026 Z",
+    "part": "1. b) Jiří Rejda, DiS. – člen finančního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 15,
+    "proti": 0,
+    "zdrzel": 0,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 289,
+    "last_line": 289,
+    "resolution": "4/2026 Z",
+    "part": "1. b) Mgr. Miloš Adamů, MBA. – člen finančního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 15,
+    "proti": 0,
+    "zdrzel": 0,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 291,
+    "last_line": 291,
+    "resolution": "4/2026 Z",
+    "part": "1. b) Ing. Jiří Jedlička – člen finančního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 13,
+    "proti": 0,
+    "zdrzel": 2,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Karolina Štefková",
+      "Petr Rydval"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 294,
+    "last_line": 294,
+    "resolution": "4/2026 Z",
+    "part": "2. a) Jiří Rejda, DiS. – předseda kontrolního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 14,
+    "proti": 0,
+    "zdrzel": 0,
+    "nehlasoval": 1,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [],
+     "nehlasoval": [
+      "Jiří Rejda, DiS."
+     ]
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 297,
+    "last_line": 298,
+    "resolution": "4/2026 Z",
+    "part": "2. b) Lukáš Hošek – člen kontrolního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 11,
+    "proti": 0,
+    "zdrzel": 4,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Michal Hrabák, MBA.",
+      "Bc. Jan Nadrchal",
+      "Karolina Štefková",
+      "Jiří Rejda, DiS."
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 300,
+    "last_line": 301,
+    "resolution": "4/2026 Z",
+    "part": "2. b) Adéla Málková – členka kontrolního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 10,
+    "proti": 0,
+    "zdrzel": 5,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Michal Hrabák, MBA.",
+      "Bc. Jan Nadrchal",
+      "Karolina Štefková",
+      "Jiří Rejda, DiS.",
+      "Petr Rydval"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 303,
+    "last_line": 303,
+    "resolution": "4/2026 Z",
+    "part": "2. b) Ing. Jiří Janoš – člen kontrolního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 13,
+    "proti": 0,
+    "zdrzel": 2,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Petr Rydval",
+      "Karolina Štefková"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 306,
+    "last_line": 306,
+    "resolution": "4/2026 Z",
+    "part": "2. b) Michal Scholze – člen kontrolního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 15,
+    "proti": 0,
+    "zdrzel": 0,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 308,
+    "last_line": 308,
+    "resolution": "4/2026 Z",
+    "part": "2. b) Petr Rydval – člen kontrolního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 14,
+    "proti": 0,
+    "zdrzel": 1,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Petr Rydval"
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 310,
+    "last_line": 311,
+    "resolution": "4/2026 Z",
+    "part": "2. b) Ing. Jiří Jedlička – člen kontrolního výboru",
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 9,
+    "proti": 0,
+    "zdrzel": 6,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Michal Hrabák, MBA.",
+      "Bc. Jan Nadrchal",
+      "Karolina Štefková",
+      "Jiří Rejda, DiS.",
+      "Petr Rydval",
+      "Mgr. Miloš Adamů, MBA."
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 435,
+    "last_line": 436,
+    "resolution": null,
+    "part": null,
+    "subject": "pozměňující návrh Bc. Jana Nadrchala: měsíční odměna místostarosty 27.000,- Kč",
+    "proposer": "Bc. Jan Nadrchal",
+    "motion_first_line": 432,
+    "motion_last_line": 434,
+    "procedural": false,
+    "pro": 7,
+    "proti": 1,
+    "zdrzel": 7,
+    "nehlasoval": null,
+    "names": {
+     "pro": [
+      "Michal Hrabák, MBA.",
+      "Bc. Jan Nadrchal",
+      "Karolina Štefková",
+      "Jiří Rejda, DiS.",
+      "Petr Rydval",
+      "Mgr. Miloš Adamů, MBA.",
+      "Ing. Jiří Jedlička"
+     ],
+     "proti": [
+      "Vojtěch Zigmund"
+     ],
+     "zdrzel": [],
+     "nehlasoval": []
+    },
+    "stated_outcome": "neprijato"
+   },
+   {
+    "line": 458,
+    "last_line": 459,
+    "resolution": "5/2026 Z",
+    "part": null,
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 9,
+    "proti": 6,
+    "zdrzel": 0,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [
+      "Michal Hrabák, MBA.",
+      "Jiří Rejda, DiS.",
+      "Bc. Jan Nadrchal",
+      "Petr Rydval",
+      "Karolina Štefková",
+      "Mgr. Miloš Adamů"
+     ],
+     "zdrzel": [],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   },
+   {
+    "line": 495,
+    "last_line": 495,
+    "resolution": "6/2026 Z",
+    "part": null,
+    "subject": null,
+    "proposer": null,
+    "motion_first_line": null,
+    "motion_last_line": null,
+    "procedural": false,
+    "pro": 13,
+    "proti": 0,
+    "zdrzel": 2,
+    "nehlasoval": null,
+    "names": {
+     "pro": [],
+     "proti": [],
+     "zdrzel": [
+      "Jiří Rejda, DiS.",
+      "Mgr. Miloš Adamů, MBA."
+     ],
+     "nehlasoval": []
+    },
+    "stated_outcome": null
+   }
+  ],
+  "notes": [
+   "Pořadové číslo jednání není v textu uvedeno; u ustavujícího jednání doplněno jako 1.",
+   "V usnesení č. 4/2026 Z (ř. 271) je uvedeno datum „18. 11. 2022“, ačkoli jednání se konalo 18. 11. 2026.",
+   "U voleb starosty a místostarosty (ř. 111 a 131) je výsledek uveden jen počtem hlasů; jmenovité hlasování je zapsáno až u usnesení č. 1/2026 Z.",
+   "Hlasování o ověřitelích a návrhové komisi (ř. 88) proběhlo, ačkoli text uvádí, že je předsedající jmenoval."
+  ]
+ }
+}
