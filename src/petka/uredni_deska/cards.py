@@ -180,8 +180,13 @@ class CardStore:
     # --- sync --------------------------------------------------------------------------------
 
     def seed(self, source: Path = SEED) -> None:
-        """Published cards from the image (git) into the store – they are the reviewed version."""
+        """Published cards from the image (git) into an empty store – a fresh volume of a new install.
+        Since the cards are written in the cluster (CronJob deska-karty, 9. 12. 2026) the volume is
+        the source of truth: a store that has cards is never overwritten from the image, or a card
+        taken down or joined by a copy in the cluster would come back as it is in git."""
         if self.root.resolve() == source.resolve() or not (source / "digests").exists():
+            return
+        if self.digests.is_dir() and any(self.digests.iterdir()):
             return
         for src in (source / "digests").rglob("*"):
             if src.is_file():

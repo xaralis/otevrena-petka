@@ -724,6 +724,7 @@ body > footer { flex-shrink: 0; }
 .review-bar { background: #fff4e5; border-bottom: 3px solid var(--abst-tile); font-size: .95rem; }
 .review-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.4rem; padding-top: .6rem; padding-bottom: .6rem; }
 .review-inner nav { display: flex; gap: 1rem; margin-left: auto; }
+.review-act { display: inline; margin: 0; }
 .review-bar button, .draft-actions button, .draft-actions .btn { font: inherit; font-size: .9rem; font-weight: 650; padding: .35rem .8rem;
   border: 2px solid var(--ink); border-radius: 3px; background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
 .draft-actions .btn { background: var(--ink); color: #fff; }

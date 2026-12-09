@@ -8,6 +8,8 @@
 <div class="review-bar"><div class="wrap review-inner">
   <span><b>Návrh {{ position }}/{{ total }}</b> {{ n.id }} – takhle kartu uvidí lidé</span>
   <button type="button" data-copy="{{ copy }}">Kopírovat název</button>
+  <form method="post" action="/radnice/uredni-deska/navrhy/{{ n.id }}/vydat" class="review-act"><button type="submit">Vydat</button></form>
+  <form method="post" action="/radnice/uredni-deska/navrhy/{{ n.id }}/zahodit" class="review-act"><button type="submit">Zahodit</button></form>
   <nav aria-label="Další návrhy">{% if prev_id %}<a href="/radnice/uredni-deska/navrhy/{{ prev_id }}">Předchozí</a>{% endif %}<a href="/radnice/uredni-deska/navrhy">Všechny návrhy</a>{% if next_id %}<a href="/radnice/uredni-deska/navrhy/{{ next_id }}">Další</a>{% endif %}</nav>
 </div></div>
 {% endif %}{% endblock %}

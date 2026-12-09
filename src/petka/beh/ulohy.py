@@ -33,6 +33,8 @@ class Uloha:
 ULOHY = [
     Uloha("update", ["update"], "Usnesení a hlasování", D + 2 * H, "pozornost"),
     Uloha("deska", ["deska-update"], "Úřední deska (stažení)", 3 * H),
+    # overnight 18:23 → 7:23 is the longest gap
+    Uloha("deska-karty", ["deska-auto"], "Úřední deska – karty pro lidi", 14 * H, "vzdy"),
     Uloha("doprava", ["doprava-update"], "Uzavírky", H),
     Uloha("cisteni", ["cisteni-update"], "Blokové čištění", D + 2 * H, "pozornost"),
     Uloha("parkovani", ["parkovani-update"], "Parkoviště", D + 2 * H),
