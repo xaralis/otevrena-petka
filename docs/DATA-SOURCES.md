@@ -58,6 +58,13 @@ sedí: každý CronJob má řádek se stejným rozvrhem a naopak.
 | `podnety` | `17 2,6,10,14,18,22 * * *` | šestkrát denně, po 4 hodinách od 2:17 | `podnety-update` | [Podněty](#podněty) |
 | `ulice` | `47 3 2 * *` | 2. den v měsíci 3:47 | `ulice-update` | [Ulice a obvody](#ulice-a-obvody) |
 | `muj-prehled-push` | `7 7-21 * * *` | každou hodinu v :07 od 7 do 21 | `muj-prehled-push` | upozornění Můj přehled, žádný zdroj |
+| `hlidac` | `*/15 * * * *` | každých 15 minut | `hlidac` | kontrola, že všechny joby proběhly, žádný zdroj |
+
+Každý CronJob kromě hlídače spouští `usneseni beh <název>` ([`src/petka/beh/`](../src/petka/beh/)):
+běh se zapíše do tabulky `beh`, chyby jdou do GlitchTipu a notifikace do ntfy podle pravidla úlohy
+(`ulohy.py`: po každém běhu, jen když něco čeká na člověka, nebo jen při chybě). Tabulka výše
+ukazuje příkaz, který `beh` nakonec spustí. Hlídač každých 15 minut ověří, že každá úloha
+doběhla v čase daném její `mezera`, jinak jednou nahlásí „neproběhlo“, a pošle heartbeat do Uptime Kuma.
 
 Obsazenost parkovišť (`parkovani-obsazenost --smycka`) neběží podle rozvrhu, ale jako Deployment
 s jednou replikou: volná místa každých 60 s, vzorek historie každých 5 minut. Zálohu databáze
