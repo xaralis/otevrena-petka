@@ -19,9 +19,13 @@ log = logging.getLogger(__name__)
 NAME = "hlidac"
 
 
-def missing(last: dict[str, dt.datetime | None], now: dt.datetime) -> list[str]:
-    """Tasks whose last finished run is older than their gap, in registry order."""
-    return [u.name for u in ulohy.ULOHY if last.get(u.name) is None or now - last[u.name] > u.mezera]
+def missing(last: dict[str, dt.datetime | None], now: dt.datetime, since: dt.datetime | None = None) -> list[str]:
+    """Tasks whose last finished run is older than their gap, in registry order. A task that never
+    ran counts from `since` (the first recorded run of anything): right after the first deploy, or
+    after a new task is added, it gets its gap before it is called missing."""
+    since = since or now
+    return [u.name for u in ulohy.ULOHY
+            if (now - last[u.name] if last.get(u.name) else now - since) > u.mezera]
 
 
 def check(conn, now: dt.datetime | None = None, notify=post, heartbeat=None) -> dict:
@@ -29,10 +33,11 @@ def check(conn, now: dt.datetime | None = None, notify=post, heartbeat=None) -> 
     rows = conn.execute("SELECT uloha, max(konec) AS konec FROM beh WHERE uloha <> %s GROUP BY uloha",
                         (NAME,)).fetchall()
     last = {r["uloha"]: r["konec"] for r in rows}
+    first = conn.execute("SELECT min(zacatek) AS od FROM beh").fetchone()
     prev = conn.execute("SELECT polozky FROM beh WHERE uloha = %s ORDER BY zacatek DESC LIMIT 1",
                         (NAME,)).fetchone()
     before = {p["uloha"] for p in (prev["polozky"] if prev else [])}
-    gone = missing(last, now)
+    gone = missing(last, now, (first or {}).get("od"))
     new, back = [n for n in gone if n not in before], [n for n in before if n not in gone]
     for n in new:
         u = ulohy.BY_NAME[n]
