@@ -4,11 +4,13 @@ fixture data (every query replaced). The database test skips without one."""
 
 import datetime as dt
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
 
-from petka import db
+from petka import db, nav
+from petka.parkovani import queries as parq
 from petka.cisteni import places, queries as cq
 from petka.podnety import queries as pq
 from petka.ulice import queries as q, streets as st, web
@@ -309,6 +311,7 @@ def fixture(monkeypatch):
     monkeypatch.setattr(uq, "stats", lambda: {"resolutions": 1026, "meetings": 184, "first_date": D(2018, 1, 10)})
     monkeypatch.setattr(dq, "stats", lambda: {"posted_mo5": 75, "posted": 303})
     monkeypatch.setattr(web, "_now", lambda: NOW)
+    monkeypatch.setattr(parq, "lot_names", lambda: {"a": "Arnošta z Pardubic", "b": "Dukla"})
     monkeypatch.setattr(web, "_closures", lambda obvod, today: [])      # NDIC's: tests/test_uzavirky.py
 
 
@@ -335,6 +338,11 @@ def test_front_page(fixture):
     assert d["anchors"][0]["when"] == "pravá strana 18.\u00a011." and d["days"][0]["sids"] == ["josefa-ressla"]
     assert [(m["street"], m["traffic"]) for m in d["marks"]] == [("Wolkerova", False), ("Lexova", True), ("Josefa Ressla", True)]
     assert "aria-current" not in h.split('class="l1"')[1].split("</nav>")[0]      # no area is current
+    # live sections show their number, only the planned ones say „připravujeme“ (8. 12. 2026)
+    assert re.search(r'Knihovna</a><span class="ak-n"><b>[\d\xa0]+</b> návštěvníků', h)
+    assert 'Parkování</a><span class="ak-n"><b>2</b> parkoviště ve městě</span>' in h
+    assert 'Smlouvy</a><span class="ak-n">připravujeme</span>' in h
+    assert h.count("připravujeme</span>") == len(nav.SOON)
 
 
 def test_search_redirects_or_lists(fixture):

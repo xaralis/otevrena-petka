@@ -17,6 +17,8 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from .. import db, nav
 from ..cisteni import queries as cq, source as csource, words as cw
 from ..cisteni.web import subscribe
+from ..knihovna import data as kd
+from ..parkovani import queries as parq
 from ..podnety import photos as pphotos, queries as pq, source as psource, stats as ps
 from ..usneseni import queries as uq
 from ..uredni_deska import queries as dq
@@ -119,6 +121,27 @@ def _closures(obvod: str, today: dt.date) -> list[dict]:
     return out
 
 
+def _library(today: dt.date) -> dict:
+    """Knihovna's number: its visitors in the last year it has statistics for."""
+    rs = kd.rows()
+    if not rs:
+        return {}
+    y, _ = kd.last_month(rs)
+    n = kd.total(rs, "navstevnici", y)
+    return {"/radnice/knihovna": (q.thousands(n), "návštěvníků letos" if y == today.year else f"návštěvníků {y}")} if n else {}
+
+
+def _parking() -> dict:
+    """Parkování's number: the lots the town reports (the page is the whole town's); nothing
+    before the first build or without a database."""
+    try:
+        n = len(parq.lot_names())
+    except Exception:
+        return {}
+    return {"/verejny-prostor/parkovani": (str(n), cw.plural(n, "parkoviště ve městě", "parkoviště ve městě",
+                                                              "parkovišť ve městě"))} if n else {}
+
+
 def home(request: Request):
     today = _today()
     obvod = request.state.obvod.id
@@ -146,6 +169,7 @@ def home(request: Request):
         "/verejny-prostor/uzavirky": (str(n := sum(1 for m in closures if not m["order"][0])),
                                       cw.plural(n, "uzavírka platí", "uzavírky platí", "uzavírek platí")),
     }
+    info.update(_library(today) | _parking())
     g = {x.label: x for x in nav.GROUPS}
     areas = [("Radnice", g["Radnice"].items), ("Veřejný prostor", g["Veřejný prostor"].items),
              ("Finance a ankety", g["Finance"].items + g["Zapojte se"].items)]
