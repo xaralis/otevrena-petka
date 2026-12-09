@@ -10,7 +10,10 @@ buildings and works). Pure functions over Overpass elements; `fetch` is the only
 that goes to the network.
 
 Overpass etiquette: a descriptive User-Agent without personal data, one query a day, a
-timeout, one retry after a pause on 429/502/504. OVERPASS_URL overrides the server.
+timeout, up to three retries with growing pauses on 429/502/504 or a failed connection (overpass-api.de
+answers 502 for minutes when it is overloaded: 1., 4. and 8. 12. 2026 the job failed on two 502s a
+minute apart). OVERPASS_URL overrides the server. The public mirrors are no fallback: on 9. 12. 2026
+overpass.private.coffee had no database and overpass.kumi.systems served data from June.
 """
 
 import os
@@ -26,7 +29,8 @@ OVERPASS = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpret
 USER_AGENT = "OtevrenaPetka/1 (+https://otevrenapetka.cz/data#mista)"
 TIMEOUT = 240       # s, longer than the query's own [timeout:180]
 RETRY_ON = {429, 502, 504}
-RETRY_AFTER = 60    # s before the one retry
+RETRY_AFTER = (60, 180, 300)   # s before each retry: all of them fit the CronJob's 900 s deadline when
+                               # the server fails fast (502 comes in seconds)
 
 # The statutory city by its boundary, all eight obvody.
 AREA = 'area["name"="Pardubice"]["admin_level"="8"]["boundary"="administrative"]->.city;'
@@ -371,12 +375,21 @@ class OverpassError(RuntimeError):
 
 
 def fetch(client, url: str = OVERPASS, sleep=time.sleep) -> dict:
-    """The Overpass answer to QUERY as JSON; one retry after RETRY_AFTER s on 429/502/504. An
-    answer with a runtime error in its `remark` (a partial answer) raises OverpassError."""
-    for attempt in (1, 2):
-        r = client.post(url, data={"data": QUERY}, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT)
-        if r.status_code in RETRY_ON and attempt == 1:
-            sleep(RETRY_AFTER)
+    """The Overpass answer to QUERY as JSON; retried after each pause of RETRY_AFTER on 429/502/504
+    or a failed connection. An answer with a runtime error in its `remark` (a partial answer)
+    raises OverpassError."""
+    import httpx
+    waits = list(RETRY_AFTER)
+    while True:
+        try:
+            r = client.post(url, data={"data": QUERY}, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT)
+        except httpx.ConnectError as e:
+            if not waits:
+                raise OverpassError(f"Overpass: {e}") from e
+            sleep(waits.pop(0))
+            continue
+        if r.status_code in RETRY_ON and waits:
+            sleep(waits.pop(0))
             continue
         if r.status_code != 200:
             raise OverpassError(f"Overpass: HTTP {r.status_code}")
@@ -384,4 +397,3 @@ def fetch(client, url: str = OVERPASS, sleep=time.sleep) -> dict:
         if "error" in (data.get("remark") or "").lower():
             raise OverpassError(f"Overpass: {data['remark'][:200]}")
         return data
-    raise AssertionError("unreachable")
