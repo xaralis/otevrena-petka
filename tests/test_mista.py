@@ -196,7 +196,7 @@ def test_store_replaces_and_refuses(conn):
 
 # --- fetch -----------------------------------------------------------------------------------
 
-def test_fetch_retries_once_and_sends_a_user_agent():
+def test_fetch_retries_and_sends_a_user_agent():
     seen = []
 
     def handler(request):
@@ -207,8 +207,25 @@ def test_fetch_retries_once_and_sends_a_user_agent():
     assert len(seen) == 2 and seen[0].headers["user-agent"] == osm.USER_AGENT
     assert b"bicycle_parking" in seen[0].content
 
+    # overloaded for a while (1. 12. 2026: two 502s a minute apart): the later retries get through
+    seen.clear()
+    pauses = []
+
+    def overloaded(request):
+        seen.append(request)
+        return httpx.Response(502 if len(seen) <= 3 else 200, json={"elements": []})
+    with httpx.Client(transport=httpx.MockTransport(overloaded)) as c:
+        assert osm.fetch(c, "https://overpass.test/api", sleep=pauses.append) == {"elements": []}
+    assert len(seen) == 4 and pauses == list(osm.RETRY_AFTER)
+
     with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(429))) as c:
         with pytest.raises(osm.OverpassError, match="429"):
+            osm.fetch(c, "https://overpass.test/api", sleep=lambda s: None)
+
+    def unreachable(request):
+        raise httpx.ConnectError("Network is unreachable", request=request)
+    with httpx.Client(transport=httpx.MockTransport(unreachable)) as c:
+        with pytest.raises(osm.OverpassError, match="unreachable"):
             osm.fetch(c, "https://overpass.test/api", sleep=lambda s: None)
     partial = {"elements": [], "remark": "runtime error: Query timed out"}
     with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=partial))) as c:
