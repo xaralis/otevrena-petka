@@ -98,6 +98,8 @@ class FakeConn:
         self.sql = sql
         if sql.startswith("SELECT uloha, max"):
             self.result = [{"uloha": k, "konec": v} for k, v in self.last.items()]
+        elif sql.startswith("SELECT min"):
+            self.result = [{"od": NOW - dt.timedelta(days=60)}]
         elif sql.startswith("SELECT polozky"):
             self.result = [{"polozky": self.prev}] if self.prev is not None else []
         elif sql.startswith("INSERT"):
@@ -131,8 +133,10 @@ def test_hlidac_reports_a_missing_task_once_and_when_it_is_back():
     assert r["back"] == ["rozpocet"] and sent[-1] == "Rozpočet: zase běží" and beats[-1] is True
 
 
-def test_a_task_that_never_ran_is_missing():
-    assert hlidac.missing({}, NOW) == [u.name for u in ulohy.ULOHY]
+def test_a_task_that_never_ran_gets_its_gap_from_the_first_recorded_run():
+    """Right after the first deploy nothing has run yet: no flood of „neproběhlo“."""
+    assert hlidac.missing({}, NOW, since=NOW - dt.timedelta(minutes=15)) == []
+    assert hlidac.missing({}, NOW, since=NOW - dt.timedelta(days=40)) == [u.name for u in ulohy.ULOHY]
 
 
 @pytest.mark.parametrize("u", ulohy.ULOHY, ids=lambda u: u.name)
