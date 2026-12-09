@@ -1,0 +1,123 @@
+{
+ "notice_id": "mo5-15967",
+ "members": [],
+ "status": "published",
+ "prompt_version": "deska-v7",
+ "model": "cli:claude-sonnet-5-5",
+ "created_at": "2026-12-09T06:42:47+00:00",
+ "source": {
+  "title": "Oznámení o doručení písemnosti (adresáta po sejmutí neuvádíme)",
+  "url": "",
+  "board": "mo5",
+  "mo5": true
+ },
+ "cluster": "doruceni",
+ "headline": "Úřad veřejnou vyhláškou doručuje vyrozumění o odložení oznámeného přestupku",
+ "summary": "Úřad městského obvodu Pardubice V odložil oznámený přestupek, který se týkal rozbitého televizoru. Vyrozumění o tom se doručuje veřejnou vyhláškou, protože ho jde doručit jen vyvěšením na úřední desce. Týká se jedné konkrétní osoby, ostatních lidí se netýká. Vyhláška visí od 8. 12. do 23. 12. 2026.",
+ "where": null,
+ "period": {
+  "from": "2026-12-08",
+  "to": "2026-12-23",
+  "text": "Vyvěšeno 8. 12. 2026, sejmuto 23. 12. 2026"
+ },
+ "action": null,
+ "affects": "Jedna konkrétní osoba dotčená oznámeným jednáním; ostatní obyvatele se netýká.",
+ "facts": [
+  {
+   "label": "Vydal",
+   "value": "Úřad městského obvodu Pardubice V, odbor investiční a správní, oddělení přestupků"
+  },
+  {
+   "label": "Věc",
+   "value": "podezření z přestupku proti občanskému soužití a proti majetku (rozbitý televizor)"
+  },
+  {
+   "label": "Výsledek",
+   "value": "věc byla odložena"
+  },
+  {
+   "label": "Datum vyhotovení",
+   "value": "7. 12. 2026"
+  },
+  {
+   "label": "Číslo jednací",
+   "value": "9310/2026/OIS/Fa-3"
+  }
+ ],
+ "signs": [],
+ "places": [],
+ "parcels": [],
+ "spending": [],
+ "budget": [],
+ "drawing": null,
+ "parking": null,
+ "visual_plan": "Stačí textová karta bez mapy a grafu; jde o doručení písemnosti konkrétní osobě.",
+ "reviewer_notes": "Jména osob z dokumentu (adresátka, oznámený přestupce) a rok narození záměrně vynechána. Dokument neuvádí žádnou lhůtu ani možnost reakce, proto action = null.",
+ "visual": {
+  "map": [],
+  "ortho": null,
+  "drawing": null,
+  "signs": [],
+  "parking": null,
+  "photo": null,
+  "thumb": null
+ },
+ "problems": [],
+ "quality": {
+  "method": "druhy-model",
+  "level": "spolehlive",
+  "passed": true,
+  "issues": [
+   "Všechny údaje odpovídají originálu, jen věta, že vyrozumění jde doručit pouze vyvěšením na úřední desce, v originálu takto zdůvodněná není."
+  ],
+  "marks": {
+   "presnost": {
+    "score": 4,
+    "reason": "Všechny údaje odpovídají originálu, jen věta, že vyrozumění jde doručit pouze vyvěšením na úřední desce, v originálu takto zdůvodněná není."
+   },
+   "uplnost": {
+    "score": 5,
+    "reason": "Karta uvádí, kdo oznámení vydal, o jakou věc jde, jak skončila, koho se týká a jak dlouho vyhláška visí; originál žádnou lhůtu ani možnost reakce neuvádí."
+   },
+   "srozumitelnost": {
+    "score": 4,
+    "reason": "Text je srozumitelný, jen zůstávají úřední slova jako „vyrozumění“ a „veřejná vyhláška“, která nejsou vysvětlená."
+   },
+   "obrazky": {
+    "score": null,
+    "reason": "Jde o doručení písemnosti bez konkrétního místa, obrázek by nepomohl."
+   }
+  },
+  "summary": "Karta věrně a bez osobních údajů shrnuje, že úřad odložil oznámený přestupek a vyrozumění doručuje vyvěšením; jen zdůvodnění doručení je přidané nad rámec originálu.",
+  "blockers": [],
+  "dates": [
+   {
+    "field": "od",
+    "value": "2026-12-08",
+    "verdict": "v_dokumentu",
+    "evidence": "V originálu je uvedeno „Vyvěšeno dne: 8. 12. 2026“."
+   },
+   {
+    "field": "do",
+    "value": "2026-12-23",
+    "verdict": "v_dokumentu",
+    "evidence": "V originálu je uvedeno „Sejmuto dne: 23. 12. 2026“."
+   }
+  ],
+  "prompt_version": "kvalita-v1",
+  "model": "claude-opus-5-5",
+  "scored_at": "2026-12-09T06:43:03+00:00",
+  "attempts": 1,
+  "usage": {
+   "calls": 2,
+   "input": 8,
+   "cache_read": 11575,
+   "cache_write": 16601,
+   "output": 2349,
+   "usd": 0.1356
+  }
+ },
+ "published_at": "2026-12-09T06:43:03+00:00",
+ "review_note": null,
+ "reviewed_by": "model"
+}
