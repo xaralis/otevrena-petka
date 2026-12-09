@@ -11,7 +11,6 @@ key is a path (("mo5", 2024) → report["mo5"][2024]), a failed unit's summary i
 """
 
 import logging
-import os
 from dataclasses import dataclass
 from typing import Callable, Iterable
 
@@ -26,12 +25,11 @@ class Unit:
 
 
 def sentry_alert(message: str) -> None:
-    """Report a failed job to Sentry/GlitchTip, if configured."""
-    if os.environ.get("SENTRY_DSN"):
-        import sentry_sdk
-        sentry_sdk.init(os.environ["SENTRY_DSN"])
-        sentry_sdk.capture_message(message, level="error")
-        sentry_sdk.flush()
+    """Report a failed job to Sentry/GlitchTip, if configured. Under `usneseni beh` the run reports
+    each failure itself (tagged with the task), so this one is skipped there."""
+    from .beh import _current, sentry_message
+    if _current.get() is None:
+        sentry_message(message, "error")
 
 
 def _put(report: dict, key: tuple, value) -> None:
@@ -72,6 +70,9 @@ def run(job: str, name: str, units: Callable[[object, object], Iterable[Unit]], 
         if finish:
             finish(conn)
     if failures:
+        from .beh import current
+        for f in failures:
+            current().chyba(f)
         alert(f"{job}: " + "; ".join(failures))
     report["failures"] = failures
     return report

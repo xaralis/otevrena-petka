@@ -1,5 +1,7 @@
 # Runs daily at 6:15 (Europe/Prague); can also be run by hand once new minutes are published:
 #   kubectl -n otevrena-petka create job --from=cronjob/update update-$(date +%Y%m%d)
+# Every CronJob runs `usneseni beh <its name>` (petka.beh): the run is recorded in the table `beh`,
+# errors go to GlitchTip and a notification to ntfy (secret `notify`, optional) per the task's rule.
 # Checks pardubice.eu for new or changed minutes, extracts them through the Claude API, reloads
 # the database, embeds new resolutions, rewrites the open-data files. Exits non-zero (and reports
 # to GlitchTip) when a meeting fails validation. Alternative without the API: process on the
@@ -25,14 +27,15 @@ spec:
           containers:
             - name: update
               image: app-image
-              command: [usneseni, update]
+              command: [sh, -c, "sleep 5; exec usneseni beh update"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: app, key: ANTHROPIC_API_KEY}}}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
-                - {name: KUMA_PUSH_URL, valueFrom: {secretKeyRef: {name: app, key: KUMA_PUSH_URL, optional: true}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 50m, memory: 192Mi}
                 limits: {memory: 768Mi}
@@ -63,12 +66,14 @@ spec:
             - name: deska
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni deska-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh deska"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 20m, memory: 96Mi}
                 limits: {memory: 256Mi}
@@ -97,12 +102,14 @@ spec:
             - name: rozpocet
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni rozpocet-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh rozpocet"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 20m, memory: 128Mi}
                 limits: {memory: 384Mi}
@@ -131,12 +138,14 @@ spec:
             - name: cisteni
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni cisteni-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh cisteni"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 20m, memory: 128Mi}
                 limits: {memory: 512Mi}
@@ -165,12 +174,14 @@ spec:
             - name: podnety
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni podnety-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh podnety"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 20m, memory: 96Mi}
                 limits: {memory: 384Mi}
@@ -200,12 +211,14 @@ spec:
             - name: doprava
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni doprava-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh doprava"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
                 - {name: NDIC_URL, valueFrom: {secretKeyRef: {name: ndic, key: url, optional: true}}}
                 - {name: NDIC_USER, valueFrom: {secretKeyRef: {name: ndic, key: user, optional: true}}}
                 - {name: NDIC_PASSWORD, valueFrom: {secretKeyRef: {name: ndic, key: password, optional: true}}}
@@ -236,12 +249,14 @@ spec:
             - name: ulice
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni ulice-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh ulice"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 20m, memory: 128Mi}
                 limits: {memory: 512Mi}
@@ -270,12 +285,14 @@ spec:
             - name: mista
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni mista-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh mista"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 50m, memory: 192Mi}
                 limits: {memory: 512Mi}
@@ -304,12 +321,14 @@ spec:
             - name: mista-doplnky
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni mista-doplnky"]
+              command: [sh, -c, "sleep 5; exec usneseni beh mista-doplnky"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 50m, memory: 192Mi}
                 limits: {memory: 512Mi}
@@ -337,12 +356,14 @@ spec:
             - name: push
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni muj-prehled-push"]
+              command: [sh, -c, "sleep 5; exec usneseni beh muj-prehled-push"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
                 - {name: VAPID_PUBLIC_KEY, valueFrom: {secretKeyRef: {name: vapid, key: public-key}}}
                 - {name: VAPID_PRIVATE_KEY, valueFrom: {secretKeyRef: {name: vapid, key: private-key}}}
               resources:
@@ -372,10 +393,14 @@ spec:
             - name: odpady
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni odpady-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh odpady"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 20m, memory: 96Mi}
                 limits: {memory: 256Mi}
@@ -408,12 +433,51 @@ spec:
             - name: parkovani
               image: app-image
               # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
-              command: [sh, -c, "sleep 5; exec usneseni parkovani-update"]
+              command: [sh, -c, "sleep 5; exec usneseni beh parkovani"]
               envFrom: [{configMapRef: {name: app-env}}]
               env:
                 - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
                 - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
                 - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
               resources:
                 requests: {cpu: 20m, memory: 128Mi}
                 limits: {memory: 384Mi}
+---
+# Hlídač (petka.beh.hlidac): every 15 minutes, did every task above run? A task without a finished
+# run for longer than its gap (petka/beh/ulohy.py) is reported once to ntfy and GlitchTip; every
+# check ends with a heartbeat to Uptime Kuma (KUMA_PUSH_URL), so a dead cluster shows there.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: hlidac
+spec:
+  schedule: "*/15 * * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: hlidac
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni hlidac"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
+                - {name: KUMA_PUSH_URL, valueFrom: {secretKeyRef: {name: notify, key: kuma-push-url, optional: true}}}
+              resources:
+                requests: {cpu: 10m, memory: 96Mi}
+                limits: {memory: 256Mi}

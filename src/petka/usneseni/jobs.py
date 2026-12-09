@@ -6,7 +6,6 @@ import csv
 import io
 import json
 import logging
-import os
 import sys
 
 from .. import db
@@ -460,15 +459,22 @@ def _attempts() -> dict:
 
 
 def _report(changed, processed, failures) -> None:
+    """Under `usneseni beh` the run reports it (meetings left for a person as items that need one,
+    the rest as errors); run by hand, straight to GlitchTip as before."""
+    from ..beh import current
     msg = f"usneseni update: {len(changed)} new/changed PDFs, {len(processed)} processed"
     if failures:
         msg += "; " + "; ".join(failures)
     log.info(msg)
+    b = current()
+    b.souhrn(f"{len(changed)} nových nebo změněných PDF, zpracováno {len(processed)} jednání")
+    for f in failures:
+        if "needs a person" in f or f.startswith("needs review"):
+            mid = f.split(":", 1)[0]
+            b.pozornost(f"jednání {mid} je potřeba zpracovat ručně (docs/agent-backfill.md)"
+                        if "needs a person" in f else f"kontrola jednání: {f.split(':', 1)[1].strip()}")
+        else:
+            b.chyba(f)
     if failures:
         from ..jobs import sentry_alert
         sentry_alert(msg)
-    push = os.environ.get("KUMA_PUSH_URL")
-    if push and not failures:
-        import httpx
-        httpx.get(push, params={"status": "up", "msg": "OK"}, timeout=10)
-

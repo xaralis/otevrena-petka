@@ -19,10 +19,19 @@ def _cronjobs() -> dict[str, dict]:
     return {d["metadata"]["name"]: d for d in _manifests() if d["kind"] == "CronJob"}
 
 
-def _command(cronjob: dict) -> str:
+def _raw_command(cronjob: dict) -> str:
     cmd = cronjob["spec"]["jobTemplate"]["spec"]["template"]["spec"]["containers"][0]["command"]
     line = cmd[-1] if cmd[0] == "sh" else " ".join(cmd)
     return re.sub(r"^(sleep \d+; )?(exec )?usneseni ", "", line)
+
+
+def _command(cronjob: dict) -> str:
+    """The command the job runs in the end: `beh <task>` runs the task's command (petka.beh)."""
+    from petka.beh.ulohy import BY_NAME
+    line = _raw_command(cronjob)
+    if line.startswith("beh "):
+        return " ".join(BY_NAME[line.split()[1]].prikaz)
+    return line
 
 
 def _doc_rows() -> dict[str, tuple[str, str]]:
@@ -61,3 +70,16 @@ def test_base_is_cluster_neutral():
             assert c["image"] == "app-image", "the overlay pins the image"
             for e in c.get("env", []):
                 assert "value" not in e or "$(" in e["value"], f"{c['name']}: {e['name']} hard-coded"
+
+
+def test_every_task_runs_through_beh_and_is_registered():
+    """One way for all: each CronJob but the watchdog is `usneseni beh <its own name>`, and the
+    registry (petka/beh/ulohy.py: gap, notification rule) knows exactly these tasks."""
+    from petka.beh.ulohy import BY_NAME
+    jobs = {n: cj for n, cj in _cronjobs().items() if n != "hlidac"}
+    for name, cj in jobs.items():
+        assert _raw_command(cj) == f"beh {name}", name
+        env = {e["name"] for e in cj["spec"]["jobTemplate"]["spec"]["template"]["spec"]["containers"][0]["env"]}
+        assert {"DATABASE_URL", "SENTRY_DSN", "NTFY_URL"} <= env, name
+    assert set(jobs) == set(BY_NAME)
+    assert _raw_command(_cronjobs()["hlidac"]) == "hlidac"

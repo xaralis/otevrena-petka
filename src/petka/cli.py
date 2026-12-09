@@ -32,9 +32,27 @@ def bootstrap(a) -> None:
             s.bootstrap()
 
 
+def beh(a) -> int:
+    from . import beh as runs
+    return runs.run(a.uloha)
+
+
+def _beh_args(p) -> None:
+    from .beh.ulohy import BY_NAME
+    p.add_argument("uloha", choices=sorted(BY_NAME))
+
+
+def hlidac(a) -> int:
+    from .beh import hlidac as watchdog
+    return watchdog.main(a)
+
+
 PORTAL = [
     Command("bootstrap", "init container: seed volume from image, load changes", bootstrap),
     Command("serve", "run the web app, API and MCP server", serve, _serve_args),
+    Command("beh", "run a scheduled task: record the run, notify, report errors to GlitchTip (petka.beh)",
+            beh, _beh_args),
+    Command("hlidac", "check that every scheduled task ran; heartbeat to Uptime Kuma", hlidac),
 ]
 
 
@@ -59,6 +77,9 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     a = parser().parse_args(argv)
+    # GlitchTip from the first line: a crash at start-up or outside a job's units is reported too
+    from .beh import sentry_init
+    sentry_init(a.cmd)
     sys.exit(a.run(a) or 0)
 
 
