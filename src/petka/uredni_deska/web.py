@@ -154,6 +154,17 @@ def api_boards():
     return queries.stats()
 
 
+@api.get("/beh")
+def api_run():
+    """Jak dopadl poslední automatický běh karet „pro lidi“ (`deska-auto`): kdy (`at`), jestli bez
+    chyb (`ok`), co vyšlo, co čeká na člověka a co selhalo. 404, dokud žádný běh neproběhl."""
+    from . import run
+    r = run.read()
+    if r is None:
+        raise HTTPException(404)
+    return r
+
+
 @api.get("/kinds")
 def api_kinds():
     """Druhy oznámení (odvozené z názvu, ne údaj města)."""

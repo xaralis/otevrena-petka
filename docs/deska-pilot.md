@@ -22,6 +22,15 @@ už má vydanou kartu. Kopie se připojí ke kartě do `members` a nová karta n
 změnila, takže i v tomto případě je potřeba sync, commit a push. Jinak web u kopie dál ukazuje
 úřední znění (tak se to stalo 27. 11. 2026 u mo5-15879 k mmp-15873).
 
+## Hlášení běhu
+
+`deska-auto` (bez vybraných id) po každém běhu zapíše `beh.json` vedle karet: kdy běžel, jestli bez
+chyb, co vyšlo, co čeká (s odkazem na ukázku) a co selhalo; zapíše ho i tehdy, když běh spadne.
+Běh mimo cluster ho po sobě pošle do podu (`kubectl exec … usneseni deska-beh` se souborem na stdin,
+při selhání pullu nebo pushe stejným tvarem s `ok: false` a `error`). Web ho vrací na
+`/api/v1/uredni-deska/beh`. Z toho hlásí naplánovaná úloha v cloudu (claude.ai) po každém běhu
+notifikaci, a ozve se i tehdy, když je `at` starší než poslední plánovaný čas (běh vůbec neproběhl).
+
 ## Semafor
 
 Kartu píše Sonnet a kontroluje silnější Opus (`LLM_REVIEW_MODEL`), protože kontrola rozhoduje, co vyjde bez člověka. Kartu po napsání přečte druhý, nezávislý běh modelu a porovná ji s originály i s obrázky z karty.
