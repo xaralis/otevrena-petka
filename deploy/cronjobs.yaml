@@ -481,3 +481,44 @@ spec:
               resources:
                 requests: {cpu: 10m, memory: 96Mi}
                 limits: {memory: 256Mi}
+---
+# Úřední deska pro lidi (docs/deska-pilot.md): cards in plain Czech for new MO V notices, written
+# and checked through the Claude API (writer Sonnet, check Opus), published on their own when the
+# check finds them reliable; the rest waits on /radnice/uredni-deska/navrhy (Vydat / Zahodit).
+# Cards live on the volume (/data/uredni_deska) and go to the database at the end of the run.
+# Notifies after every run (petka/beh/ulohy.py: vzdy).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: deska-karty
+spec:
+  schedule: "23 7,11,14,18 * * *"
+  timeZone: Europe/Prague
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 3600
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: deska-karty
+              image: app-image
+              # a fresh pod under a NetworkPolicy gets "connection refused" for a few seconds
+              command: [sh, -c, "sleep 5; exec usneseni beh deska-karty"]
+              envFrom: [{configMapRef: {name: app-env}}]
+              env:
+                - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: db, key: password}}}
+                - {name: DATABASE_URL, value: "postgresql://app:$(DB_PASSWORD)@db:5432/app"}
+                - {name: ANTHROPIC_API_KEY, valueFrom: {secretKeyRef: {name: app, key: ANTHROPIC_API_KEY}}}
+                - {name: SENTRY_DSN, valueFrom: {secretKeyRef: {name: sentry, key: dsn}}}
+                - {name: NTFY_URL, valueFrom: {secretKeyRef: {name: notify, key: url, optional: true}}}
+                - {name: NTFY_TOKEN, valueFrom: {secretKeyRef: {name: notify, key: token, optional: true}}}
+              resources:
+                requests: {cpu: 100m, memory: 384Mi}
+                limits: {memory: 1536Mi}
+              volumeMounts: [{name: data, mountPath: /data}]
+          volumes: [{name: data, persistentVolumeClaim: {claimName: data}}]

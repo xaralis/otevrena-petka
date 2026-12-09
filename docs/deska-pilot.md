@@ -5,17 +5,22 @@ kdy, koho se to týká a co s tím můžete udělat do kdy, s obrázkem tam, kde
 fotka z přílohy, letecký snímek ČÚZK s vyznačeným místem, mapa, značky, graf rozpočtu). Karta jde
 ven bez člověka, pokud obstojí v kontrole. Kód: `src/petka/uredni_deska/digest.py` a `score.py`.
 
-## Denní běh (naplánovaná session Claude Code na homelab VM)
+## Denní běh (CronJob `deska-karty` v clusteru)
 
-```bash
-cd ~/Workspace/otevrena-petka && git pull --rebase --autostash
-LLM_BACKEND=claude-cli LLM_CLI_MODEL=claude-sonnet-5-5 uv run usneseni deska-auto     # napsat, ohodnotit, vydat, nebo nechat čekat
-scripts/deska-sync.sh                                 # hned vidět na webu
-git add data/uredni_deska/digests && git commit -m "deska: <titulky>" && git push
-```
+Od 9. 12. 2026 běží v clusteru jako ostatní joby: `usneseni beh deska-karty` v 7:23, 11:23, 14:23
+a 18:23 (`deploy/cronjobs.yaml`). Karty píše Sonnet přes API klíč aplikace (`LLM_DESKA_MODEL`),
+kontroluje Opus. Karty žijí na svazku aplikace (`/data/uredni_deska`), na konci běhu se načtou do
+databáze a hned jsou na webu. Žádná VM, žádný commit, žádný Claude účet.
 
-Session pak napíše jen to, co potřebuje člověka: karty ve stavu `ceka` a chyby. Když se všechno
-vydalo, stačí jedna věta.
+Po každém běhu přijde notifikace (ntfy, `petka/beh`): kolik karet vyšlo, které čekají (s odkazem
+na ukázku) a co selhalo. Chyby jdou i do GlitchTipu. Když běh vůbec neproběhne, ozve se hlídač.
+
+Svazek je zdroj pravdy. Karty v gitu (`data/uredni_deska/digests`) slouží jen k naplnění prázdného
+svazku při nové instalaci; seed z image nikdy nepřepíše kartu, která už na svazku je. Čekající
+karty (JSON) vypíše `kubectl exec … usneseni deska-cekajici`.
+
+Ruční postup z VM (`LLM_BACKEND=claude-cli … deska-auto`, `scripts/deska-sync.sh`, commit) se už
+nepoužívá: `deska-receive` by nahradil karty na svazku obsahem checkoutu.
 
 Stav `pripojeno` znamená, že druhá úřadovna (magistrát nebo obvod) vyvěsila kopii oznámení, které
 už má vydanou kartu. Kopie se připojí ke kartě do `members` a nová karta nevznikne. Karta se tím
@@ -65,13 +70,13 @@ Doplňující poznámky:
 
 ## Co dělá člověk
 
-Jen karty, které čekají, a případné stížnosti. Uživatel napíše v session třeba „1 vydej, u 2 zkrať
-shrnutí, 3 zahoď“. Session:
+Jen karty, které čekají, a případné stížnosti. Na stránce ukázky
+**/radnice/uredni-deska/navrhy/<id>** (za přihlášením na ingressu) jsou tlačítka **Vydat**
+a **Zahodit**: změní kartu na svazku, hned ji načtou do databáze a přejdou na další návrh.
+Zahozené zůstanou jako `rejected` a znovu se nenavrhují.
 
-1. upraví koncepty podle pokynů (přímo `digest.json`, nebo znovu `deska-drafts <id>`),
-2. `uv run usneseni deska-publish <id…>`, nebo `deska-reject <id…>`: zahozené zůstanou jako `rejected`
-   a znovu se nenavrhují; `deska-reject` u vydané karty ji stáhne z webu,
-3. `scripts/deska-sync.sh`, commit `data/uredni_deska/digests/` a push.
+Úpravu textu karty zatím dělá člověk s přístupem do clusteru (úprava `digest.json` na svazku nebo
+`usneseni deska-drafts <id>` a pak `deska-publish`, `deska-load`).
 
 ## Pravidla, která hlídá kontrola
 

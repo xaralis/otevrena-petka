@@ -606,11 +606,19 @@ def street_photo(notice: dict, d: dict, feats: list[dict], visual: dict, out: Pa
 
 # --- making a draft ----------------------------------------------------------------------------
 
+def writer_llm() -> llms.LLM:
+    """Who writes the cards: through the API Sonnet (LLM_DESKA_MODEL), the check stays on the
+    stronger model (score.REVIEW_MODEL); on the CLI backend whatever LLM_CLI_MODEL says."""
+    if os.environ.get("LLM_BACKEND", "api") == "api":
+        return llms.AnthropicAPI(os.environ.get("LLM_DESKA_MODEL", "claude-sonnet-5-5"))
+    return llms.default()
+
+
 def draft(group: list[dict], fixes: list[str] | None = None, llm: llms.LLM | None = None,
           store: CardStore | None = None) -> dict:
     """Propose a card for one notice group and save it as a draft (with its images); returns it.
     `fixes`: what the quality check wants changed in the previous version; `llm`: the writer."""
-    llm, store = llm or llms.default(), store or CardStore()
+    llm, store = llm or writer_llm(), store or CardStore()
     leader = group[0]
     out = store.new_draft(leader["id"])
     work = store.scratch(leader["id"])

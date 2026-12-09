@@ -207,6 +207,41 @@ def draft_page(request: Request, nid: str):
     }, headers=NO_INDEX)
 
 
+def _same_site(request: Request) -> None:
+    """A button on our own page, not a form elsewhere riding the reviewer's session."""
+    from urllib.parse import urlparse
+    origin = request.headers.get("origin") or request.headers.get("referer") or ""
+    if urlparse(origin).netloc != request.headers.get("host", ""):
+        raise HTTPException(403)
+
+
+@pages.post("/navrhy/{nid}/{akce}")
+def draft_action(request: Request, nid: str, akce: str):
+    """Vydat / zahodit a waiting card from the preview (the redakce, instead of a Claude session):
+    the volume is changed and the database reloaded at once; then on to the next card."""
+    from fastapi.responses import RedirectResponse
+    from .. import db
+    _reviewer(request)
+    _same_site(request)
+    if akce not in ("vydat", "zahodit"):
+        raise HTTPException(404)
+    order = [x["id"] for x in queries.drafts()]
+    who = request.headers.get("x-auth-user", "").strip()
+    if akce == "vydat":
+        res = digests.publish([nid], reviewed_by="clovek")
+        if res and isinstance(res[0], dict) and res[0].get("error"):
+            raise HTTPException(409, res[0]["error"])
+    else:
+        digests.reject([nid], note=f"zahodil {who}")
+    with db.pool().connection() as conn:
+        with conn.transaction():
+            digests.load(conn)
+    rest = [x for x in order if x != nid]
+    nxt = rest[min(order.index(nid), len(rest) - 1)] if nid in order and rest else None
+    return RedirectResponse(f"/radnice/uredni-deska/navrhy/{nxt}" if nxt else "/radnice/uredni-deska/navrhy",
+                            status_code=303)
+
+
 @pages.get("/obrazky/{nid}/{name}")
 def card_image(nid: str, name: str):
     p = CardStore().asset_path(nid, name)

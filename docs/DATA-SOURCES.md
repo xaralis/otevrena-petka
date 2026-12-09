@@ -48,6 +48,7 @@ sedí: každý CronJob má řádek se stejným rozvrhem a naopak.
 |---|---|---|---|---|
 | `update` | `15 6 * * *` | denně 6:15 | `update` | [Usnesení a hlasování](#usnesení-a-hlasování) |
 | `deska` | `7 * * * *` | každou hodinu v :07 | `deska-update` | [Úřední deska](#úřední-deska) |
+| `deska-karty` | `23 7,11,14,18 * * *` | denně 7:23, 11:23, 14:23 a 18:23 | `deska-auto` | [Úřední deska](#úřední-deska), karty pro lidi |
 | `doprava` | `*/10 * * * *` | každých 10 minut | `doprava-update` | [Uzavírky](#uzavírky) |
 | `cisteni` | `23 4 * * *` | denně 4:23 | `cisteni-update` | [Blokové čištění](#blokové-čištění) |
 | `parkovani` | `4 4 * * *` | denně 4:04 | `parkovani-update` | [Parkoviště a obsazenost](#parkoviště-a-obsazenost) |
